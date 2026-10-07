@@ -33,7 +33,7 @@ STEP_ORDER = {
     8: ["minecraft:spring_water", "minecraft:spring_lava"],
     9: [
         "minecraft:small_basalt_columns", "minecraft:glow_lichen",
-        "minecraft:trees_mangrove", "minecraft:trees_swamp", "minecraft:trees_water",
+        f"{NS}:trees_mangrove_sparse", "minecraft:trees_swamp", "minecraft:trees_water",
         "minecraft:bamboo_light", "minecraft:trees_jungle", "minecraft:trees_birch_and_oak",
         "minecraft:trees_savanna", "minecraft:trees_snowy", "minecraft:trees_grove", "minecraft:trees_badlands",
         "minecraft:trees_meadow", "minecraft:ice_spike", "minecraft:ice_patch",
@@ -49,12 +49,14 @@ STEP_ORDER = {
         "minecraft:patch_melon", "minecraft:patch_pumpkin", "minecraft:vines",
         "minecraft:seagrass_swamp", "minecraft:seagrass_river",
     ],
-    10: ["minecraft:freeze_top_layer"],
+    10: [f"{NS}:zone_path_cleanup", "minecraft:freeze_top_layer"],
 }
 
 
 def features(*names):
     chosen = set(names)
+    if PATH in chosen:
+        chosen.add(CLEANUP)
     for n in names:
         if not any(n in lst for lst in STEP_ORDER.values()):
             raise SystemExit(f"feature {n} missing from STEP_ORDER")
@@ -65,6 +67,7 @@ def features(*names):
 
 
 PATH = f"{NS}:zone_path"
+CLEANUP = f"{NS}:zone_path_cleanup"
 FREEZE = "minecraft:freeze_top_layer"
 
 
@@ -125,7 +128,7 @@ biome("wetlands", temperature=0.8, downfall=0.9, precipitation=True,
       sky=0x7BA4B0, fog=0xA9B8B0, water=0x617B64, water_fog=0x232317, grass=0x6A7039, foliage=0x6A7039,
       grass_modifier="swamp", particle=("minecraft:spore_blossom_air", 0.004),
       music="minecraft:music.overworld.swamp",
-      feats=[PATH, "minecraft:disk_clay", "minecraft:glow_lichen", "minecraft:trees_mangrove",
+      feats=[PATH, "minecraft:disk_clay", "minecraft:glow_lichen", f"{NS}:trees_mangrove_sparse",
              "minecraft:trees_swamp", "minecraft:flower_swamp", "minecraft:patch_grass_normal",
              "minecraft:patch_waterlily", "minecraft:brown_mushroom_swamp", "minecraft:red_mushroom_swamp",
              "minecraft:patch_sugar_cane_swamp", "minecraft:seagrass_swamp", FREEZE])
@@ -167,6 +170,23 @@ biome("jungle", temperature=0.95, downfall=0.9, precipitation=True,
 biome("safari_border", temperature=0.3, downfall=0.3, precipitation=True,
       sky=0x7A9BCC, fog=0xBCC8D8, water=0x3F76E4, water_fog=0x050533, grass=0x7FA05A, foliage=0x6A9040,
       feats=["minecraft:trees_grove", FREEZE])
+
+
+# Vanilla mangroves at marsh density (the mangrove swamp uses 25 per chunk, a closed canopy).
+write("worldgen/placed_feature/trees_mangrove_sparse.json", {
+    "feature": "minecraft:mangrove_vegetation",
+    "placement": [
+        {"type": "minecraft:count", "count": {"type": "minecraft:uniform", "min_inclusive": 0, "max_inclusive": 2}},
+        {"type": "minecraft:in_square"},
+        {"type": "minecraft:surface_water_depth_filter", "max_water_depth": 5},
+        {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR"},
+        {"type": "minecraft:biome"},
+        {"type": "minecraft:block_predicate_filter", "predicate": {
+            "type": "minecraft:would_survive",
+            "state": {"Name": "minecraft:mangrove_propagule",
+                      "Properties": {"age": "0", "hanging": "false", "stage": "0", "waterlogged": "false"}}}},
+    ],
+})
 
 
 # --------------------------------------------------------------------------- surface rules
@@ -260,7 +280,9 @@ surface = seq(
               steep={"type": "minecraft:bandlands"},
               extra_top=[cond(y_above(SEA_LEVEL + 26, 1), {"type": "minecraft:bandlands"}),
                          cond(noise(0.5, 0.7), block("minecraft:red_sand"))]),
-    zone_rule(["tundra"], block("minecraft:snow_block"), block("minecraft:dirt"), GRAVEL, GRAVEL,
+    # Stone filler: vanilla's "steep" check only sees north/east-facing slopes, so the other cliff
+    # faces show the filler, which should be rock rather than dirt stripes.
+    zone_rule(["tundra"], block("minecraft:snow_block"), STONE, GRAVEL, GRAVEL,
               steep=STONE,
               extra_top=[cond(y_above(150, 1), block("minecraft:packed_ice")),
                          cond(noise(-0.2, 0.0), block("minecraft:grass_block", snowy=True))]),
@@ -274,7 +296,7 @@ surface = seq(
     zone_rule(["jungle"], GRASS, DIRT, block("minecraft:mud"), DIRT,
               extra_top=[cond(noise(-0.9, -0.6), block("minecraft:podzol", snowy=False)),
                          cond(noise(0.6, 0.85), block("minecraft:moss_block"))]),
-    zone_rule(["safari_border"], GRASS, DIRT, GRAVEL, GRAVEL, steep=STONE,
+    zone_rule(["safari_border"], GRASS, STONE, GRAVEL, GRAVEL, steep=STONE,
               extra_top=[cond(y_above(140, 1), block("minecraft:snow_block")),
                          cond(noise(0.2, 0.6), GRAVEL)]),
     # Deeper rock layers
@@ -342,5 +364,7 @@ write("dimension/safari.json", {
 
 write("worldgen/configured_feature/zone_path.json", {"type": f"{NS}:zone_path", "config": {}})
 write("worldgen/placed_feature/zone_path.json", {"feature": f"{NS}:zone_path", "placement": []})
+write("worldgen/configured_feature/zone_path_cleanup.json", {"type": f"{NS}:zone_path_cleanup", "config": {}})
+write("worldgen/placed_feature/zone_path_cleanup.json", {"feature": f"{NS}:zone_path_cleanup", "placement": []})
 
 print("worldgen written to", OUT)

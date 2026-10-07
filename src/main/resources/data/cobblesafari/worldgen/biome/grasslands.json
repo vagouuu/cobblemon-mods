@@ -54,6 +54,7 @@
       "minecraft:patch_pumpkin"
     ],
     [
+      "cobblesafari:zone_path_cleanup",
       "minecraft:freeze_top_layer"
     ]
   ]

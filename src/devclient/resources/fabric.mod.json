@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "cobblesafari-devclient",
+  "version": "1.0.0",
+  "name": "Cobble Safari Zone - screenshot automation",
+  "description": "Dev only: drives a client through the Safari and saves screenshots. Not part of the released jar.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.vagouuu.cobblesafari.devclient.AutoShot"]
+  },
+  "depends": {
+    "cobblesafari": "*"
+  }
+}

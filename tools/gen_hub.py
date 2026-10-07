@@ -195,13 +195,12 @@ for x, z in ((4, 0), (-4, 0), (0, 4), (0, -4)):
     put(x, 8, z, "minecraft:chain", axis="y")  # hangs from the roof ring at y=9
     put(x, 7, z, "minecraft:lantern", hanging=True)
 
-# North: Safari desk (the Safari NPC stands behind it at z=-5)
+# North: Safari desk, waist-high so the Safari NPC standing right behind it (z=-4) stays visible
 for x in range(-3, 4):
     if abs(x) == 3:
         put(x, 1, -3, "minecraft:barrel", facing="up")
     else:
         put(x, 1, -3, "minecraft:stripped_spruce_wood", axis="x")
-        put(x, 2, -3, "minecraft:spruce_slab", type="bottom")
 for x in (-6, -5, 5, 6):
     for y in (1, 2):
         put(x, y, -6, "minecraft:bookshelf")

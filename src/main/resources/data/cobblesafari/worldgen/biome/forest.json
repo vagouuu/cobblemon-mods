@@ -60,6 +60,7 @@
       "minecraft:red_mushroom_normal"
     ],
     [
+      "cobblesafari:zone_path_cleanup",
       "minecraft:freeze_top_layer"
     ]
   ]

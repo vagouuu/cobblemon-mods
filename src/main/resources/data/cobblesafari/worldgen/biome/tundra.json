@@ -62,6 +62,7 @@
       "minecraft:patch_large_fern"
     ],
     [
+      "cobblesafari:zone_path_cleanup",
       "minecraft:freeze_top_layer"
     ]
   ]

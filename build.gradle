@@ -1,5 +1,8 @@
 plugins {
     id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    // No Kotlin sources here: applying the Kotlin plugin makes Loom remap the Kotlin metadata of
+    // Cobblemon (a Kotlin mod) to Mojang names, which Cobblemon needs to start in dev runs.
+    id 'org.jetbrains.kotlin.jvm' version "${kotlin_plugin_version}"
 }
 
 version = project.mod_version
@@ -17,14 +20,61 @@ repositories {
 }
 
 loom {
+    // Creates the "client" source set used below.
     splitEnvironmentSourceSets()
+}
 
+// In-game tests (Fabric GameTest), kept out of the released jar. Run with: ./gradlew runSelftest
+sourceSets {
+    gametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+    // Dev-only client automation that takes screenshots of the Safari: ./gradlew runAutoshot
+    devclient {
+        compileClasspath += main.compileClasspath + main.output + client.compileClasspath + client.output
+        runtimeClasspath += main.runtimeClasspath + main.output + client.runtimeClasspath + client.output
+    }
+}
+
+loom {
     mods {
         cobblesafari {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }
+        "cobblesafari-gametest" {
+            sourceSet sourceSets.gametest
+        }
+        "cobblesafari-devclient" {
+            sourceSet sourceSets.devclient
+        }
     }
+
+    runs {
+        // Runs the game tests on a normal dedicated server: Minecraft's own game-test server
+        // (runGametest) doesn't load data-pack dimensions, so the Safari wouldn't exist there.
+        selftest {
+            inherit server
+            name "Safari Self Test"
+            vmArg "-Dcobblesafari.selftest=true"
+            programArgs "--nogui"
+            runDir "build/selftest"
+            source sourceSets.gametest
+        }
+        autoshot {
+            inherit client
+            name "Auto Screenshots"
+            vmArg "-Dcobblesafari.autoshot=true"
+            programArgs "--width", "1280", "--height", "720"
+            runDir "build/autoshot"
+            source sourceSets.devclient
+        }
+    }
+}
+
+configurations {
+    cobblemonDevIcu { transitive = false }
 }
 
 dependencies {
@@ -34,8 +84,22 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // Cobblemon: we only compile against its event/entity API. It is a hard runtime dependency
-    // declared in fabric.mod.json and provided by the modpack.
+    // declared in fabric.mod.json and provided by the modpack (its Kotlin libraries are bundled in its jar).
     modCompileOnly("com.cobblemon:fabric:${project.cobblemon_version}") { transitive = false }
+    // ...and it is loaded in dev runs (runServer / runClient / runSelftest / runAutoshot) only.
+    modLocalRuntime("com.cobblemon:fabric:${project.cobblemon_version}") { transitive = false }
+    // Cobblemon needs the Kotlin runtime, which the modpack provides through Fabric Language Kotlin.
+    modLocalRuntime "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
+    // Cobblemon's battle engine (Showdown on GraalJS) and ICU: nested in its jar in production,
+    // but Loom does not unpack nested jars for dev runs, so add them explicitly.
+    localRuntime "org.graalvm.js:js:22.3.0"
+    localRuntime "org.graalvm.sdk:graal-sdk:22.3.0"
+    localRuntime "org.graalvm.regex:regex:22.3.0"
+    localRuntime "org.graalvm.truffle:truffle-api:22.3.0"
+    // icu4j is also a client-only Minecraft library, and Loom drops that file from server runs, so add
+    // Cobblemon's own version as a separately resolved file.
+    cobblemonDevIcu "com.ibm.icu:icu4j:71.1"
+    localRuntime files(configurations.cobblemonDevIcu)
     // Cobblemon's API is Kotlin; its signatures reference kotlin.Unit / kotlin.jvm.functions.*
     compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${project.kotlin_stdlib_version}"
 

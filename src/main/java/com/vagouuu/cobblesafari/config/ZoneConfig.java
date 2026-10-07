@@ -62,7 +62,7 @@ public class ZoneConfig {
         /** Yaw players face on arrival (180 = north). */
         public float arrivalYaw = 180.0f;
         /** Safari NPC (Cobblemon NPC class) position, relative to the hub ground centre. */
-        public int[] guideNpc = {0, 1, -5};
+        public int[] guideNpc = {0, 1, -4};
         /** Quest NPC position, relative to the hub ground centre. */
         public int[] questNpc = {0, 1, 4};
         /** Radius at which zone signposts are placed. */

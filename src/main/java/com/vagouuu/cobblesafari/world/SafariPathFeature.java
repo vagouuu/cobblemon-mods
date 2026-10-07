@@ -5,6 +5,8 @@ import com.vagouuu.cobblesafari.config.ZoneConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -49,9 +51,16 @@ public class SafariPathFeature extends Feature<NoneFeatureConfiguration> {
                 ZoneLayout.PathHit hit = layout.pathAt(x, z);
                 if (hit == null) continue;
 
+                // Find the real ground: neighbouring chunks may already have grown trees over this column.
                 int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
                 pos.set(x, top, z);
                 BlockState surface = level.getBlockState(pos);
+                while (top > seaLevel - 16 && (surface.isAir() || surface.is(BlockTags.LEAVES)
+                        || (!surface.blocksMotion() && surface.getFluidState().isEmpty()))) {
+                    pos.set(x, --top, z);
+                    surface = level.getBlockState(pos);
+                }
+                if (surface.is(BlockTags.LOGS)) continue; // a trunk stands here: the path goes around it
 
                 if (hit.lantern()) {
                     if (!surface.getFluidState().isEmpty() || !surface.isSolidRender(level, pos)) continue;
@@ -68,6 +77,10 @@ public class SafariPathFeature extends Feature<NoneFeatureConfiguration> {
                 if (surface.getFluidState().is(Fluids.WATER) && top <= seaLevel) {
                     // Boardwalk across shallow water.
                     pos.setY(seaLevel);
+                    level.setBlock(pos, bridgeBlocks[hit.zone()], Block.UPDATE_CLIENTS);
+                    placed = true;
+                } else if (surface.getFluidState().is(FluidTags.LAVA)) {
+                    // Footbridge across a lava lake (the volcano's crimson planks don't burn).
                     level.setBlock(pos, bridgeBlocks[hit.zone()], Block.UPDATE_CLIENTS);
                     placed = true;
                 } else if (surface.getFluidState().isEmpty() && surface.isSolidRender(level, pos)) {

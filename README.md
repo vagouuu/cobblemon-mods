@@ -9,7 +9,7 @@ currency, economy, inventory or quest system.
 | Need | Existing system used | How |
 |---|---|---|
 | Safari Balls | Cobblemon `cobblemon:safari_ball` | 32 handed out at the gate (marked, taken back on exit) |
-| Safari Ticket | Academy mod (`academy:safari_ticket`, see [Verify](#to-verify-in-your-pack)) | 1 ticket = 30 min |
+| Safari Ticket | Academy mod (`academy:safari_ticket`) | 1 ticket = 30 min |
 | Gold | Numismatic Overhaul `numismatic-overhaul:gold_coin`, purse, or coins worth the same | 1 gold = 30 min |
 | Quests | FTB Quests | A "Safari Zone" chapter using FTB's built-in task types |
 | Pokémon spawns | Cobblemon spawn pools (`spawn_pool_world`) | One data file per zone |
@@ -52,16 +52,17 @@ The hub (Safari Lodge) is at `0, 72, 0`. The 8 zones are meandering wedges aroun
 |---|---|---|---|
 | 1 | Grasslands | golden rolling savanna | Nidoran, Doduo, Ponyta, Mareep, Rhyhorn, Girafarig, **Tauros, Kangaskhan, Chansey, Snorlax** |
 | 2 | Forest | birch/oak hills, podzol, mushrooms | Caterpie, Weedle, Venonat, Paras, Pineco, Teddiursa, **Scyther, Pinsir, Heracross** |
-| 3 | Wetlands | mud, mangroves, swamp pools | Wooper, Croagunk, Skorupi, Yanma, Shellos, Quagsire (rain), Carnivine, **Toxicroak, Kecleon, Goomy** |
+| 3 | Wetlands | open marsh: mud, pools, scattered mangroves | Wooper, Croagunk, Skorupi, Yanma, Shellos, Quagsire (rain), Carnivine, **Toxicroak, Kecleon, Goomy** |
 | 4 | Lake | islands, sand/clay shores, boardwalks | Magikarp, Goldeen, Poliwag, Psyduck, Slowpoke, Marill, Lotad, **Dratini, Lapras, Dragonair** |
 | 5 | Canyon | terraced mesas, badlands bands, dunes | Sandshrew, Cubone, Trapinch, Cacnea, Phanpy, Hippopotas, Gligar, **Larvitar, Gible** |
 | 6 | Tundra | ridged snowy peaks, spruce, ice spikes | Swinub, Snorunt, Bergmite, Cubchoo, Spheal, Delibird, Seel, **Sneasel, Absol** |
 | 7 | Volcano | basalt, blackstone, magma, lava lakes, ash | Slugma, Numel, Torkoal, Houndour, Vulpix, Growlithe, Magby, **Magmar, Larvesta** |
 | 8 | Jungle | dense jungle, bamboo, melons | Aipom, Bellsprout, Pikipek, Pansage, Chatot, Tangela, Breloom, **Tropius, Heracross, Kecleon** |
 
-All species were checked as `implemented: true` in Cobblemon 1.7.1. Vanilla mobs are disabled in the
+All 99 spawn entries use species that are implemented in Cobblemon 1.8.1. Vanilla mobs are disabled in the
 Safari, and there are no caves or ores. Each zone has its own sky, fog, water, grass and foliage
 colours, ambient particles (ash, spores) and music.
+
 
 ## 3. How a visit works
 
@@ -73,7 +74,7 @@ colours, ambient particles (ash, spores) and music.
    3. any Numismatic coins worth the same (change is given back).
 3. You arrive in the Lodge with **32 Safari Balls**. These are marked "Safari Zone issue": they are taken back when you
    leave, and one that is somehow carried out (for example in a backpack) is confiscated if it's used outside.
-   - The **Safari Warden** NPC shows your time left, the zones you've discovered, a quest button and a "Leave early" button.
+   - The **Safari Warden** NPC shows your time left, the zones you've discovered, a quest button and a "Leave Safari" button.
    - The **Safari Ranger** NPC opens the Safari chapter in FTB Quests.
 4. **HUD** (`SAFARI TIME 29:42` plus the current zone and a progress bar). Warnings at 10, 5 and 2 minutes, 60 and 30
    seconds, then a 10…1 countdown title.
@@ -179,35 +180,57 @@ Change NPC skins in-game with Cobblemon's `/npcedit`.
 - **Runtime:** one pass per second over the players inside the Safari only. Everything else is
   event-driven through Cobblemon and Fabric events.
 
-## 8. Building
+## 8. Building and testing
 
 ```
-./gradlew build      # -> build/libs/cobblesafari-1.0.0.jar   (JDK 21)
+./gradlew build          # -> build/libs/cobblesafari-1.0.0.jar   (JDK 21)
+./gradlew runSelftest    # dev only: in-game tests on a dedicated server with Cobblemon 1.8.1
+./gradlew runAutoshot    # dev only: drives a client through the Safari and saves screenshots
 ```
 
-The build follows Fabric's official 1.21.1 template: Gradle 9.7.1, Loom `1.18-SNAPSHOT`
-(`net.fabricmc.fabric-loom-remap`), Mojang mappings, Fabric API `0.116.17+1.21.1`.
-Set `cobblemon_version` in `gradle.properties` to the Cobblemon version in your pack
-(`com.cobblemon:fabric:<mod>+1.21.1`). The code only uses APIs present in both 1.7.1 and 1.8.1. The regeneration scripts are in `tools/`:
+- Gradle 9.7.1 wrapper, Loom 1.17.21 (`net.fabricmc.fabric-loom-remap`, the newest Loom that runs on
+  Java 21), Mojang mappings, Fabric API `0.116.17+1.21.1`, Fabric Loader 0.18.1.
+- Cobblemon `com.cobblemon:fabric:1.8.1+1.21.1` is a compile-only dependency (set `cobblemon_version`
+  in `gradle.properties` to match your pack). For dev runs, Fabric Language Kotlin, GraalJS and ICU
+  are added because Loom doesn't unpack the libraries nested in Cobblemon's jar. The Kotlin Gradle
+  plugin is applied only so Loom remaps Cobblemon's Kotlin metadata; the mod has no Kotlin code.
+- The `gametest` and `devclient` source sets are dev-only mods and are not part of the released jar.
+- `tools/`: `gen_worldgen.py` (biomes and terrain), `gen_hub.py` (hub structure),
+  `gen_ftb_chapter.py` (quests; `--ticket <id>`), `gen_textures.py`.
 
-- `gen_worldgen.py` (biomes and terrain)
-- `gen_hub.py` (hub structure)
-- `gen_ftb_chapter.py` (quests; `--ticket <id>`)
-- `gen_textures.py`
+### In-game tests
+
+Minecraft's game-test server doesn't load data-pack dimensions, so `runSelftest` starts a normal
+dedicated server on a fresh world, runs the Fabric game tests in `src/gametest` and writes
+`build/selftest/selftest-report.txt`. All 12 tests pass with Cobblemon 1.8.1:
+
+| Test | Checks |
+|---|---|
+| `layoutAndBiomes` | each zone's biome along its centre line; hub and border biomes |
+| `zoneTerrainAndPaths` | surface blocks and heights in each zone; the path laid along each zone's centre line |
+| `hubSignsAndNpcs` | hub structure, one signpost per zone, the two Cobblemon NPCs |
+| `dataLoaded` | NPC classes, MoLang scripts, advancements, stats, biomes and the bundled quest chapter |
+| `ticketVisitLifecycle` | pay with a ticket, arrive at the hub with 32 Safari Balls; at 00:00 you're back at the exact spot and the balls are taken back |
+| `goldPaymentAndOfflinePause` | pay with gold (refused without it), forged payment packets ignored, the timer stops while offline |
+| `academyRules` | Poké Ball refused / Safari Ball accepted, terrain protected, a real Cobblemon battle cancelled, dropped balls stay marked, leaving another way ends the visit, smuggled balls confiscated, players without a session sent home |
+| `creativeOnlyPortal` | only creative players can place the portal; walking into it opens the gate screen once |
+| `questProgress` | capture and zone-discovery stats and advancements used by the FTB Quests chapter |
+| `npcsOpenMenus` | both NPCs: Cobblemon interaction → MoLang script → command → screen or message |
+| `pokemonSpawnPerZone` | Cobblemon's `/checkspawn` in each zone lists that zone's species and no overworld ones |
+| `edgeFenceAndDeath` | players are pushed back from the outer edge; dying ends the visit |
+
+`runAutoshot` walks a client through the hub and the 8 zones and opens both screens, which is how
+the HUD, the menus and the terrain were checked visually.
 
 ## To verify in your pack
 
-- **Safari Ticket id.** The Academy mod's jar was not available, so `academy:safari_ticket` is a best
-  guess. Hold a ticket with **F3+H** on. If the id differs, set `ticket.item` in `config.json` and
-  regenerate the quest chapter with `python3 tools/gen_ftb_chapter.py --ticket <id>`.
-  The server log prints an error at startup if the item doesn't exist.
-- **Build status.** This environment's network policy blocked the Fabric, Mojang and Cobblemon Maven
-  repositories, so the jar has **not been compiled or run yet**. What was checked instead:
-  - every Java file parses (`javac`, which then stops only at the missing Minecraft libraries);
-  - Minecraft method names and signatures against Parchment's 1.21.1 mapping data;
-  - Fabric API callbacks against Fabric API's 1.21.1 source;
-  - Cobblemon (1.7.1 and 1.8.1), Numismatic Overhaul (1.21.1) and FTB Quests (2101.x) APIs against their source;
-  - every block state, property, particle, sound and item ID against the vanilla 1.21.1 registries;
-  - Safari species against Cobblemon's `implemented` flag.
+These parts depend on mods that couldn't be downloaded into the build environment, so the tests
+used stand-in items (paper for the ticket, a gold ingot or nugget for gold):
 
-  The first real build may still turn up small compile errors; they should be quick to fix.
+- **Gold payment through Numismatic Overhaul**: the gold coin, the purse and change in other coins.
+  This code calls Numismatic through reflection and was checked against its 1.21.1 source.
+  If Numismatic isn't found, only the plain item in `gold.item` is accepted.
+- **The Safari Ticket** (`academy:safari_ticket`): the server log prints an error at startup if the
+  item doesn't exist.
+- **The FTB Quests chapter**: it is copied into `config/ftbquests/quests/chapters/` on first launch.
+  Check that it shows up, and that the Safari Ranger opens it.

@@ -57,7 +57,7 @@
     [],
     [
       "minecraft:glow_lichen",
-      "minecraft:trees_mangrove",
+      "cobblesafari:trees_mangrove_sparse",
       "minecraft:trees_swamp",
       "minecraft:flower_swamp",
       "minecraft:patch_grass_normal",
@@ -68,6 +68,7 @@
       "minecraft:seagrass_swamp"
     ],
     [
+      "cobblesafari:zone_path_cleanup",
       "minecraft:freeze_top_layer"
     ]
   ]

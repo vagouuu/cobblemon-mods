@@ -59,6 +59,7 @@
       "minecraft:seagrass_river"
     ],
     [
+      "cobblesafari:zone_path_cleanup",
       "minecraft:freeze_top_layer"
     ]
   ]

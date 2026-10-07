@@ -15,6 +15,7 @@ public final class SafariWorld {
     public static final ResourceKey<Level> SAFARI = ResourceKey.create(Registries.DIMENSION, CobbleSafari.id("safari"));
 
     public static final SafariPathFeature PATH_FEATURE = new SafariPathFeature(NoneFeatureConfiguration.CODEC);
+    public static final SafariPathCleanupFeature PATH_CLEANUP_FEATURE = new SafariPathCleanupFeature(NoneFeatureConfiguration.CODEC);
 
     private SafariWorld() {
     }
@@ -23,6 +24,7 @@ public final class SafariWorld {
         Registry.register(BuiltInRegistries.BIOME_SOURCE, CobbleSafari.id("safari_zones"), SafariBiomeSource.CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, CobbleSafari.id("surface_height"), SafariSurfaceHeight.CODEC.codec());
         Registry.register(BuiltInRegistries.FEATURE, CobbleSafari.id("zone_path"), PATH_FEATURE);
+        Registry.register(BuiltInRegistries.FEATURE, CobbleSafari.id("zone_path_cleanup"), PATH_CLEANUP_FEATURE);
     }
 
     public static boolean isSafari(Level level) {
