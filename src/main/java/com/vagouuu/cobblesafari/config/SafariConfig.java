@@ -9,6 +9,9 @@ import java.util.List;
  * this mod never registers its own ticket, currency or ball.
  */
 public class SafariConfig {
+    /** Set by the mod: older files are brought up to date on load (see ConfigManager). */
+    public int configVersion = 0;
+
     /** Length of one Safari visit, in minutes of online play time. */
     public int sessionDurationMinutes = 30;
 
@@ -23,20 +26,33 @@ public class SafariConfig {
     /** How often (seconds) the server re-sends the authoritative remaining time to the HUD. */
     public int hudSyncIntervalSeconds = 15;
 
-    /** Species (Cobblemon ids, lowercase) that count as "rare" for quests, stats and announcements. */
+    /**
+     * Species (Cobblemon ids, lowercase) that count as "rare" for quests, stats and announcements:
+     * the rare and ultra-rare spawns of the Safari (printed by tools/gen_spawns.py).
+     */
     public List<String> rarePokemon = new ArrayList<>(List.of(
-            "kangaskhan", "tauros", "chansey", "snorlax", "scyther", "pinsir", "heracross",
-            "toxicroak", "kecleon", "goomy", "dratini", "dragonair", "lapras", "larvitar", "gible",
-            "sneasel", "absol", "magmar", "larvesta", "tropius"));
+            "absol", "aerodactyl", "arceus", "archaludon", "armarouge", "axew", "bagon", "beldum",
+            "blacephalon", "blaziken", "blissey", "brutebonnet", "celebi", "deino", "deoxys", "diancie",
+            "dragonite", "dreepy", "dusknoir", "frigibax", "gardevoir", "genesect", "gengar", "gholdengo",
+            "gible", "goomy", "happiny", "hoopa", "ironleaves", "ironmoth", "ironvaliant", "jangmoo",
+            "jirachi", "keldeo", "kingambit", "lucario", "luxray", "magcargo", "magearna", "mamoswine",
+            "manaphy", "marshadow", "meltan", "mew", "milotic", "pecharunt", "phione", "ragingbolt",
+            "sceptile", "screamtail", "scyther", "shaymin", "slitherwing", "snorlax", "spiritomb", "sylveon",
+            "togekiss", "tyranitar", "ursaluna", "victini", "volcanion", "wailord", "walkingwake", "zeraora"));
     public boolean shinyCountsAsRare = true;
     /** Tell everyone inside the Safari when a rare Pokémon spawns, Academy style. */
     public boolean announceRareSpawns = true;
 
     /** FTB Quests chapter opened by the Quest NPC (hex id from the shipped chapter file). */
     public String questChapterId = "5AFA212C00000001";
-    /** Copy the bundled Safari chapter into config/ftbquests/quests/chapters once, if FTB Quests is present. */
+    /**
+     * Copy the bundled Safari chapter into config/ftbquests/quests/chapters if FTB Quests is present, and again
+     * when an update of the mod changes it (the replaced file is kept as config/cobblesafari/safari_zone.snbt.bak).
+     * Set to false to keep a chapter edited with FTB's editor across updates.
+     */
     public boolean installFtbQuestsChapter = true;
-    public boolean ftbQuestsChapterInstalled = false;
+    /** Set by the mod: fingerprint of the chapter it last installed. */
+    public String ftbQuestsChapterVersion = "";
 
     /** Seconds before walking into a portal re-opens the entry screen. */
     public int portalScreenCooldownSeconds = 3;

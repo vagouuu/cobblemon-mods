@@ -5,8 +5,9 @@ Run from the repository root:
     python3 tools/gen_ftb_chapter.py [--ticket academy:safari_ticket] [--gold numismatic-overhaul:gold_coin]
 
 Output: src/main/resources/cobblesafari_extras/ftbquests/safari_zone.snbt
-The mod copies it once into config/ftbquests/quests/chapters/ on first launch (see config.json
-"installFtbQuestsChapter"); afterwards edit it with FTB Quests' in-game editor like any chapter.
+The mod copies it into config/ftbquests/quests/chapters/ on launch, and again after an update that changes
+this file (see config.json "installFtbQuestsChapter"); in between it can be edited with FTB Quests' in-game
+editor like any chapter.
 
 Tasks only use FTB Quests' built-in task types:
   * dimension    - visit the Safari
@@ -28,14 +29,16 @@ CHAPTER_ID = "5AFA212C00000001"  # keep in sync with questChapterId in config.js
 OUT = os.path.join("src", "main", "resources", "cobblesafari_extras", "ftbquests", "safari_zone.snbt")
 
 ZONES = [  # id, display name, legend species, legend display name (zone order = zones.json)
-    ("grasslands", "Grasslands", "tauros", "Tauros"),
+    # Legends are rare spawns of their zone (tools/gen_spawns.py), so they have a capture advancement
+    # and their sightings are announced.
+    ("grasslands", "Grasslands", "snorlax", "Snorlax"),
     ("forest", "Forest", "scyther", "Scyther"),
-    ("wetlands", "Wetlands", "toxicroak", "Toxicroak"),
-    ("lake", "Lake", "dratini", "Dratini"),
-    ("canyon", "Canyon", "larvitar", "Larvitar"),
+    ("wetlands", "Wetlands", "gengar", "Gengar"),
+    ("lake", "Lake", "milotic", "Milotic"),
+    ("canyon", "Canyon", "aerodactyl", "Aerodactyl"),
     ("tundra", "Tundra", "absol", "Absol"),
-    ("volcano", "Volcano", "magmar", "Magmar"),
-    ("jungle", "Jungle", "tropius", "Tropius"),
+    ("volcano", "Volcano", "tyranitar", "Tyranitar"),
+    ("jungle", "Jungle", "sylveon", "Sylveon"),
 ]
 
 _counter = {"q": 0x100, "t": 0x200, "r": 0x300}
@@ -108,8 +111,9 @@ for i, (zid, name, species, species_name) in enumerate(ZONES):
         ex, ey, [task("advancement", advancement=f"cobblesafari:explore/{zid}", criterion="")],
         [item_reward(T, 1)], deps=[welcome], icon="minecraft:filled_map")
     lx, ly = round(math.cos(a) * 7, 1), round(math.sin(a) * 7, 1)
+    article = "an" if species_name[0] in "AEIOU" else "a"
     legend_ids[zid] = quest(
-        f"{species_name} of the {name}", f"Catch a {species_name} in the Safari",
+        f"{species_name} of the {name}", f"Catch {article} {species_name} in the Safari",
         [f"A rare Pokémon of the &e{name}&r zone. Keep an eye on the chat: rare sightings are announced!"],
         lx, ly, [task("advancement", advancement=f"cobblesafari:capture/{species}", criterion="")],
         [item_reward(T, 2), item_reward(G, 1)], deps=[explore_ids[zid]], icon="cobblemon:safari_ball",

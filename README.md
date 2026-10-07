@@ -12,7 +12,7 @@ currency, economy, inventory or quest system.
 | Safari Ticket | Academy mod (`academy:safari_ticket`) | 1 ticket = 30 min |
 | Gold | Numismatic Overhaul `numismatic-overhaul:gold_coin`, purse, or coins worth the same | 1 gold = 30 min |
 | Quests | FTB Quests | A "Safari Zone" chapter using FTB's built-in task types |
-| Pokémon spawns | Cobblemon spawn pools (`spawn_pool_world`) | One data file per zone |
+| Pokémon spawns | Cobblemon spawn pools (`spawn_pool_world`) | One data file per zone, plus one for all zones |
 | NPCs | Cobblemon NPC classes and MoLang scripts | Safari Warden and Safari Ranger in the hub |
 | Rules | Cobblemon events (`BATTLE_STARTED_PRE`, `THROWN_POKEBALL_HIT`, `POKEMON_CAPTURED`, `ENTITY_SPAWN`) | Event-driven, no per-tick scanning |
 | Trees, plants, rocks | Regions Unexplored and Oh The Biomes We've Gone (both in the pack) | Used by id when the world generates; vanilla fallback if a mod is missing |
@@ -49,20 +49,52 @@ How this mod interprets it:
 
 The hub (Safari Lodge) is at `0, 72, 0`. The 8 zones are meandering wedges around it, and a cliff wall rings the edge (radius 768).
 
-| # | Zone | Terrain | Highlights (rare in **bold**) |
-|---|---|---|---|
-| 1 | Grasslands | golden savanna: baobabs, acacias, steppe grass, prairie flowers, boulders | Nidoran, Doduo, Ponyta, Mareep, Rhyhorn, Girafarig, **Tauros, Kangaskhan, Chansey, Snorlax** |
-| 2 | Forest | autumn maple woods: red, orange and silver maples, silver birch, fallen logs, leaf litter, mossy boulders | Caterpie, Weedle, Venonat, Paras, Pineco, Teddiursa, **Scyther, Pinsir, Heracross** |
-| 3 | Wetlands | open marsh: cypresses, willows, mangroves, cattails, duckweed and lilies | Wooper, Croagunk, Skorupi, Yanma, Shellos, Quagsire (rain), Carnivine, **Toxicroak, Kecleon, Goomy** |
-| 4 | Lake | islands and shores: willows, magnolias, jacarandas, cherry trees, reeds, lilies, boardwalk | Magikarp, Goldeen, Poliwag, Psyduck, Slowpoke, Marill, Lotad, **Dratini, Lapras, Dragonair** |
-| 5 | Canyon | terraced mesas: Joshua trees, saguaros, yuccas, palo verdes, cacti, terracotta boulders | Sandshrew, Cubone, Trapinch, Cacnea, Phanpy, Hippopotas, Gligar, **Larvitar, Gible** |
-| 6 | Tundra | snowy ridges: pines, larches, blue spruces, ice spires, snow grass, fallen pines | Swinub, Snorunt, Bergmite, Cubchoo, Spheal, Delibird, Seel, **Sneasel, Absol** |
-| 7 | Volcano | ashen crater: a lava-filled cone, ash vents, basalt columns, lava falls, ashen trees | Slugma, Numel, Torkoal, Houndour, Vulpix, Growlithe, Magby, **Magmar, Larvesta** |
-| 8 | Jungle | rainforest: kapok and mahogany giants, palms, elephant ears, tropical flowers, bamboo | Aipom, Bellsprout, Pikipek, Pansage, Chatot, Tangela, Breloom, **Tropius, Heracross, Kecleon** |
+| # | Zone | Terrain |
+|---|---|---|
+| 1 | Grasslands | golden savanna: baobabs, acacias, steppe grass, prairie flowers, boulders |
+| 2 | Forest | autumn maple woods: red, orange and silver maples, silver birch, fallen logs, leaf litter, mossy boulders |
+| 3 | Wetlands | open marsh: cypresses, willows, mangroves, cattails, duckweed and lilies |
+| 4 | Lake | islands and shores: willows, magnolias, jacarandas, cherry trees, reeds, lilies, boardwalk |
+| 5 | Canyon | terraced mesas: Joshua trees, saguaros, yuccas, palo verdes, cacti, terracotta boulders |
+| 6 | Tundra | snowy ridges: pines, larches, blue spruces, ice spires, snow grass, fallen pines |
+| 7 | Volcano | ashen crater: a lava-filled cone, ash vents, basalt columns, lava falls, ashen trees |
+| 8 | Jungle | rainforest: kapok and mahogany giants, palms, elephant ears, tropical flowers, bamboo |
 
-All 99 spawn entries use species that are implemented in Cobblemon 1.8.1. Vanilla mobs are disabled in the
-Safari, and there are no caves or ores. Each zone has its own sky, fog, water, grass and foliage
-colours, ambient particles (ash, spores) and music.
+Vanilla mobs are disabled in the Safari, and there are no caves or ores. Each zone has its own sky, fog,
+water, grass and foliage colours, ambient particles (ash, spores) and music.
+
+### Pokémon
+
+Each zone has its own Pokémon (`spawn_pool_world/<zone>.json`), and a few live in every zone
+(`everywhere.json`). Cobblemon first rolls a rarity bucket, then picks a Pokémon of that bucket by weight:
+
+| Common | Uncommon | Rare | Ultra-rare |
+|---|---|---|---|
+| 94.3 % | 5 % | 0.5 % | 0.2 % |
+
+| Zone (types) | Common | Uncommon | Rare | Ultra-rare |
+|---|---|---|---|---|
+| Grasslands (grass starters; Normal, Fairy, Psychic, Dark) | Chikorita, Chespin, Rowlet, Eevee, Zorua · Lillipup, Girafarig, Snubbull, Poochyena, Fidough, Spoink | Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon, Sylveon, Rotom, Heracross | Gardevoir, Snorlax | Axew, Bagon, Togekiss, Dusknoir, Kingambit, Celebi, Shaymin, Iron Leaves, Slither Wing |
+| Forest (Bug, Fire, Grass, Fighting) | Charmander, Chimchar, Tepig, Fuecoco, Bulbasaur, Turtwig, Grookey, Sprigatito · Caterpie, Weedle, Venonat, Paras, Pineco, Mankey | Kangaskhan, Pinsir | Scyther | Mew, Iron Valiant, Brute Bonnet, Victini, Hoopa, Iron Moth, Jangmo-o, Armarouge |
+| Wetlands (Ghost, Poison, Water) | Treecko, Snivy, Litten, Tepig · Gastly, Wooper, Croagunk, Shellos, Grimer, Shuppet | Grovyle, Haunter, Mimikyu | Gengar, Sceptile | Deoxys, Marshadow, Pecharunt, Spiritomb, Deino, Dreepy, Goomy |
+| Lake (water starters, lake giants) | Squirtle, Mudkip, Froakie, Popplio, Sobble · Magikarp, Goldeen, Psyduck, Marill, Wailmer | Lapras, Gyarados | Wailord, Milotic | Keldeo, Volcanion, Walking Wake, Jirachi, Manaphy, Phione, Milotic |
+| Canyon and Volcano (Ground, Rock, Fire, Steel) | Torchic, Scorbunny, Larvesta · Slugma, Numel, Geodude, Sandshrew, Cubone, Aron, Rolycoly, Trapinch | Combusken, Onix | Tyranitar, Aerodactyl, Blaziken | Arceus, Diancie, Genesect, Gible, Beldum, Magcargo, Blacephalon, Gholdengo |
+| Tundra (Ice, Fighting, Electric) | Shinx, Elekid · Swinub, Snorunt, Cubchoo, Spheal, Crabrawler, Electrike, Meditite | Riolu, Luxio, Piloswine, Sneasel | Luxray, Mamoswine, Absol | Lucario, Dragonite, Magearna, Meltan, Zeraora, Frigibax, Archaludon, Ursaluna |
+| Jungle (Fairy, Psychic, Fire) | Fennekin, Cyndaquil, Ralts · Clefairy, Swirlix, Spritzee, Hatenna, Espurr, Litleo | Kirlia, Morelull | Gardevoir, Sylveon | Victini, Scream Tail, Raging Bolt |
+| Every zone | Chansey, Ditto, Rotom | | | Blissey, Happiny |
+
+- Common Pokémon before the `·` are the zone's featured ones (weight 6–10). The ones after it are other
+  Pokémon of the zone's types, with a lower weight (3–4), so the zone has more variety.
+- Magikarp, Goldeen, Gyarados, Milotic, Manaphy and Phione spawn in the lake's water; Wailmer, Lapras and
+  Wailord on its surface. Everything else spawns on land, in the open.
+- Levels go from 5–15 for the starters to 50–70 for the legendaries.
+- Several legendary, mythical and paradox Pokémon aren't implemented by Cobblemon 1.8.1 itself; Cobblemon
+  Academy 2.7.0 provides them with its CCC datapack.
+- Rare and ultra-rare Pokémon are announced in chat when they spawn, count for the rare quests
+  (`rarePokemon` in `config.json`) and each has a capture advancement.
+
+To change them, edit the tables in `tools/gen_spawns.py` and run it. It rewrites the spawn pools and the
+capture advancements, and prints the matching `rarePokemon` list.
 
 ### Trails
 
@@ -136,14 +168,16 @@ plants; in the modpack the zones use the mods' instead.
 
 ## 4. Quests (FTB Quests)
 
-On first launch the chapter `safari_zone.snbt` is copied once into
-`config/ftbquests/quests/chapters/`. After that it is a normal chapter you can edit in FTB's editor.
+On first launch the chapter `safari_zone.snbt` is copied into `config/ftbquests/quests/chapters/`.
+After that it is a normal chapter you can edit in FTB's editor. When an update of the mod changes the
+chapter (new Pokémon, for example), it is copied again once, and the previous file is kept as
+`config/cobblesafari/safari_zone.snbt.bak`. Set `installFtbQuestsChapter` to false to keep your own version.
 
 It has 26 quests:
 
 - **Welcome to the Safari**
 - **Explorer** quests for each of the 8 zones
-- **Legend** catches, one per zone (Tauros, Scyther, Toxicroak, Dratini, Larvitar, Absol, Magmar, Tropius)
+- **Legend** catches, one rare Pokémon per zone (Snorlax, Scyther, Gengar, Milotic, Aerodactyl, Absol, Tyranitar, Sylveon)
 - **Seasoned Explorer** (4 zones) and **Safari Cartographer** (all 8)
 - **First Catch**, then catch 10, 25 and 50
 - **Rare Find**, then **Rare Collector** (5 rare catches)
@@ -159,8 +193,8 @@ The quests only use FTB's built-in task types, fed by vanilla mechanisms the mod
 | `advancement` | `cobblesafari:explore/<zone>`, `cobblesafari:capture/<species>`, `capture/any`, `capture/rare`, `capture/shiny`, `capture/zone_<zone>` (hidden advancements, no toasts) |
 | `stat` | `cobblesafari:safari_captures`, `safari_rare_captures`, `safari_zones_discovered`, `safari_visits` |
 
-To add a quest for another species, copy one of the files in `data/cobblesafari/advancement/capture/`
-and change `species`. The `cobblesafari:safari_capture` trigger takes the optional conditions
+Every rare and ultra-rare species has a capture advancement, so a quest can ask for any of them. For another
+species, copy one of the files in `data/cobblesafari/advancement/capture/` and change `species`. The `cobblesafari:safari_capture` trigger takes the optional conditions
 `species`, `zone`, `rare` and `shiny`.
 
 ## 5. Configuration
@@ -175,8 +209,9 @@ and change `species`. The `cobblesafari:safari_capture` trigger takes the option
 | `safariBalls.issuedOnEntry` / `removeIssuedOnExit` / `allowedBalls` | 32 / true / `[cobblemon:safari_ball]` | balls handed out, and which balls work inside |
 | `rules.onlySafariBalls` / `blockBattles` / `protectTerrain` / `creativeBypass` | true | Academy rules |
 | `warningSeconds` | 600, 300, 120, 60, 30, 10…1 | warnings |
-| `rarePokemon`, `shinyCountsAsRare`, `announceRareSpawns` | see file | what counts as "rare" |
+| `rarePokemon`, `shinyCountsAsRare`, `announceRareSpawns` | the rare and ultra-rare spawns, true, true | what counts as "rare" |
 | `questChapterId`, `installFtbQuestsChapter` | chapter id, true | Quest NPC / FTB integration |
+| `configVersion`, `ftbQuestsChapterVersion` | set by the mod | an older file is updated on load: `rarePokemon` is reset to the new spawn pools' list (the old list is logged) |
 
 ### `config/cobblesafari/zones.json` (world layout; needs a restart, only affects new chunks)
 
@@ -191,7 +226,7 @@ Each zone has: `id`, `name`, `description`, `color`, `biome`, `pathBlock`, `brid
 
 | Path | What |
 |---|---|
-| `spawn_pool_world/<zone>.json` | **Pokémon per zone**: species, bucket (common/uncommon/rare/ultra-rare), level, weight, conditions (time, rain, sky…) |
+| `spawn_pool_world/<zone>.json`, `everywhere.json` | **Pokémon per zone** (generated by `tools/gen_spawns.py`): species, bucket (common/uncommon/rare/ultra-rare), level, weight, conditions (time, rain, sky…) |
 | `worldgen/biome/<zone>.json` | vegetation, colours, particles, music |
 | `worldgen/configured_feature/<zone>_*.json` | zone decorations (`cobblesafari:mod_feature`): weighted `options` (modpack features), vanilla `fallback`, `ground`, `water` (dry, rooted, surface, any) and `trail_clearance`; the density is in the matching `placed_feature` file |
 | `worldgen/noise_settings/safari.json` | surface blocks per zone |
@@ -240,14 +275,15 @@ Change NPC skins in-game with Cobblemon's `/npcedit`.
   are added because Loom doesn't unpack the libraries nested in Cobblemon's jar. The Kotlin Gradle
   plugin is applied only so Loom remaps Cobblemon's Kotlin metadata; the mod has no Kotlin code.
 - The `gametest` and `devclient` source sets are dev-only mods and are not part of the released jar.
-- `tools/`: `gen_worldgen.py` (biomes and terrain), `gen_hub.py` (hub structure),
+- `tools/`: `gen_worldgen.py` (biomes and terrain), `gen_spawns.py` (Pokémon), `gen_hub.py` (hub structure),
   `gen_ftb_chapter.py` (quests; `--ticket <id>`), `gen_textures.py`.
 
 ### In-game tests
 
 Minecraft's game-test server doesn't load data-pack dimensions, so `runSelftest` starts a normal
 dedicated server on a fresh world, runs the Fabric game tests in `src/gametest` and writes
-`build/selftest/selftest-report.txt`. All 13 tests pass with Cobblemon 1.8.1:
+`build/selftest/selftest-report.txt`. The 13 tests (all passed with Cobblemon 1.8.1 before the new spawn
+pools; not re-run since):
 
 | Test | Checks |
 |---|---|
@@ -279,8 +315,12 @@ fallbacks:
   If Numismatic isn't found, only the plain item in `gold.item` is accepted.
 - **The Safari Ticket** (`academy:safari_ticket`): the server log prints an error at startup if the
   item doesn't exist.
-- **The FTB Quests chapter**: it is copied into `config/ftbquests/quests/chapters/` on first launch.
+- **The FTB Quests chapter**: it is copied into `config/ftbquests/quests/chapters/` on first launch, and
+  again (with a backup) after an update that changes it.
   Check that it shows up, and that the Safari Ranger opens it.
 - **Modpack decorations**: the server log should say `Safari decorations from regions_unexplored: 103/103 found`
   and the same for `biomeswevegone`. Ids were checked against Regions Unexplored 0.5.6.1 and Oh The Biomes
   We've Gone 2.4.0–2.4.8; a different version may rename a few (the log lists them, and they fall back to vanilla).
+- **Pokémon from the CCC datapack**: the legendary, mythical and paradox Pokémon that Cobblemon 1.8.1
+  doesn't implement come from the pack. `/checkspawn ultra-rare` in a zone should list them (Arceus in the
+  Canyon or the Volcano, Iron Valiant in the Forest...).

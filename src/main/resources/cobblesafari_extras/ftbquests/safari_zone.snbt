@@ -118,16 +118,16 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Catch a Tauros in the Safari"
+			subtitle: "Catch a Snorlax in the Safari"
 			tasks: [
 				{
-					advancement: "cobblesafari:capture/tauros"
+					advancement: "cobblesafari:capture/snorlax"
 					criterion: ""
 					id: "5AFA212C00000203"
 					type: "advancement"
 				}
 			]
-			title: "Tauros of the Grasslands"
+			title: "Snorlax of the Grasslands"
 			x: 6.5d
 			y: 2.7d
 		}
@@ -282,16 +282,16 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Catch a Toxicroak in the Safari"
+			subtitle: "Catch a Gengar in the Safari"
 			tasks: [
 				{
-					advancement: "cobblesafari:capture/toxicroak"
+					advancement: "cobblesafari:capture/gengar"
 					criterion: ""
 					id: "5AFA212C00000207"
 					type: "advancement"
 				}
 			]
-			title: "Toxicroak of the Wetlands"
+			title: "Gengar of the Wetlands"
 			x: -2.7d
 			y: 6.5d
 		}
@@ -364,16 +364,16 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Catch a Dratini in the Safari"
+			subtitle: "Catch a Milotic in the Safari"
 			tasks: [
 				{
-					advancement: "cobblesafari:capture/dratini"
+					advancement: "cobblesafari:capture/milotic"
 					criterion: ""
 					id: "5AFA212C00000209"
 					type: "advancement"
 				}
 			]
-			title: "Dratini of the Lake"
+			title: "Milotic of the Lake"
 			x: -6.5d
 			y: 2.7d
 		}
@@ -446,16 +446,16 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Catch a Larvitar in the Safari"
+			subtitle: "Catch an Aerodactyl in the Safari"
 			tasks: [
 				{
-					advancement: "cobblesafari:capture/larvitar"
+					advancement: "cobblesafari:capture/aerodactyl"
 					criterion: ""
 					id: "5AFA212C0000020B"
 					type: "advancement"
 				}
 			]
-			title: "Larvitar of the Canyon"
+			title: "Aerodactyl of the Canyon"
 			x: -6.5d
 			y: -2.7d
 		}
@@ -528,7 +528,7 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Catch a Absol in the Safari"
+			subtitle: "Catch an Absol in the Safari"
 			tasks: [
 				{
 					advancement: "cobblesafari:capture/absol"
@@ -610,16 +610,16 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Catch a Magmar in the Safari"
+			subtitle: "Catch a Tyranitar in the Safari"
 			tasks: [
 				{
-					advancement: "cobblesafari:capture/magmar"
+					advancement: "cobblesafari:capture/tyranitar"
 					criterion: ""
 					id: "5AFA212C0000020F"
 					type: "advancement"
 				}
 			]
-			title: "Magmar of the Volcano"
+			title: "Tyranitar of the Volcano"
 			x: 2.7d
 			y: -6.5d
 		}
@@ -692,16 +692,16 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Catch a Tropius in the Safari"
+			subtitle: "Catch a Sylveon in the Safari"
 			tasks: [
 				{
-					advancement: "cobblesafari:capture/tropius"
+					advancement: "cobblesafari:capture/sylveon"
 					criterion: ""
 					id: "5AFA212C00000211"
 					type: "advancement"
 				}
 			]
-			title: "Tropius of the Jungle"
+			title: "Sylveon of the Jungle"
 			x: 6.5d
 			y: -2.7d
 		}

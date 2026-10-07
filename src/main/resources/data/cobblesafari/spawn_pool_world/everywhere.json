@@ -1,0 +1,117 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-everywhere-chansey",
+      "pokemon": "chansey",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "20-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands",
+          "cobblesafari:forest",
+          "cobblesafari:wetlands",
+          "cobblesafari:lake",
+          "cobblesafari:canyon",
+          "cobblesafari:tundra",
+          "cobblesafari:volcano",
+          "cobblesafari:jungle"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-everywhere-ditto",
+      "pokemon": "ditto",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "15-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands",
+          "cobblesafari:forest",
+          "cobblesafari:wetlands",
+          "cobblesafari:lake",
+          "cobblesafari:canyon",
+          "cobblesafari:tundra",
+          "cobblesafari:volcano",
+          "cobblesafari:jungle"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-everywhere-rotom",
+      "pokemon": "rotom",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "20-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands",
+          "cobblesafari:forest",
+          "cobblesafari:wetlands",
+          "cobblesafari:lake",
+          "cobblesafari:canyon",
+          "cobblesafari:tundra",
+          "cobblesafari:volcano",
+          "cobblesafari:jungle"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-everywhere-blissey",
+      "pokemon": "blissey",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "35-45",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands",
+          "cobblesafari:forest",
+          "cobblesafari:wetlands",
+          "cobblesafari:lake",
+          "cobblesafari:canyon",
+          "cobblesafari:tundra",
+          "cobblesafari:volcano",
+          "cobblesafari:jungle"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-everywhere-happiny",
+      "pokemon": "happiny",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "5-12",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands",
+          "cobblesafari:forest",
+          "cobblesafari:wetlands",
+          "cobblesafari:lake",
+          "cobblesafari:canyon",
+          "cobblesafari:tundra",
+          "cobblesafari:volcano",
+          "cobblesafari:jungle"
+        ],
+        "minSkyLight": 8
+      }
+    }
+  ]
+}

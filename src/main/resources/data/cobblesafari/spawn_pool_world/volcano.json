@@ -4,12 +4,12 @@
   "neededUninstalledMods": [],
   "spawns": [
     {
-      "id": "cobblesafari-volcano-slugma",
-      "pokemon": "slugma",
+      "id": "cobblesafari-volcano-torchic",
+      "pokemon": "torchic",
       "type": "pokemon",
-      "context": "grounded",
+      "spawnablePositionType": "grounded",
       "bucket": "common",
-      "level": "12-22",
+      "level": "5-15",
       "weight": 10,
       "condition": {
         "biomes": [
@@ -19,119 +19,13 @@
       }
     },
     {
-      "id": "cobblesafari-volcano-numel",
-      "pokemon": "numel",
+      "id": "cobblesafari-volcano-scorbunny",
+      "pokemon": "scorbunny",
       "type": "pokemon",
-      "context": "grounded",
+      "spawnablePositionType": "grounded",
       "bucket": "common",
-      "level": "12-22",
-      "weight": 9,
-      "condition": {
-        "biomes": [
-          "cobblesafari:volcano"
-        ],
-        "minSkyLight": 8
-      }
-    },
-    {
-      "id": "cobblesafari-volcano-torkoal",
-      "pokemon": "torkoal",
-      "type": "pokemon",
-      "context": "grounded",
-      "bucket": "common",
-      "level": "16-26",
-      "weight": 7,
-      "condition": {
-        "biomes": [
-          "cobblesafari:volcano"
-        ],
-        "minSkyLight": 8
-      }
-    },
-    {
-      "id": "cobblesafari-volcano-houndour-night",
-      "pokemon": "houndour",
-      "type": "pokemon",
-      "context": "grounded",
-      "bucket": "common",
-      "level": "14-24",
-      "weight": 7,
-      "condition": {
-        "biomes": [
-          "cobblesafari:volcano"
-        ],
-        "timeRange": "night",
-        "minSkyLight": 8
-      }
-    },
-    {
-      "id": "cobblesafari-volcano-vulpix",
-      "pokemon": "vulpix",
-      "type": "pokemon",
-      "context": "grounded",
-      "bucket": "common",
-      "level": "12-22",
-      "weight": 7,
-      "condition": {
-        "biomes": [
-          "cobblesafari:volcano"
-        ],
-        "minSkyLight": 8
-      }
-    },
-    {
-      "id": "cobblesafari-volcano-growlithe",
-      "pokemon": "growlithe",
-      "type": "pokemon",
-      "context": "grounded",
-      "bucket": "common",
-      "level": "12-22",
-      "weight": 7,
-      "condition": {
-        "biomes": [
-          "cobblesafari:volcano"
-        ],
-        "minSkyLight": 8
-      }
-    },
-    {
-      "id": "cobblesafari-volcano-magby",
-      "pokemon": "magby",
-      "type": "pokemon",
-      "context": "grounded",
-      "bucket": "uncommon",
-      "level": "14-24",
-      "weight": 5,
-      "condition": {
-        "biomes": [
-          "cobblesafari:volcano"
-        ],
-        "minSkyLight": 8
-      }
-    },
-    {
-      "id": "cobblesafari-volcano-camerupt",
-      "pokemon": "camerupt",
-      "type": "pokemon",
-      "context": "grounded",
-      "bucket": "uncommon",
-      "level": "30-38",
-      "weight": 3,
-      "condition": {
-        "biomes": [
-          "cobblesafari:volcano"
-        ],
-        "minSkyLight": 8
-      }
-    },
-    {
-      "id": "cobblesafari-volcano-magmar",
-      "pokemon": "magmar",
-      "type": "pokemon",
-      "context": "grounded",
-      "bucket": "rare",
-      "level": "26-36",
-      "weight": 4,
+      "level": "5-15",
+      "weight": 10,
       "condition": {
         "biomes": [
           "cobblesafari:volcano"
@@ -143,9 +37,324 @@
       "id": "cobblesafari-volcano-larvesta",
       "pokemon": "larvesta",
       "type": "pokemon",
-      "context": "grounded",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-slugma",
+      "pokemon": "slugma",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-numel",
+      "pokemon": "numel",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-geodude",
+      "pokemon": "geodude",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-sandshrew",
+      "pokemon": "sandshrew",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-cubone",
+      "pokemon": "cubone",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-aron",
+      "pokemon": "aron",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-rolycoly",
+      "pokemon": "rolycoly",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-trapinch",
+      "pokemon": "trapinch",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-combusken",
+      "pokemon": "combusken",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "18-30",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-onix",
+      "pokemon": "onix",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-tyranitar",
+      "pokemon": "tyranitar",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "40-50",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-aerodactyl",
+      "pokemon": "aerodactyl",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "30-40",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-blaziken",
+      "pokemon": "blaziken",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "36-46",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-arceus",
+      "pokemon": "arceus",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
       "bucket": "ultra-rare",
-      "level": "24-34",
+      "level": "55-70",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-diancie",
+      "pokemon": "diancie",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-genesect",
+      "pokemon": "genesect",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-gible",
+      "pokemon": "gible",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "10-20",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-beldum",
+      "pokemon": "beldum",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "10-20",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-magcargo",
+      "pokemon": "magcargo",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "30-40",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-blacephalon",
+      "pokemon": "blacephalon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:volcano"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-volcano-gholdengo",
+      "pokemon": "gholdengo",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "45-55",
       "weight": 1,
       "condition": {
         "biomes": [

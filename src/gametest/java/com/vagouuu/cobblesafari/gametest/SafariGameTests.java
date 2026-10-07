@@ -676,7 +676,7 @@ public class SafariGameTests implements FabricGameTest {
             helper.assertTrue(advancementDone(player, "capture/scyther"), "capture/scyther advancement");
             helper.assertTrue(advancementDone(player, "capture/rare"), "capture/rare advancement");
             helper.assertTrue(advancementDone(player, "capture/zone_forest"), "capture/zone_forest advancement");
-            helper.assertFalse(advancementDone(player, "capture/tauros"), "no Tauros advancement");
+            helper.assertFalse(advancementDone(player, "capture/snorlax"), "no Snorlax advancement");
             helper.assertTrue(stat(player, SafariProgress.VISITS) == 1, "visit stat");
         } catch (RuntimeException e) {
             cleanup(player);
@@ -762,9 +762,11 @@ public class SafariGameTests implements FabricGameTest {
                     server.getCommands().performPrefixedCommand(player.createCommandSourceStack().withPermission(4), "checkspawn " + bucket);
                 }
                 String all = String.join(" | ", player.messages).toLowerCase(Locale.ROOT);
+                // Species ids are the names without spaces and punctuation (Iron Valiant: ironvaliant, Jangmo-o: jangmoo).
+                String names = all.replaceAll("[ .'-]", "");
                 Set<String> pool = poolSpecies(zone.id);
-                List<String> seen = pool.stream().filter(s -> all.contains(s.replace("nidoranf", "nidoran").replace("nidoranm", "nidoran"))).sorted().toList();
-                List<String> leaked = foreign.stream().filter(all::contains).toList();
+                List<String> seen = pool.stream().filter(names::contains).sorted().toList();
+                List<String> leaked = foreign.stream().filter(names::contains).toList();
                 report.append(zone.id).append(": ").append(seen).append("; ");
                 helper.assertTrue(!seen.isEmpty(), zone.id + " should offer its own Pokemon, checkspawn said: " + all);
                 helper.assertTrue(leaked.isEmpty(), zone.id + " leaked Pokemon from the main world: " + leaked);

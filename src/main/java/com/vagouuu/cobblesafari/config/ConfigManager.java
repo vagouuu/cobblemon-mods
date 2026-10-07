@@ -14,6 +14,8 @@ import java.nio.file.Path;
 public final class ConfigManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final Path DIR = FabricLoader.getInstance().getConfigDir().resolve(CobbleSafari.MOD_ID);
+    /** Current {@link SafariConfig#configVersion}; bump it with a new step in {@link #migrate}. */
+    private static final int CONFIG_VERSION = 2;
 
     private static SafariConfig config = new SafariConfig();
     private static ZoneConfig zones = new ZoneConfig();
@@ -31,14 +33,18 @@ public final class ConfigManager {
 
     /** Loads both files, writing defaults for anything missing. */
     public static void loadAll() {
-        config = load("config.json", SafariConfig.class, new SafariConfig());
+        reloadGameplay();
         zones = load("zones.json", ZoneConfig.class, new ZoneConfig());
         validateZones(zones);
     }
 
     /** Gameplay settings can be reloaded live; the zone layout cannot (it drives world generation). */
     public static void reloadGameplay() {
-        config = load("config.json", SafariConfig.class, new SafariConfig());
+        // A file without configVersion predates versioning and gets migrated; new files start up to date.
+        SafariConfig defaults = new SafariConfig();
+        defaults.configVersion = CONFIG_VERSION;
+        config = load("config.json", SafariConfig.class, defaults);
+        if (migrate(config)) saveGameplay();
     }
 
     public static void saveGameplay() {
@@ -71,6 +77,19 @@ public final class ConfigManager {
         } catch (IOException e) {
             CobbleSafari.LOGGER.error("Could not write {}: {}", file, e.getMessage());
         }
+    }
+
+    /** Brings a config.json written by an older version of the mod up to date; returns whether it changed. */
+    private static boolean migrate(SafariConfig cfg) {
+        if (cfg.configVersion >= CONFIG_VERSION) return false;
+        SafariConfig defaults = new SafariConfig();
+        if (cfg.configVersion < 2 && !defaults.rarePokemon.equals(cfg.rarePokemon)) {
+            // 2: new spawn pools; the old rare list named Pokémon that no longer spawn in the Safari.
+            CobbleSafari.LOGGER.info("Safari spawn pools changed: rarePokemon reset to the new defaults (was {})", cfg.rarePokemon);
+            cfg.rarePokemon = defaults.rarePokemon;
+        }
+        cfg.configVersion = CONFIG_VERSION;
+        return true;
     }
 
     private static void validateZones(ZoneConfig cfg) {

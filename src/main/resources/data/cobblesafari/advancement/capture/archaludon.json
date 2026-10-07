@@ -3,7 +3,7 @@
     "done": {
       "trigger": "cobblesafari:safari_capture",
       "conditions": {
-        "species": "heracross"
+        "species": "archaludon"
       }
     }
   }
