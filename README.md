@@ -9,7 +9,7 @@ currency, economy, inventory or quest system.
 | Need | Existing system used | How |
 |---|---|---|
 | Safari Balls | Cobblemon `cobblemon:safari_ball` | 32 handed out at the gate (marked, taken back on exit) |
-| Safari Ticket | Academy mod (`academy:safari_ticket`) | 1 ticket = 30 min |
+| Safari Ticket | Academy mod (`academy:safari_ticket_base`) | 1 ticket = 30 min |
 | Gold | Numismatic Overhaul `numismatic-overhaul:gold_coin`, purse, or coins worth the same | 1 gold = 30 min |
 | Quests | FTB Quests | A "Safari Zone" chapter using FTB's built-in task types |
 | Pokémon spawns | Cobblemon spawn pools (`spawn_pool_world`) | One data file per zone, plus one for all zones |
@@ -204,14 +204,14 @@ species, copy one of the files in `data/cobblesafari/advancement/capture/` and c
 | Key | Default | Meaning |
 |---|---|---|
 | `sessionDurationMinutes` | 30 | length of a visit |
-| `ticket.item` / `cost` / `enabled` | `academy:safari_ticket` / 1 / true | Safari Ticket payment |
+| `ticket.item` / `cost` / `enabled` | `academy:safari_ticket_base` / 1 / true | Safari Ticket payment |
 | `gold.item` / `cost` / `usePurse` / `acceptEquivalentCoins` | `numismatic-overhaul:gold_coin` / 1 / true / true | Gold payment |
 | `safariBalls.issuedOnEntry` / `removeIssuedOnExit` / `allowedBalls` | 32 / true / `[cobblemon:safari_ball]` | balls handed out, and which balls work inside |
 | `rules.onlySafariBalls` / `blockBattles` / `protectTerrain` / `creativeBypass` | true | Academy rules |
 | `warningSeconds` | 600, 300, 120, 60, 30, 10…1 | warnings |
 | `rarePokemon`, `shinyCountsAsRare`, `announceRareSpawns` | the rare and ultra-rare spawns, true, true | what counts as "rare" |
 | `questChapterId`, `installFtbQuestsChapter` | chapter id, true | Quest NPC / FTB integration |
-| `configVersion`, `ftbQuestsChapterVersion` | set by the mod | an older file is updated on load: `rarePokemon` is reset to the new spawn pools' list (the old list is logged) |
+| `configVersion`, `ftbQuestsChapterVersion` | set by the mod | an older file is updated on load: `rarePokemon` is reset to the new spawn pools' list (the old list is logged), and the old ticket id `academy:safari_ticket` becomes `academy:safari_ticket_base` |
 
 ### `config/cobblesafari/zones.json` (world layout; needs a restart, only affects new chunks)
 
@@ -313,7 +313,7 @@ fallbacks:
 - **Gold payment through Numismatic Overhaul**: the gold coin, the purse and change in other coins.
   This code calls Numismatic through reflection and was checked against its 1.21.1 source.
   If Numismatic isn't found, only the plain item in `gold.item` is accepted.
-- **The Safari Ticket** (`academy:safari_ticket`): the server log prints an error at startup if the
+- **The Safari Ticket** (`academy:safari_ticket_base`): the server log prints an error at startup if the
   item doesn't exist.
 - **The FTB Quests chapter**: it is copied into `config/ftbquests/quests/chapters/` on first launch, and
   again (with a backup) after an update that changes it.

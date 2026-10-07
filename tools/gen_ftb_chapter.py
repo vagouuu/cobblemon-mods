@@ -2,7 +2,7 @@
 """Generates the Safari Zone chapter for FTB Quests (the modpack's existing quest system).
 
 Run from the repository root:
-    python3 tools/gen_ftb_chapter.py [--ticket academy:safari_ticket] [--gold numismatic-overhaul:gold_coin]
+    python3 tools/gen_ftb_chapter.py [--ticket academy:safari_ticket_base] [--gold numismatic-overhaul:gold_coin]
 
 Output: src/main/resources/cobblesafari_extras/ftbquests/safari_zone.snbt
 The mod copies it into config/ftbquests/quests/chapters/ on launch, and again after an update that changes
@@ -20,7 +20,7 @@ import math
 import os
 
 p = argparse.ArgumentParser()
-p.add_argument("--ticket", default="academy:safari_ticket")
+p.add_argument("--ticket", default="academy:safari_ticket_base")
 p.add_argument("--gold", default="numismatic-overhaul:gold_coin")
 p.add_argument("--silver", default="numismatic-overhaul:silver_coin")
 args = p.parse_args()

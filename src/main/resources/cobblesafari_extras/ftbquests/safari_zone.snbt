@@ -30,7 +30,7 @@
 					id: "5AFA212C00000301"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -67,7 +67,7 @@
 					id: "5AFA212C00000302"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -103,7 +103,7 @@
 					id: "5AFA212C00000303"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -149,7 +149,7 @@
 					id: "5AFA212C00000305"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -185,7 +185,7 @@
 					id: "5AFA212C00000306"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -231,7 +231,7 @@
 					id: "5AFA212C00000308"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -267,7 +267,7 @@
 					id: "5AFA212C00000309"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -313,7 +313,7 @@
 					id: "5AFA212C0000030B"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -349,7 +349,7 @@
 					id: "5AFA212C0000030C"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -395,7 +395,7 @@
 					id: "5AFA212C0000030E"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -431,7 +431,7 @@
 					id: "5AFA212C0000030F"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -477,7 +477,7 @@
 					id: "5AFA212C00000311"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -513,7 +513,7 @@
 					id: "5AFA212C00000312"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -559,7 +559,7 @@
 					id: "5AFA212C00000314"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -595,7 +595,7 @@
 					id: "5AFA212C00000315"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -641,7 +641,7 @@
 					id: "5AFA212C00000317"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -677,7 +677,7 @@
 					id: "5AFA212C00000318"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -723,7 +723,7 @@
 					id: "5AFA212C0000031A"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -759,7 +759,7 @@
 					id: "5AFA212C0000031B"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -878,7 +878,7 @@
 					id: "5AFA212C0000031F"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -923,7 +923,7 @@
 					id: "5AFA212C00000321"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -970,7 +970,7 @@
 					id: "5AFA212C00000323"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}
@@ -1006,7 +1006,7 @@
 					id: "5AFA212C00000324"
 					item: {
 						count: 1
-						id: "academy:safari_ticket"
+						id: "academy:safari_ticket_base"
 					}
 					type: "item"
 				}

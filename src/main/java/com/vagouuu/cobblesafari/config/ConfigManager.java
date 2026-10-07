@@ -15,7 +15,7 @@ public final class ConfigManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final Path DIR = FabricLoader.getInstance().getConfigDir().resolve(CobbleSafari.MOD_ID);
     /** Current {@link SafariConfig#configVersion}; bump it with a new step in {@link #migrate}. */
-    private static final int CONFIG_VERSION = 2;
+    private static final int CONFIG_VERSION = 3;
 
     private static SafariConfig config = new SafariConfig();
     private static ZoneConfig zones = new ZoneConfig();
@@ -87,6 +87,11 @@ public final class ConfigManager {
             // 2: new spawn pools; the old rare list named Pokémon that no longer spawn in the Safari.
             CobbleSafari.LOGGER.info("Safari spawn pools changed: rarePokemon reset to the new defaults (was {})", cfg.rarePokemon);
             cfg.rarePokemon = defaults.rarePokemon;
+        }
+        if (cfg.configVersion < 3 && cfg.ticket != null && "academy:safari_ticket".equals(cfg.ticket.item)) {
+            // 3: the Academy's Safari Ticket item is academy:safari_ticket_base.
+            CobbleSafari.LOGGER.info("Safari Ticket item changed from {} to {}", cfg.ticket.item, defaults.ticket.item);
+            cfg.ticket.item = defaults.ticket.item;
         }
         cfg.configVersion = CONFIG_VERSION;
         return true;

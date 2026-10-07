@@ -60,7 +60,7 @@ public class SafariConfig {
     public static class Ticket {
         public boolean enabled = true;
         /** Safari Ticket from the "academy" mod. Check the id in-game with F3+H if it differs. */
-        public String item = "academy:safari_ticket";
+        public String item = "academy:safari_ticket_base";
         public int cost = 1;
     }
 
