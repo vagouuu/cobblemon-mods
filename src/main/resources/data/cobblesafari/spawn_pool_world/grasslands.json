@@ -1,0 +1,218 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-grasslands-nidoranf",
+      "pokemon": "nidoranf",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "8-20",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-nidoranm",
+      "pokemon": "nidoranm",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "8-20",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-doduo",
+      "pokemon": "doduo",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "10-22",
+      "weight": 9,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-ponyta-day",
+      "pokemon": "ponyta",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "12-24",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "timeRange": "day",
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-mareep",
+      "pokemon": "mareep",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-lillipup",
+      "pokemon": "lillipup",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-rhyhorn",
+      "pokemon": "rhyhorn",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "18-28",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-girafarig",
+      "pokemon": "girafarig",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "18-28",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-exeggcute",
+      "pokemon": "exeggcute",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "16-26",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-miltank",
+      "pokemon": "miltank",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-tauros",
+      "pokemon": "tauros",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "rare",
+      "level": "22-34",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-kangaskhan",
+      "pokemon": "kangaskhan",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "rare",
+      "level": "24-36",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-chansey",
+      "pokemon": "chansey",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "rare",
+      "level": "22-34",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-snorlax",
+      "pokemon": "snorlax",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "ultra-rare",
+      "level": "30-40",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    }
+  ]
+}

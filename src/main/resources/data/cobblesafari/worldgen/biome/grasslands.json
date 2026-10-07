@@ -1,0 +1,60 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.2,
+  "downfall": 0.1,
+  "effects": {
+    "sky_color": 7254527,
+    "fog_color": 14214896,
+    "water_color": 4501493,
+    "water_fog_color": 329011,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "grass_color": 12564309,
+    "foliage_color": 11445290,
+    "music": {
+      "sound": "minecraft:music.overworld.meadow",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": false
+    }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "cobblesafari:zone_path"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:trees_savanna",
+      "minecraft:flower_plains",
+      "minecraft:patch_tall_grass_2",
+      "minecraft:patch_grass_savanna",
+      "minecraft:patch_pumpkin"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ]
+}

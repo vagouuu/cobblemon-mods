@@ -1,0 +1,232 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-lake-magikarp",
+      "pokemon": "magikarp",
+      "type": "pokemon",
+      "context": "submerged",
+      "bucket": "common",
+      "level": "5-20",
+      "weight": 12,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-goldeen",
+      "pokemon": "goldeen",
+      "type": "pokemon",
+      "context": "submerged",
+      "bucket": "common",
+      "level": "10-22",
+      "weight": 9,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-poliwag",
+      "pokemon": "poliwag",
+      "type": "pokemon",
+      "context": "submerged",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-psyduck",
+      "pokemon": "psyduck",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-slowpoke",
+      "pokemon": "slowpoke",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "12-24",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-marill",
+      "pokemon": "marill",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-lotad",
+      "pokemon": "lotad",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-surskit-day",
+      "pokemon": "surskit",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "12-22",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "timeRange": "day",
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-azurill",
+      "pokemon": "azurill",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "8-16",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-seaking",
+      "pokemon": "seaking",
+      "type": "pokemon",
+      "context": "submerged",
+      "bucket": "uncommon",
+      "level": "24-32",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-wingull",
+      "pokemon": "wingull",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "14-24",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-dratini",
+      "pokemon": "dratini",
+      "type": "pokemon",
+      "context": "submerged",
+      "bucket": "rare",
+      "level": "18-30",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-lapras",
+      "pokemon": "lapras",
+      "type": "pokemon",
+      "context": "surface",
+      "bucket": "rare",
+      "level": "28-38",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-dragonair",
+      "pokemon": "dragonair",
+      "type": "pokemon",
+      "context": "submerged",
+      "bucket": "ultra-rare",
+      "level": "30-40",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    }
+  ]
+}

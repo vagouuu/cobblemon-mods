@@ -1,0 +1,189 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-canyon-sandshrew",
+      "pokemon": "sandshrew",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "10-22",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-cubone",
+      "pokemon": "cubone",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "10-22",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-trapinch",
+      "pokemon": "trapinch",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-cacnea-night",
+      "pokemon": "cacnea",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "timeRange": "night",
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-phanpy",
+      "pokemon": "phanpy",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-diglett",
+      "pokemon": "diglett",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-hippopotas",
+      "pokemon": "hippopotas",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "18-28",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-gligar",
+      "pokemon": "gligar",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "18-28",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-sandile",
+      "pokemon": "sandile",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "16-26",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-baltoy-night",
+      "pokemon": "baltoy",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "16-26",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "timeRange": "night",
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-larvitar",
+      "pokemon": "larvitar",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "rare",
+      "level": "20-30",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-gible",
+      "pokemon": "gible",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "rare",
+      "level": "20-30",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    }
+  ]
+}

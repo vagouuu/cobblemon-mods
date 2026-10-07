@@ -1,0 +1,62 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    // Cobblemon publishes com.cobblemon:fabric:<version>+<mc> to both of these.
+    maven { name = 'ImpactDev'; url = 'https://maven.impactdev.net/repository/development/' }
+    maven { name = 'Cobblemon'; url = 'https://artefacts.cobblemon.com/releases' }
+    mavenCentral()
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        cobblesafari {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // Cobblemon: we only compile against its event/entity API. It is a hard runtime dependency
+    // declared in fabric.mod.json and provided by the modpack.
+    modCompileOnly("com.cobblemon:fabric:${project.cobblemon_version}") { transitive = false }
+    // Cobblemon's API is Kotlin; its signatures reference kotlin.Unit / kotlin.jvm.functions.*
+    compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${project.kotlin_stdlib_version}"
+
+    // Numismatic Overhaul (Gold) and the Academy mod (Safari Ticket) are integrated at runtime
+    // through the item registry and reflection, so they are intentionally not compile dependencies.
+}
+
+processResources {
+    def version = project.version
+    inputs.property "version", version
+    filesMatching("fabric.mod.json") {
+        expand "version": version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}

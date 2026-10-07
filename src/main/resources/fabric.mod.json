@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "cobblesafari",
+  "version": "${version}",
+  "name": "Cobble Safari Zone",
+  "description": "A handcrafted 8-zone Safari dimension for Cobblemon, integrated with the Academy Safari Ticket, Numismatic Overhaul Gold and FTB Quests.",
+  "authors": ["vagouuu"],
+  "icon": "assets/cobblesafari/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.vagouuu.cobblesafari.CobbleSafari"],
+    "client": ["com.vagouuu.cobblesafari.client.CobbleSafariClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "cobblemon": ">=1.7.0"
+  },
+  "recommends": {
+    "numismatic-overhaul": "*",
+    "ftbquests": "*"
+  }
+}

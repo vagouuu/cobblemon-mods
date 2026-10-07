@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "cobblesafari:safari_capture",
+      "conditions": {}
+    }
+  }
+}

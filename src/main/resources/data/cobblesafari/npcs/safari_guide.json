@@ -1,0 +1,17 @@
+{
+  "hitbox": "player",
+  "resourceIdentifier": "cobblemon:standard",
+  "names": ["npc.cobblesafari.safari_guide"],
+  "interaction": {
+    "type": "script",
+    "script": "cobblesafari:safari_guide"
+  },
+  "battleConfiguration": {
+    "canChallenge": false
+  },
+  "canDespawn": false,
+  "isInvulnerable": true,
+  "isMovable": false,
+  "isLeashable": false,
+  "allowProjectileHits": false
+}

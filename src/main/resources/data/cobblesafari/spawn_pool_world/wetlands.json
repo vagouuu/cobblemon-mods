@@ -1,0 +1,205 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-wetlands-wooper",
+      "pokemon": "wooper",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-croagunk",
+      "pokemon": "croagunk",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-skorupi",
+      "pokemon": "skorupi",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-yanma",
+      "pokemon": "yanma",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-shellos",
+      "pokemon": "shellos",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-ekans",
+      "pokemon": "ekans",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-quagsire",
+      "pokemon": "quagsire",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "22-30",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "isRaining": true,
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-quagsire-night",
+      "pokemon": "quagsire",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "22-30",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "timeRange": "night",
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-carnivine",
+      "pokemon": "carnivine",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-tangela",
+      "pokemon": "tangela",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "18-28",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-toxicroak",
+      "pokemon": "toxicroak",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "rare",
+      "level": "28-36",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-kecleon",
+      "pokemon": "kecleon",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "rare",
+      "level": "24-34",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-wetlands-goomy",
+      "pokemon": "goomy",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "ultra-rare",
+      "level": "20-30",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:wetlands"
+        ],
+        "isRaining": true,
+        "minSkyLight": 8
+      }
+    }
+  ]
+}

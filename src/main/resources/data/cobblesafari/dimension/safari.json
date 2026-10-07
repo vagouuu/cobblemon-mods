@@ -1,0 +1,10 @@
+{
+  "type": "cobblesafari:safari",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "cobblesafari:safari",
+    "biome_source": {
+      "type": "cobblesafari:safari_zones"
+    }
+  }
+}

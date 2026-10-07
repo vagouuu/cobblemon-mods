@@ -1,0 +1,206 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-forest-caterpie",
+      "pokemon": "caterpie",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "6-16",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-weedle",
+      "pokemon": "weedle",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "6-16",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-venonat-night",
+      "pokemon": "venonat",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "timeRange": "night",
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-paras",
+      "pokemon": "paras",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-oddish-night",
+      "pokemon": "oddish",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "timeRange": "night",
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-pineco",
+      "pokemon": "pineco",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 7,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-ledyba-day",
+      "pokemon": "ledyba",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "10-20",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "timeRange": "day",
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-spinarak-night",
+      "pokemon": "spinarak",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "10-20",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "timeRange": "night",
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-teddiursa",
+      "pokemon": "teddiursa",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "14-24",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-shroomish",
+      "pokemon": "shroomish",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "uncommon",
+      "level": "14-24",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-scyther",
+      "pokemon": "scyther",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "rare",
+      "level": "22-34",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-pinsir",
+      "pokemon": "pinsir",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "rare",
+      "level": "22-34",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-heracross",
+      "pokemon": "heracross",
+      "type": "pokemon",
+      "context": "grounded",
+      "bucket": "ultra-rare",
+      "level": "26-36",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    }
+  ]
+}
