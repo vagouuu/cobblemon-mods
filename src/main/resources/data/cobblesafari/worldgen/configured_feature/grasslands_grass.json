@@ -1,0 +1,38 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:patch_steppe_vegetation",
+        "weight": 3
+      },
+      {
+        "feature": "regions_unexplored:patch_barley",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:patch_bladed_grass",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:prairie_grass",
+        "weight": 3
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:patch_tall_grass",
+        "weight": 2
+      },
+      {
+        "feature": "minecraft:patch_grass",
+        "weight": 3
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:patch_daisies",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:patch_small_flowers",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:flower_patch",
+        "weight": 2
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:flower_meadow",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 1
+  }
+}

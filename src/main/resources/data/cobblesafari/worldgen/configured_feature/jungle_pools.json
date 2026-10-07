@@ -1,0 +1,17 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:moss_patch_with_water",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 8
+  }
+}

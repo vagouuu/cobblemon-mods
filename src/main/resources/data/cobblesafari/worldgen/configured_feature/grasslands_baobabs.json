@@ -1,0 +1,30 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:mega_baobab_tree",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:ultra_baobab_tree",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:baobab_trees",
+        "weight": 3
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:acacia",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 8
+  }
+}

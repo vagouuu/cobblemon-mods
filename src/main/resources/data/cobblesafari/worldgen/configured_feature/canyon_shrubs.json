@@ -1,0 +1,30 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:joshua_tree_shrub",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:shrub",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:dead_shrub_mix",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:sand",
+      "#minecraft:terracotta",
+      "minecraft:sandstone",
+      "minecraft:red_sandstone",
+      "minecraft:coarse_dirt",
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 1
+  }
+}

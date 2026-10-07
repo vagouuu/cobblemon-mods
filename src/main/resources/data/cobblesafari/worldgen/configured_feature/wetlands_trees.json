@@ -1,0 +1,53 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:cypress_tree",
+        "weight": 3
+      },
+      {
+        "feature": "regions_unexplored:willow_tree_vines",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:dead_bog_tree",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:cypress_trees",
+        "weight": 3
+      },
+      {
+        "feature": "biomeswevegone:bayou_trees",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:white_mangrove_trees",
+        "weight": 1
+      },
+      {
+        "feature": "minecraft:mangrove_vegetation",
+        "weight": 2
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:mangrove",
+        "weight": 2
+      },
+      {
+        "feature": "minecraft:swamp_oak",
+        "weight": 2
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt",
+      "minecraft:clay",
+      "minecraft:sand",
+      "minecraft:gravel"
+    ],
+    "water": "any",
+    "trail_clearance": 3
+  }
+}

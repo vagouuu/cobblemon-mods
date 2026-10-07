@@ -1,0 +1,17 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:smouldering_dirt",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "regions_unexplored:ashen_dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 0
+  }
+}

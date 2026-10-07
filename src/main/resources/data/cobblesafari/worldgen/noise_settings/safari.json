@@ -864,7 +864,7 @@
                     "if_true": {
                       "type": "minecraft:y_above",
                       "anchor": {
-                        "absolute": 150
+                        "absolute": 165
                       },
                       "surface_depth_multiplier": 1,
                       "add_stone_depth": false
@@ -879,18 +879,32 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:noise_threshold",
-                      "noise": "minecraft:surface",
-                      "min_threshold": -0.2,
-                      "max_threshold": 0.0
+                      "type": "minecraft:y_above",
+                      "anchor": {
+                        "absolute": 128
+                      },
+                      "surface_depth_multiplier": 1,
+                      "add_stone_depth": false
                     },
                     "then_run": {
                       "type": "minecraft:block",
                       "result_state": {
-                        "Name": "minecraft:grass_block",
-                        "Properties": {
-                          "snowy": "true"
-                        }
+                        "Name": "minecraft:snow_block"
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "minecraft:surface",
+                      "min_threshold": 0.25,
+                      "max_threshold": 0.55
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                        "Name": "minecraft:snow_block"
                       }
                     }
                   },
@@ -905,7 +919,10 @@
                     "then_run": {
                       "type": "minecraft:block",
                       "result_state": {
-                        "Name": "minecraft:snow_block"
+                        "Name": "minecraft:grass_block",
+                        "Properties": {
+                          "snowy": "true"
+                        }
                       }
                     }
                   },

@@ -38,6 +38,10 @@
     [],
     [],
     [
+      "cobblesafari:canyon_red_rock",
+      "cobblesafari:canyon_cracked_sand",
+      "cobblesafari:canyon_cracked_red_sand",
+      "cobblesafari:canyon_boulders",
       "cobblesafari:zone_path"
     ],
     [],
@@ -47,9 +51,10 @@
     [],
     [],
     [
-      "minecraft:trees_badlands",
+      "cobblesafari:canyon_trees",
+      "cobblesafari:canyon_shrubs",
+      "cobblesafari:canyon_plants",
       "minecraft:patch_dead_bush_2",
-      "minecraft:patch_cactus_desert",
       "minecraft:patch_sugar_cane_desert"
     ],
     [

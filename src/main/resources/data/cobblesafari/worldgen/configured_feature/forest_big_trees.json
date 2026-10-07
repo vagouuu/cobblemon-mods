@@ -1,0 +1,38 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:big_red_maple_tree",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:big_orange_maple_tree",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:maple_taiga_trees",
+        "weight": 3
+      },
+      {
+        "feature": "minecraft:fancy_oak",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:fancy_oak",
+        "weight": 2
+      },
+      {
+        "feature": "minecraft:dark_oak",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 4
+  }
+}

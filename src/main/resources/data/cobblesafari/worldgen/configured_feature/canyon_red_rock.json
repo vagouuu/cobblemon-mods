@@ -1,0 +1,19 @@
+{
+  "type": "cobblesafari:ground_patch",
+  "config": {
+    "blocks": [
+      "biomeswevegone:red_rock"
+    ],
+    "fallback": [],
+    "replace": [
+      "#minecraft:terracotta",
+      "minecraft:sandstone",
+      "minecraft:red_sandstone"
+    ],
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 7
+    }
+  }
+}

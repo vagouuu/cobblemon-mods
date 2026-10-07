@@ -1,0 +1,54 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:big_willow_tree",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:willow_tree",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:jacaranda_trees",
+        "weight": 3
+      },
+      {
+        "feature": "regions_unexplored:big_pink_magnolia_tree",
+        "weight": 1
+      },
+      {
+        "feature": "regions_unexplored:pink_magnolia_tree",
+        "weight": 1
+      },
+      {
+        "feature": "regions_unexplored:white_magnolia_tree",
+        "weight": 1
+      },
+      {
+        "feature": "minecraft:cherry",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:birch",
+        "weight": 1
+      },
+      {
+        "feature": "minecraft:cherry",
+        "weight": 1
+      },
+      {
+        "feature": "minecraft:oak",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 3
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "biomeswevegone:mossy_stone_boulder",
+        "weight": 3
+      },
+      {
+        "feature": "regions_unexplored:meadow_rock",
+        "weight": 1
+      },
+      {
+        "feature": "regions_unexplored:redwoods_rock",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "cobblesafari:boulder_mossy",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 4
+  }
+}

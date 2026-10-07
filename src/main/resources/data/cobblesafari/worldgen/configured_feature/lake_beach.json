@@ -1,0 +1,21 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "biomeswevegone:beach_grasses",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:patch_sandy_grass_vegetation",
+        "weight": 2
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:sand"
+    ],
+    "water": "dry",
+    "trail_clearance": 0
+  }
+}

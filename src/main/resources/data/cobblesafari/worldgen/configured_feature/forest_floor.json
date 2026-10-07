@@ -1,0 +1,42 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:patch_red_maple_leaf_pile",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:patch_orange_maple_leaf_pile",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:patch_maple_leaf_pile",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:leaf_pile",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:patch_deciduous_vegetation",
+        "weight": 2
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:patch_large_fern",
+        "weight": 1
+      },
+      {
+        "feature": "minecraft:patch_taiga_grass",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 0
+  }
+}

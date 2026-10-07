@@ -1,0 +1,24 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:flowering_lily",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:crag_water_vegetation",
+        "weight": 2
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:patch_waterlily",
+        "weight": 1
+      }
+    ],
+    "ground": [],
+    "water": "surface",
+    "trail_clearance": 0
+  }
+}

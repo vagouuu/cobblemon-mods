@@ -38,6 +38,9 @@
     [],
     [],
     [
+      "cobblesafari:lake_white_sand",
+      "cobblesafari:lake_sea_stacks",
+      "cobblesafari:lake_rocks",
       "cobblesafari:zone_path"
     ],
     [],
@@ -51,10 +54,14 @@
     [],
     [],
     [
-      "minecraft:trees_water",
-      "minecraft:flower_default",
+      "cobblesafari:lake_trees",
+      "cobblesafari:lake_palms",
+      "cobblesafari:lake_shrubs",
+      "cobblesafari:lake_reeds",
+      "cobblesafari:lake_surface",
+      "cobblesafari:lake_flowers",
+      "cobblesafari:lake_beach",
       "minecraft:patch_grass_normal",
-      "minecraft:patch_waterlily",
       "minecraft:patch_sugar_cane",
       "minecraft:seagrass_river"
     ],

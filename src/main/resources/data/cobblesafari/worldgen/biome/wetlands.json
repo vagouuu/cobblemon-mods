@@ -45,6 +45,8 @@
     [],
     [],
     [
+      "cobblesafari:wetlands_peat",
+      "cobblesafari:wetlands_pools",
       "cobblesafari:zone_path"
     ],
     [],
@@ -56,12 +58,15 @@
     [],
     [],
     [
+      "cobblesafari:wetlands_giant_cypress",
+      "cobblesafari:wetlands_trees",
+      "cobblesafari:wetlands_shrubs",
+      "cobblesafari:wetlands_reeds",
+      "cobblesafari:wetlands_surface",
+      "cobblesafari:wetlands_plants",
       "minecraft:glow_lichen",
-      "cobblesafari:trees_mangrove_sparse",
-      "minecraft:trees_swamp",
       "minecraft:flower_swamp",
       "minecraft:patch_grass_normal",
-      "minecraft:patch_waterlily",
       "minecraft:brown_mushroom_swamp",
       "minecraft:red_mushroom_swamp",
       "minecraft:patch_sugar_cane_swamp",

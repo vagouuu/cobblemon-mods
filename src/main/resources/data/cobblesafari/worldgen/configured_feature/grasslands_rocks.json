@@ -1,0 +1,26 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:rock",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:rocky_stone_boulder",
+        "weight": 2
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "cobblesafari:boulder_granite",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 4
+  }
+}

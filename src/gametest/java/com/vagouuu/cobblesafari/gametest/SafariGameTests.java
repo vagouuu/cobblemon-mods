@@ -194,21 +194,30 @@ public class SafariGameTests implements FabricGameTest {
         return player.getStats().getValue(Stats.CUSTOM.get(stat));
     }
 
-    /** The ground block of a column, skipping trees, plants and other decorations. */
-    static BlockState groundAt(ServerLevel level, int x, int z) {
+    /** The ground of a column, skipping trees, plants and other decorations. */
+    static BlockPos groundPos(ServerLevel level, int x, int z) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z) - 1, z);
         while (pos.getY() > level.getMinBuildHeight()) {
             BlockState state = level.getBlockState(pos);
             boolean decoration = state.isAir() || state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)
                     || state.is(Blocks.BAMBOO) || state.is(Blocks.CACTUS) || state.is(Blocks.MELON) || state.is(Blocks.PUMPKIN)
-                    || state.is(Blocks.MANGROVE_ROOTS) || state.is(Blocks.MUDDY_MANGROVE_ROOTS) || state.is(Blocks.SPRUCE_FENCE)
-                    || state.is(Blocks.LANTERN) || state.is(Blocks.BEE_NEST) || state.is(Blocks.COCOA) || state.is(Blocks.SNOW)
+                    || state.is(Blocks.MANGROVE_ROOTS) || state.is(Blocks.MUDDY_MANGROVE_ROOTS) || state.is(BlockTags.FENCES)
+                    || state.is(BlockTags.WALLS) || state.is(Blocks.LANTERN) || state.is(Blocks.SOUL_LANTERN) || state.is(Blocks.BEE_NEST) || state.is(Blocks.COCOA) || state.is(Blocks.SNOW)
                     || state.is(Blocks.BROWN_MUSHROOM_BLOCK) || state.is(Blocks.RED_MUSHROOM_BLOCK) || state.is(Blocks.MUSHROOM_STEM)
                     || state.is(Blocks.SWEET_BERRY_BUSH);
-            if (!decoration && state.blocksMotion()) return state;
+            if (!decoration && state.blocksMotion()) return pos.immutable();
             pos.move(Direction.DOWN);
         }
-        return Blocks.VOID_AIR.defaultBlockState();
+        return new BlockPos(x, level.getMinBuildHeight(), z);
+    }
+
+    static BlockState groundAt(ServerLevel level, int x, int z) {
+        BlockPos pos = groundPos(level, x, z);
+        return pos.getY() <= level.getMinBuildHeight() ? Blocks.VOID_AIR.defaultBlockState() : level.getBlockState(pos);
+    }
+
+    static int groundY(ServerLevel level, int x, int z) {
+        return groundPos(level, x, z).getY();
     }
 
     static Set<Block> blocks(Block... blocks) {
@@ -273,6 +282,7 @@ public class SafariGameTests implements FabricGameTest {
             Set<Block> expected = new HashSet<>(EXPECTED_GROUND.get(zone.id));
             expected.add(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(zone.pathBlock)));
             expected.add(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(zone.bridgeBlock)));
+            expected.add(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(zone.stepBlock)));
 
             // Surface material and height around the zone's centre line.
             int matches = 0;
@@ -311,7 +321,7 @@ public class SafariGameTests implements FabricGameTest {
                     pathColumns++;
                     Block ground = groundAt(safari, x, z).getBlock();
                     String id = BuiltInRegistries.BLOCK.getKey(ground).toString();
-                    if (id.equals(zone.pathBlock) || id.equals(zone.bridgeBlock)) pathOk++;
+                    if (id.equals(zone.pathBlock) || id.equals(zone.bridgeBlock) || id.equals(zone.stepBlock)) pathOk++;
                     else pathOdd.add(BuiltInRegistries.BLOCK.getKey(ground).getPath() + "@" + x + "," + z);
                 }
             }
@@ -320,6 +330,52 @@ public class SafariGameTests implements FabricGameTest {
             helper.assertTrue(pathOk * 10 >= pathColumns * 7, zone.id + " path blocks missing: " + report);
         }
         CobbleSafari.LOGGER.info("[gametest] terrain report: {}", report);
+        helper.succeed();
+    }
+
+    /** Walks every trail block by block in the generated world: it must be there and never need more than a 1-block step. */
+    @GameTest(template = EMPTY_STRUCTURE, batch = "cobblesafari_trails", timeoutTicks = 2400)
+    public void trailsWalkable(GameTestHelper helper) {
+        ServerLevel safari = safari(helper);
+        ZoneLayout layout = ZoneLayout.get();
+        ZoneConfig cfg = layout.config();
+        StringBuilder report = new StringBuilder();
+        for (int i = 0; i < cfg.zones.size(); i++) {
+            ZoneConfig.Zone zone = cfg.zones.get(i);
+            Block path = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(zone.pathBlock));
+            Block bridge = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(zone.bridgeBlock));
+            Block step = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(zone.stepBlock));
+            double[][] pts = layout.trailPoints(i);
+            int samples = 0;
+            int onTrail = 0;
+            int bigSteps = 0;
+            int prevX = Integer.MIN_VALUE, prevZ = Integer.MIN_VALUE, prevY = Integer.MIN_VALUE;
+            List<String> problems = new ArrayList<>();
+            for (int k = 0; k < pts[0].length; k++) {
+                int x = (int) Math.floor(pts[0][k]);
+                int z = (int) Math.floor(pts[1][k]);
+                if (x == prevX && z == prevZ) continue;
+                if (Math.sqrt((double) x * x + (double) z * z) < cfg.hub.radius + 2) continue; // the hub building covers the start
+                safari.getChunk(x >> 4, z >> 4);
+                int y = groundY(safari, x, z);
+                Block ground = safari.getBlockState(new BlockPos(x, y, z)).getBlock();
+                samples++;
+                if (ground == path || ground == bridge || ground == step) onTrail++;
+                else if (problems.size() < 6) problems.add(BuiltInRegistries.BLOCK.getKey(ground).getPath() + "@" + x + "," + y + "," + z);
+                if (prevY != Integer.MIN_VALUE && Math.abs(y - prevY) > 1) {
+                    bigSteps++;
+                    if (problems.size() < 12) problems.add("step " + prevY + "->" + y + "@" + x + "," + z);
+                }
+                prevX = x;
+                prevZ = z;
+                prevY = y;
+            }
+            report.append(String.format(Locale.ROOT, "%s: %d/%d on trail, %d big steps %s; ", zone.id, onTrail, samples, bigSteps, problems));
+            helper.assertTrue(samples > 400, zone.id + " trail too short: " + report);
+            helper.assertTrue(bigSteps == 0, zone.id + " trail has steps over 1 block: " + report);
+            helper.assertTrue(onTrail * 100 >= samples * 95, zone.id + " trail blocks missing: " + report);
+        }
+        CobbleSafari.LOGGER.info("[gametest] trail report: {}", report);
         helper.succeed();
     }
 
@@ -532,15 +588,20 @@ public class SafariGameTests implements FabricGameTest {
             dropped.setPickUpDelay(32767);
             safari.addFreshEntity(dropped);
 
-            helper.runAfterDelay(20, () -> {
+            // The entity is only tracked once its chunk is ticking, which can take a while on a fresh world.
+            awaitThen(helper, 200, () -> SessionManager.isIssued(dropped.getItem()), () -> {
                 helper.assertTrue(SessionManager.isIssued(dropped.getItem()), "dropped Safari Ball re-marked as issued");
                 dropped.discard();
+                leaveSafariChecks(helper, player, home, safari);
             });
         } catch (RuntimeException e) {
             cleanup(player);
             throw e;
         }
-        helper.runAfterDelay(30, () -> {
+    }
+
+    private static void leaveSafariChecks(GameTestHelper helper, TestPlayer player, ServerLevel home, ServerLevel safari) {
+        {
             // Leaving the Safari by another way ends the session.
             player.teleportTo(home, player.getX(), 0, player.getZ(), 0.0f, 0.0f);
             helper.assertTrue(SessionManager.session(player).isEmpty(), "leaving the dimension ends the session");
@@ -561,7 +622,16 @@ public class SafariGameTests implements FabricGameTest {
                     cleanup(player);
                 }
             });
-        });
+        }
+    }
+
+    /** Runs {@code then} as soon as {@code condition} holds, or after {@code maxTicks} at the latest. */
+    static void awaitThen(GameTestHelper helper, int maxTicks, java.util.function.BooleanSupplier condition, Runnable then) {
+        if (maxTicks <= 0 || condition.getAsBoolean()) {
+            then.run();
+            return;
+        }
+        helper.runAfterDelay(1, () -> awaitThen(helper, maxTicks - 1, condition, then));
     }
 
     @GameTest(template = EMPTY_STRUCTURE, batch = "cobblesafari_portal")

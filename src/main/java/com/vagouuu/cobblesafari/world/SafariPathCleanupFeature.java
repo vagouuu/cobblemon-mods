@@ -44,6 +44,7 @@ public class SafariPathCleanupFeature extends Feature<NoneFeatureConfiguration> 
                 ZoneConfig.Zone zone = cfg.zones.get(hit.zone());
                 Block path = block(zone.pathBlock);
                 Block bridge = block(zone.bridgeBlock);
+                Block step = block(zone.stepBlock);
 
                 int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
                 int pathY = Integer.MIN_VALUE;
@@ -59,6 +60,7 @@ public class SafariPathCleanupFeature extends Feature<NoneFeatureConfiguration> 
                 for (int y = pathY + 1; y <= top; y++) {
                     BlockState state = level.getBlockState(pos.set(x, y, z));
                     if (state.isAir() || state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)) break;
+                    if (y == pathY + 1 && state.is(step)) continue; // timber step
                     level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
                     changed = true;
                 }

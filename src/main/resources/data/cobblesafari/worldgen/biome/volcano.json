@@ -43,9 +43,14 @@
   "features": [
     [],
     [
+      "cobblesafari:crater_lava",
       "minecraft:lake_lava_surface"
     ],
     [
+      "cobblesafari:volcano_ashen_dirt",
+      "cobblesafari:volcano_ash",
+      "cobblesafari:volcano_lava_pools",
+      "cobblesafari:volcano_rocks",
       "cobblesafari:zone_path"
     ],
     [],
@@ -59,8 +64,12 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:small_basalt_columns",
-      "minecraft:patch_dead_bush"
+      "cobblesafari:volcano_vents",
+      "cobblesafari:volcano_columns",
+      "cobblesafari:volcano_pillars",
+      "cobblesafari:volcano_trees",
+      "cobblesafari:volcano_smoulder",
+      "cobblesafari:volcano_plants"
     ],
     [
       "cobblesafari:zone_path_cleanup",

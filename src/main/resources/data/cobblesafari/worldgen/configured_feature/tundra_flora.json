@@ -1,0 +1,43 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:patch_snow_grass",
+        "weight": 3
+      },
+      {
+        "feature": "regions_unexplored:patch_frozen_flowers",
+        "weight": 1
+      },
+      {
+        "feature": "regions_unexplored:white_snowbelle",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:winter_scilla",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:snowdrops",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:winter_cyclamen",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:patch_taiga_grass",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt",
+      "minecraft:snow_block"
+    ],
+    "water": "dry",
+    "trail_clearance": 0
+  }
+}

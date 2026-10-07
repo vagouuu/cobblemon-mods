@@ -1,0 +1,20 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "biomeswevegone:cattails",
+        "weight": 2
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:dirt",
+      "minecraft:clay",
+      "minecraft:sand",
+      "minecraft:gravel"
+    ],
+    "water": "rooted",
+    "trail_clearance": 0
+  }
+}

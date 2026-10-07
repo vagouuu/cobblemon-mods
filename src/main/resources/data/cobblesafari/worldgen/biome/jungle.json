@@ -44,6 +44,11 @@
     [],
     [],
     [
+      "cobblesafari:jungle_lush_grass",
+      "cobblesafari:jungle_peat",
+      "cobblesafari:jungle_pillars",
+      "cobblesafari:jungle_pools",
+      "cobblesafari:jungle_rocks",
       "cobblesafari:zone_path"
     ],
     [],
@@ -53,10 +58,15 @@
     [],
     [],
     [
+      "cobblesafari:jungle_giants",
+      "cobblesafari:jungle_trees",
+      "cobblesafari:jungle_palms",
+      "cobblesafari:jungle_bamboo",
+      "cobblesafari:jungle_giant_mushrooms",
+      "cobblesafari:jungle_shrubs",
+      "cobblesafari:jungle_plants",
       "minecraft:bamboo_light",
-      "minecraft:trees_jungle",
       "minecraft:flower_warm",
-      "minecraft:patch_grass_jungle",
       "minecraft:patch_melon",
       "minecraft:vines"
     ],

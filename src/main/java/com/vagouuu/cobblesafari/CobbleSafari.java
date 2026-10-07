@@ -15,6 +15,7 @@ import com.vagouuu.cobblesafari.session.SafariPayment;
 import com.vagouuu.cobblesafari.session.SessionManager;
 import com.vagouuu.cobblesafari.world.HubBuilder;
 import com.vagouuu.cobblesafari.world.SafariWorld;
+import com.vagouuu.cobblesafari.world.DecorReport;
 import com.vagouuu.cobblesafari.world.ZoneLayout;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -58,8 +59,11 @@ public class CobbleSafari implements ModInitializer {
         SafariRules.register();
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) -> SafariCommands.register(dispatcher));
 
+        // Route the Safari trails before any chunk generation needs them.
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> ZoneLayout.get().warmUp());
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             SafariPayment.validate();
+            DecorReport.log(server);
             HubBuilder.ensureBuilt(server);
         });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> SessionManager.clearRuntime());

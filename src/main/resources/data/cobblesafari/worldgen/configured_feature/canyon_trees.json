@@ -1,0 +1,43 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:large_joshua_tree",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:medium_joshua_tree",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:saguaro_cactus",
+        "weight": 3
+      },
+      {
+        "feature": "biomeswevegone:yucca_trees",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:palo_verde_trees",
+        "weight": 2
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:patch_cactus",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:sand",
+      "#minecraft:terracotta",
+      "minecraft:sandstone",
+      "minecraft:red_sandstone",
+      "minecraft:coarse_dirt",
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 3
+  }
+}

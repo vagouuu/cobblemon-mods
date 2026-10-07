@@ -15,6 +15,7 @@ currency, economy, inventory or quest system.
 | Pokémon spawns | Cobblemon spawn pools (`spawn_pool_world`) | One data file per zone |
 | NPCs | Cobblemon NPC classes and MoLang scripts | Safari Warden and Safari Ranger in the hub |
 | Rules | Cobblemon events (`BATTLE_STARTED_PRE`, `THROWN_POKEBALL_HIT`, `POKEMON_CAPTURED`, `ENTITY_SPAWN`) | Event-driven, no per-tick scanning |
+| Trees, plants, rocks | Regions Unexplored and Oh The Biomes We've Gone (both in the pack) | Used by id when the world generates; vanilla fallback if a mod is missing |
 
 The only thing the mod registers is the **Safari Portal** block, and that can only be placed in Creative mode.
 
@@ -42,7 +43,7 @@ How this mod interprets it:
 
 ## 2. The Safari
 
-| Layout (zones, water, paths) | Hub (top and side view) |
+| Layout (zones, water, trails; the bright disc is the volcano) | Hub (top and side view) |
 |---|---|
 | ![layout](docs/layout.png) | ![hub](docs/hub.png) |
 
@@ -50,19 +51,59 @@ The hub (Safari Lodge) is at `0, 72, 0`. The 8 zones are meandering wedges aroun
 
 | # | Zone | Terrain | Highlights (rare in **bold**) |
 |---|---|---|---|
-| 1 | Grasslands | golden rolling savanna | Nidoran, Doduo, Ponyta, Mareep, Rhyhorn, Girafarig, **Tauros, Kangaskhan, Chansey, Snorlax** |
-| 2 | Forest | birch/oak hills, podzol, mushrooms | Caterpie, Weedle, Venonat, Paras, Pineco, Teddiursa, **Scyther, Pinsir, Heracross** |
-| 3 | Wetlands | open marsh: mud, pools, scattered mangroves | Wooper, Croagunk, Skorupi, Yanma, Shellos, Quagsire (rain), Carnivine, **Toxicroak, Kecleon, Goomy** |
-| 4 | Lake | islands, sand/clay shores, boardwalks | Magikarp, Goldeen, Poliwag, Psyduck, Slowpoke, Marill, Lotad, **Dratini, Lapras, Dragonair** |
-| 5 | Canyon | terraced mesas, badlands bands, dunes | Sandshrew, Cubone, Trapinch, Cacnea, Phanpy, Hippopotas, Gligar, **Larvitar, Gible** |
-| 6 | Tundra | ridged snowy peaks, spruce, ice spikes | Swinub, Snorunt, Bergmite, Cubchoo, Spheal, Delibird, Seel, **Sneasel, Absol** |
-| 7 | Volcano | basalt, blackstone, magma, lava lakes, ash | Slugma, Numel, Torkoal, Houndour, Vulpix, Growlithe, Magby, **Magmar, Larvesta** |
-| 8 | Jungle | dense jungle, bamboo, melons | Aipom, Bellsprout, Pikipek, Pansage, Chatot, Tangela, Breloom, **Tropius, Heracross, Kecleon** |
+| 1 | Grasslands | golden savanna: baobabs, acacias, steppe grass, prairie flowers, boulders | Nidoran, Doduo, Ponyta, Mareep, Rhyhorn, Girafarig, **Tauros, Kangaskhan, Chansey, Snorlax** |
+| 2 | Forest | autumn maple woods: red, orange and silver maples, silver birch, fallen logs, leaf litter, mossy boulders | Caterpie, Weedle, Venonat, Paras, Pineco, Teddiursa, **Scyther, Pinsir, Heracross** |
+| 3 | Wetlands | open marsh: cypresses, willows, mangroves, cattails, duckweed and lilies | Wooper, Croagunk, Skorupi, Yanma, Shellos, Quagsire (rain), Carnivine, **Toxicroak, Kecleon, Goomy** |
+| 4 | Lake | islands and shores: willows, magnolias, jacarandas, cherry trees, reeds, lilies, boardwalk | Magikarp, Goldeen, Poliwag, Psyduck, Slowpoke, Marill, Lotad, **Dratini, Lapras, Dragonair** |
+| 5 | Canyon | terraced mesas: Joshua trees, saguaros, yuccas, palo verdes, cacti, terracotta boulders | Sandshrew, Cubone, Trapinch, Cacnea, Phanpy, Hippopotas, Gligar, **Larvitar, Gible** |
+| 6 | Tundra | snowy ridges: pines, larches, blue spruces, ice spires, snow grass, fallen pines | Swinub, Snorunt, Bergmite, Cubchoo, Spheal, Delibird, Seel, **Sneasel, Absol** |
+| 7 | Volcano | ashen crater: a lava-filled cone, ash vents, basalt columns, lava falls, ashen trees | Slugma, Numel, Torkoal, Houndour, Vulpix, Growlithe, Magby, **Magmar, Larvesta** |
+| 8 | Jungle | rainforest: kapok and mahogany giants, palms, elephant ears, tropical flowers, bamboo | Aipom, Bellsprout, Pikipek, Pansage, Chatot, Tangela, Breloom, **Tropius, Heracross, Kecleon** |
 
 All 99 spawn entries use species that are implemented in Cobblemon 1.8.1. Vanilla mobs are disabled in the
 Safari, and there are no caves or ores. Each zone has its own sky, fog, water, grass and foliage
 colours, ambient particles (ash, spores) and music.
 
+### Trails
+
+Each zone has a trail from the hub to its far end (about 600 blocks). The trails are routed once for the
+layout: they follow valleys, avoid steep climbs (tight switchbacks become cut passes), stay well inside
+their zone, cross water on boardwalks and lava on footbridges. The terrain is graded along them, so a
+trail never needs more than a one-block step. Lantern posts in each zone's style mark the way, and trees,
+rocks and other decorations keep clear of them.
+
+### The volcano
+
+The Volcano zone has a landmark cone about 95 blocks high with a lava lake in its crater
+(`terrain.peak` in `zones.json`).
+
+### Modpack decorations
+
+Trees, shrubs, flowers, grasses, rocks, fallen logs, reeds, lilies and volcanic features come from
+**Regions Unexplored** (0.5.6.1) and **Oh The Biomes We've Gone** (2.4.x), which are both in Cobblemon
+Academy 2.0. The Safari uses them by id while the world generates (`cobblesafari:mod_feature`), so the
+mod has no hard dependency on them: when one is missing, vanilla trees and plants are used instead.
+Every id was checked against those exact versions. At startup the server log reports what it found:
+
+```
+Safari decorations from regions_unexplored: 103/103 found
+Safari decorations from biomeswevegone: 61/61 found
+```
+
+
+### Screenshots
+
+Taken in-game by `./gradlew runAutoshot` with Cobblemon 1.8.1. Regions Unexplored and Oh The Biomes We've
+Gone couldn't be downloaded into the build environment, so these show the **vanilla fallback** trees and
+plants; in the modpack the zones use the mods' instead.
+
+| | | |
+|---|---|---|
+| ![Arrival in the Safari Lodge](docs/screenshots/hub_arrival.jpg) Arrival in the Lodge | ![The hub from above](docs/screenshots/hub_from_above.jpg) The hub and its 8 trails | ![Gate screen](docs/screenshots/gate_screen.jpg) Gate: ticket or Gold |
+| ![Grasslands trail](docs/screenshots/trail_grasslands.jpg) Grasslands | ![Forest trail](docs/screenshots/trail_forest.jpg) Forest (timber steps) | ![Wetlands trail](docs/screenshots/trail_wetlands.jpg) Wetlands |
+| ![Lake boardwalk](docs/screenshots/trail_lake.jpg) Lake boardwalk | ![Canyon trail](docs/screenshots/trail_canyon.jpg) Canyon | ![Tundra trail](docs/screenshots/trail_tundra.jpg) Tundra (timber steps) |
+| ![Volcano trail](docs/screenshots/trail_volcano.jpg) Volcano | ![The volcano's crater](docs/screenshots/volcano_peak.jpg) The volcano's crater | ![Jungle trail](docs/screenshots/trail_jungle.jpg) Jungle |
+| ![Safari Warden](docs/screenshots/warden_screen.jpg) Safari Warden screen | ![Last minute](docs/screenshots/hud_last_minute.jpg) Last minute: red timer, rare-spawn announcement | ![The lake](docs/screenshots/zone_lake.jpg) The lake from above |
 
 ## 3. How a visit works
 
@@ -142,8 +183,9 @@ and change `species`. The `cobblesafari:safari_capture` trigger takes the option
 Settings: seed, sea level, rotation, outer radius, border width and warp, hub (radius, ground Y, arrival
 and NPC positions, signpost radius) and paths (start radius, width, length, lantern spacing).
 
-Each zone has: `id`, `name`, `description`, `color`, `biome`, `pathBlock`, `bridgeBlock`, and
-`terrain` (`style` = rolling | hills | ridged | terraced | flat, `baseHeight`, `amplitude`, `scale`).
+Each zone has: `id`, `name`, `description`, `color`, `biome`, `pathBlock`, `bridgeBlock`, `postBlock`,
+`lanternBlock`, and `terrain` (`style` = rolling | hills | ridged | terraced | flat, `baseHeight`, `amplitude`,
+`scale`, and an optional `peak`: distance, height, radius, crater radius/depth, lava depth).
 
 ### Data pack files (`data/cobblesafari/...`; override them with a normal data pack)
 
@@ -151,6 +193,7 @@ Each zone has: `id`, `name`, `description`, `color`, `biome`, `pathBlock`, `brid
 |---|---|
 | `spawn_pool_world/<zone>.json` | **Pokémon per zone**: species, bucket (common/uncommon/rare/ultra-rare), level, weight, conditions (time, rain, sky…) |
 | `worldgen/biome/<zone>.json` | vegetation, colours, particles, music |
+| `worldgen/configured_feature/<zone>_*.json` | zone decorations (`cobblesafari:mod_feature`): weighted `options` (modpack features), vanilla `fallback`, `ground`, `water` (dry, rooted, surface, any) and `trail_clearance`; the density is in the matching `placed_feature` file |
 | `worldgen/noise_settings/safari.json` | surface blocks per zone |
 | `structure/hub.nbt` | the hub building; you can replace it with your own Structure Block save named `cobblesafari:hub` |
 | `npcs/*.json`, `molang/*.molang` | the two Cobblemon NPCs and what they do |
@@ -175,7 +218,9 @@ Change NPC skins in-game with Cobblemon's `/npcedit`.
 
 - **Terrain:** one 2D height function per column (cached with `cache_2d`). No aquifers, caves,
   carvers, ore veins or vanilla mobs.
-- **Paths:** one cheap feature per chunk that only touches its own 16×16 columns.
+- **Trails:** routed once when the server starts (about 0.3 s), then looked up through a spatial hash:
+  a handful of distance checks per column. The trail feature only touches its own chunk.
+- **Decorations:** modpack features are looked up by id once and cached; nothing runs after generation.
 - **Hub:** built once per world (`hubVersion` in the save data).
 - **Runtime:** one pass per second over the players inside the Safari only. Everything else is
   event-driven through Cobblemon and Fabric events.
@@ -202,12 +247,13 @@ Change NPC skins in-game with Cobblemon's `/npcedit`.
 
 Minecraft's game-test server doesn't load data-pack dimensions, so `runSelftest` starts a normal
 dedicated server on a fresh world, runs the Fabric game tests in `src/gametest` and writes
-`build/selftest/selftest-report.txt`. All 12 tests pass with Cobblemon 1.8.1:
+`build/selftest/selftest-report.txt`. All 13 tests pass with Cobblemon 1.8.1:
 
 | Test | Checks |
 |---|---|
 | `layoutAndBiomes` | each zone's biome along its centre line; hub and border biomes |
-| `zoneTerrainAndPaths` | surface blocks and heights in each zone; the path laid along each zone's centre line |
+| `zoneTerrainAndPaths` | surface blocks and heights in each zone; the trail laid near each zone's centre line |
+| `trailsWalkable` | walks every trail block by block in the generated world: always on the trail block, never a step over one block |
 | `hubSignsAndNpcs` | hub structure, one signpost per zone, the two Cobblemon NPCs |
 | `dataLoaded` | NPC classes, MoLang scripts, advancements, stats, biomes and the bundled quest chapter |
 | `ticketVisitLifecycle` | pay with a ticket, arrive at the hub with 32 Safari Balls; at 00:00 you're back at the exact spot and the balls are taken back |
@@ -225,7 +271,8 @@ the HUD, the menus and the terrain were checked visually.
 ## To verify in your pack
 
 These parts depend on mods that couldn't be downloaded into the build environment, so the tests
-used stand-in items (paper for the ticket, a gold ingot or nugget for gold):
+used stand-in items (paper for the ticket, a gold ingot or nugget for gold) and the vanilla decoration
+fallbacks:
 
 - **Gold payment through Numismatic Overhaul**: the gold coin, the purse and change in other coins.
   This code calls Numismatic through reflection and was checked against its 1.21.1 source.
@@ -234,3 +281,6 @@ used stand-in items (paper for the ticket, a gold ingot or nugget for gold):
   item doesn't exist.
 - **The FTB Quests chapter**: it is copied into `config/ftbquests/quests/chapters/` on first launch.
   Check that it shows up, and that the Safari Ranger opens it.
+- **Modpack decorations**: the server log should say `Safari decorations from regions_unexplored: 103/103 found`
+  and the same for `biomeswevegone`. Ids were checked against Regions Unexplored 0.5.6.1 and Oh The Biomes
+  We've Gone 2.4.0–2.4.8; a different version may rename a few (the log lists them, and they fall back to vanilla).

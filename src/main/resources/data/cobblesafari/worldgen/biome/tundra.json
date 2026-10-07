@@ -44,6 +44,8 @@
     [],
     [],
     [
+      "cobblesafari:tundra_spikes",
+      "cobblesafari:tundra_rocks",
       "cobblesafari:zone_path"
     ],
     [],
@@ -55,10 +57,11 @@
       "minecraft:spring_water"
     ],
     [
-      "minecraft:trees_snowy",
-      "minecraft:trees_grove",
-      "minecraft:ice_spike",
-      "minecraft:patch_grass_taiga_2",
+      "cobblesafari:tundra_ice",
+      "cobblesafari:tundra_trees",
+      "cobblesafari:tundra_shrubs",
+      "cobblesafari:tundra_flora",
+      "cobblesafari:tundra_logs",
       "minecraft:patch_large_fern"
     ],
     [

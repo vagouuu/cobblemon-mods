@@ -16,6 +16,9 @@ public final class SafariWorld {
 
     public static final SafariPathFeature PATH_FEATURE = new SafariPathFeature(NoneFeatureConfiguration.CODEC);
     public static final SafariPathCleanupFeature PATH_CLEANUP_FEATURE = new SafariPathCleanupFeature(NoneFeatureConfiguration.CODEC);
+    public static final ModFeature MOD_FEATURE = new ModFeature(ModFeature.Config.CODEC);
+    public static final SafariCraterFeature CRATER_FEATURE = new SafariCraterFeature(NoneFeatureConfiguration.CODEC);
+    public static final GroundPatchFeature GROUND_PATCH_FEATURE = new GroundPatchFeature(GroundPatchFeature.Config.CODEC);
 
     private SafariWorld() {
     }
@@ -25,6 +28,9 @@ public final class SafariWorld {
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, CobbleSafari.id("surface_height"), SafariSurfaceHeight.CODEC.codec());
         Registry.register(BuiltInRegistries.FEATURE, CobbleSafari.id("zone_path"), PATH_FEATURE);
         Registry.register(BuiltInRegistries.FEATURE, CobbleSafari.id("zone_path_cleanup"), PATH_CLEANUP_FEATURE);
+        Registry.register(BuiltInRegistries.FEATURE, CobbleSafari.id("mod_feature"), MOD_FEATURE);
+        Registry.register(BuiltInRegistries.FEATURE, CobbleSafari.id("crater_lava"), CRATER_FEATURE);
+        Registry.register(BuiltInRegistries.FEATURE, CobbleSafari.id("ground_patch"), GROUND_PATCH_FEATURE);
     }
 
     public static boolean isSafari(Level level) {

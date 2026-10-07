@@ -105,6 +105,15 @@ public class AutoShot implements ClientModInitializer {
             player.server.overworld().setWeatherParameters(12000, 0, false, false);
             SessionManager.startSession(player, 30L * 60_000L);
         }), 500);
+        if ("peak".equals(System.getenv("AUTOSHOT_ONLY"))) {
+            then(() -> onServer(mc, player -> {
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+            }), 5);
+            peakShots(mc, ZoneLayout.get().config().zones);
+            then(mc::stop, 1000);
+            return;
+        }
         then(() -> mc.gui.getChat().clearMessages(false), 5);
         shot(mc, "01_hub_arrival", 5);
 
@@ -138,6 +147,26 @@ public class AutoShot implements ClientModInitializer {
             shot(mc, String.format("10_zone_%d_%s", i + 1, zones.get(i).id), 5);
         }
 
+        // Every trail, at player height, looking along it.
+        for (int i = 0; i < zones.size(); i++) {
+            int zone = i;
+            then(() -> onServer(mc, player -> {
+                ServerLevel safari = SafariWorld.level(player.server);
+                double[][] trail = ZoneLayout.get().trailPoints(zone);
+                int k = Math.min(trail[0].length - 20, 230);
+                double x = trail[0][k], z = trail[1][k];
+                double ax = trail[0][k + 12] - x, az = trail[1][k + 12] - z;
+                safari.getChunk((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4);
+                int y = safari.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z));
+                float yaw = (float) Math.toDegrees(Math.atan2(-ax, az));
+                player.teleportTo(safari, x, y + 0.5, z, yaw, 6.0f);
+            }), 500);
+            then(() -> mc.gui.getChat().clearMessages(false), 5);
+            shot(mc, String.format("11_trail_%d_%s", i + 1, zones.get(i).id), 5);
+        }
+
+        peakShots(mc, zones);
+
         // Safari NPC screen and the gate screen.
         then(() -> mc.player.connection.sendCommand("cobblesafari menu"), 60);
         shot(mc, "20_safari_warden_screen", 5);
@@ -157,5 +186,29 @@ public class AutoShot implements ClientModInitializer {
         }, 30);
         shot(mc, "22_hud_last_minute", 20);
         then(mc::stop, 1000);
+    }
+
+    /** Landmark peaks (the volcano): from above the flank, looking down into the crater. */
+    private void peakShots(Minecraft mc, List<ZoneConfig.Zone> zones) {
+        for (int i = 0; i < zones.size(); i++) {
+            double[] peak = ZoneLayout.get().peakCentre(i);
+            if (peak == null) continue;
+            then(() -> onServer(mc, player -> {
+                ServerLevel safari = SafariWorld.level(player.server);
+                double r = Math.hypot(peak[0], peak[1]);
+                double x = peak[0] - peak[0] / r * 70.0, z = peak[1] - peak[1] / r * 70.0;
+                safari.getChunk((int) Math.floor(peak[0]) >> 4, (int) Math.floor(peak[1]) >> 4);
+                int lava = ZoneLayout.get().craterLavaLevel((int) Math.floor(peak[0]), (int) Math.floor(peak[1]));
+                double y = Math.max(lava, 100) + 38.0;
+                float yaw = (float) Math.toDegrees(Math.atan2(-(peak[0] - x), peak[1] - z));
+                float pitch = (float) Math.toDegrees(Math.atan2(y - lava, 70.0));
+                // Spectator: the camera hangs in the air above the slope instead of falling onto it.
+                player.setGameMode(GameType.SPECTATOR);
+                player.teleportTo(safari, x, y, z, yaw, pitch);
+            }), 700);
+            then(() -> mc.gui.getChat().clearMessages(false), 5);
+            shot(mc, "12_" + zones.get(i).id + "_peak", 5);
+            then(() -> onServer(mc, player -> player.setGameMode(GameType.CREATIVE)), 20);
+        }
     }
 }

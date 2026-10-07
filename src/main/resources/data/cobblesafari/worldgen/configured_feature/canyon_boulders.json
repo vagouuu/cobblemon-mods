@@ -1,0 +1,22 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "biomeswevegone:windswept_boulder",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:sand",
+      "#minecraft:terracotta",
+      "minecraft:sandstone",
+      "minecraft:red_sandstone",
+      "minecraft:coarse_dirt",
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 18
+  }
+}
