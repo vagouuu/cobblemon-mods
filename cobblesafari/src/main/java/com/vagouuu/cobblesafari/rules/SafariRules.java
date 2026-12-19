@@ -11,6 +11,7 @@ import com.cobblemon.mod.common.item.PokeBallItem;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.vagouuu.cobblesafari.config.ConfigManager;
 import com.vagouuu.cobblesafari.config.SafariConfig;
+import com.vagouuu.cobblesafari.config.ZoneText;
 import com.vagouuu.cobblesafari.progress.SafariProgress;
 import com.vagouuu.cobblesafari.session.SafariPayment;
 import com.vagouuu.cobblesafari.session.SessionManager;
@@ -73,7 +74,7 @@ public final class SafariRules {
         // A missed throw drops a fresh Safari Ball item without the "issued" marker. Re-mark Safari Balls that
         // appear as items inside the Safari so they are still taken back at the exit.
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
-            if (entity instanceof ItemEntity item && SafariWorld.isSafari(level)
+            if (entity instanceof ItemEntity item && SafariWorld.isSafari(level) && !(item.getOwner() instanceof Player)
                     && ConfigManager.config().safariBalls.removeIssuedOnExit) {
                 ItemStack stack = item.getItem();
                 if (!SessionManager.isIssued(stack) && SafariPayment.item(ConfigManager.config().safariBalls.item)
@@ -101,7 +102,7 @@ public final class SafariRules {
         CobblemonEvents.BATTLE_STARTED_PRE.subscribe(Priority.HIGH, (BattleStartedEvent.Pre event) -> {
             if (!ConfigManager.config().rules.blockBattles) return;
             for (ServerPlayer player : event.getBattle().getPlayers()) {
-                if (SafariWorld.isSafari(player.level())) {
+                if (SafariWorld.isSafari(player.level()) && !bypass(player)) {
                     Component reason = Component.translatable("cobblesafari.rule.no_battles").withStyle(ChatFormatting.RED);
                     event.setReason(reason.copy());
                     event.cancel();
@@ -117,7 +118,11 @@ public final class SafariRules {
             if (!SafariWorld.isSafari(player.level())) return;
             Pokemon pokemon = event.getPokemon();
             String species = pokemon.getSpecies().getResourceIdentifier().getPath();
-            int zoneIndex = ZoneLayout.get().zoneAt(player.getX(), player.getZ());
+            // A player can cross a border during the catch animation. Credit the ball's location.
+            Entity ball = event.getPokeBallEntity();
+            if (ball != null && !SafariWorld.isSafari(ball.level())) return;
+            Entity location = ball == null ? player : ball;
+            int zoneIndex = ZoneLayout.get().zoneAt(location.getX(), location.getZ());
             String zone = zoneIndex >= 0 ? ZoneLayout.get().config().zones.get(zoneIndex).id : "hub";
             SafariProgress.onCapture(player, species, zone, pokemon.getShiny());
         });
@@ -135,7 +140,7 @@ public final class SafariRules {
             var zone = ZoneLayout.get().config().zones.get(zoneIndex);
             Component message = Component.translatable(pokemon.getShiny() ? "cobblesafari.announce.shiny" : "cobblesafari.announce.rare",
                     pokemon.getSpecies().getTranslatedName().copy().withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
-                    Component.literal(zone.name).withStyle(style -> style.withColor(zone.color)))
+                    ZoneText.label(zone.name).withStyle(style -> style.withColor(zone.color)))
                     .withStyle(ChatFormatting.GOLD);
             for (ServerPlayer player : level.players()) player.displayClientMessage(message, false);
         });
@@ -153,6 +158,13 @@ public final class SafariRules {
                 return InteractionResult.FAIL;
             }
             return InteractionResult.PASS;
+        });
+        // Empty buckets can scoop up a source through useItem without a useBlock event.
+        UseItemCallback.EVENT.register((player, level, hand) -> {
+            ItemStack stack = player.getItemInHand(hand);
+            if (SafariWorld.isSafari(level) && ConfigManager.config().rules.protectTerrain
+                    && !bypass(player) && stack.getItem() instanceof BucketItem) return InteractionResultHolder.fail(stack);
+            return InteractionResultHolder.pass(stack);
         });
         // No setting your spawn point inside the Safari.
         EntitySleepEvents.ALLOW_SLEEPING.register((player, pos) ->

@@ -49,7 +49,7 @@ public class AutoShot implements ClientModInitializer {
         if (!worldRequested && mc.screen instanceof TitleScreen) {
             worldRequested = true;
             mc.options.pauseOnLostFocus = false;
-            mc.createWorldOpenFlows().createFreshLevel("SafariShots",
+            mc.createWorldOpenFlows().createFreshLevel("SafariShots-" + UUID.randomUUID(),
                     new LevelSettings("SafariShots", GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
                             new GameRules(), WorldDataConfiguration.DEFAULT),
                     new WorldOptions(20261007L, false, false),
@@ -104,7 +104,35 @@ public class AutoShot implements ClientModInitializer {
             player.server.overworld().setDayTime(6000);
             player.server.overworld().setWeatherParameters(12000, 0, false, false);
             SessionManager.startSession(player, 30L * 60_000L);
-        }), 500);
+        }), "menus".equals(System.getenv("AUTOSHOT_ONLY")) ? 120 : 500);
+        if ("menus".equals(System.getenv("AUTOSHOT_ONLY"))) {
+            then(() -> {
+                mc.gui.getChat().clearMessages(false);
+                mc.getToasts().clear();
+            }, 10);
+            shot(mc, "hud", 5);
+            then(() -> mc.player.connection.sendCommand("cobblesafari menu"), 30);
+            shot(mc, "warden", 5);
+            then(() -> {
+                mc.setScreen(null);
+                mc.player.connection.sendCommand("cobblesafari extend");
+            }, 30);
+            shot(mc, "extend", 5);
+            then(() -> {
+                mc.setScreen(null);
+                onServer(mc, player -> {
+                    SessionManager.endSession(player, true, "left");
+                    SessionManager.openEntryScreen(player);
+                });
+            }, 95);
+            then(() -> {
+                mc.gui.getChat().clearMessages(false);
+                mc.getToasts().clear();
+            }, 5);
+            shot(mc, "gate", 10);
+            then(mc::stop, 1000);
+            return;
+        }
         if ("peak".equals(System.getenv("AUTOSHOT_ONLY"))) {
             then(() -> onServer(mc, player -> {
                 player.getAbilities().flying = true;

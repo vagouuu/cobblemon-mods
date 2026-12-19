@@ -3,6 +3,8 @@ package com.vagouuu.cobblesafari.client;
 import com.vagouuu.cobblesafari.net.SessionSyncPayload;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
+import com.vagouuu.cobblesafari.session.SafariPayment;
+import net.minecraft.world.item.Item;
 
 /**
  * Client copy of the server's Safari timer. Purely for display: the server owns the
@@ -16,6 +18,9 @@ public final class ClientSafariState {
     private static String zoneName = "";
     private static int zoneColor = 0xFFFFFF;
     private static long lastTick;
+    private static Item ball;
+    private static int ballsLeft;
+    private static int captures;
 
     private ClientSafariState() {
     }
@@ -26,22 +31,35 @@ public final class ClientSafariState {
         totalMs = Math.max(1, payload.totalMs());
         zoneName = payload.zoneName();
         zoneColor = payload.zoneColor();
+        ball = active ? SafariPayment.item(payload.ballItem()).orElse(null) : null;
+        captures = payload.captures();
+        updateBalls(Minecraft.getInstance());
         lastTick = Util.getMillis();
     }
 
     public static void tick(Minecraft client) {
         long now = Util.getMillis();
         if (active && !client.isPaused()) {
-            remainingMs = Math.max(0, remainingMs - (now - lastTick));
+            remainingMs = Math.max(0, remainingMs - Math.clamp(now - lastTick, 0L, 2000L));
+            if (client.player != null && client.player.tickCount % 5 == 0) updateBalls(client);
         }
         lastTick = now;
     }
 
     public static void reset() {
         active = false;
+        ball = null;
+        captures = ballsLeft = 0;
         remainingMs = 0;
         zoneName = "";
     }
+
+    private static void updateBalls(Minecraft client) {
+        ballsLeft = ball == null || client.player == null ? 0 : client.player.getInventory().countItem(ball);
+    }
+
+    public static int ballsLeft() { return ballsLeft; }
+    public static int captures() { return captures; }
 
     public static boolean active() {
         return active;

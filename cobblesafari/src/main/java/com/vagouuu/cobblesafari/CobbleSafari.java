@@ -47,7 +47,6 @@ public class CobbleSafari implements ModInitializer {
         SafariBlocks.register();
         SafariProgress.register();
         NumismaticCompat.init();
-        FtbQuestsChapterInstaller.installIfNeeded();
 
         PayloadTypeRegistry.playS2C().register(SessionSyncPayload.TYPE, SessionSyncPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(OpenEntryPayload.TYPE, OpenEntryPayload.CODEC);
@@ -60,7 +59,11 @@ public class CobbleSafari implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) -> SafariCommands.register(dispatcher));
 
         // Route the Safari trails before any chunk generation needs them.
-        ServerLifecycleEvents.SERVER_STARTING.register(server -> ZoneLayout.get().warmUp());
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+            // Items from all mods are registered by now, before FTB reads its chapters.
+            FtbQuestsChapterInstaller.installIfNeeded();
+            ZoneLayout.get().warmUp();
+        });
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             SafariPayment.validate();
             DecorReport.log(server);

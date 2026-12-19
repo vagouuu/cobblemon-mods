@@ -19,7 +19,14 @@ public class CobbleSafariClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(SafariBlocks.SAFARI_PORTAL, RenderType.translucent());
 
         ClientPlayNetworking.registerGlobalReceiver(SessionSyncPayload.TYPE,
-                (payload, context) -> context.client().execute(() -> ClientSafariState.apply(payload)));
+                (payload, context) -> context.client().execute(() -> {
+                    ClientSafariState.apply(payload);
+                    var screen = context.client().screen;
+                    if (!payload.active() && (screen instanceof SafariGuideScreen
+                            || screen instanceof SafariEntryScreen entry && entry.isExtension())) {
+                        context.client().setScreen(null);
+                    }
+                }));
         ClientPlayNetworking.registerGlobalReceiver(OpenEntryPayload.TYPE,
                 (payload, context) -> context.client().execute(() -> context.client().setScreen(new SafariEntryScreen(payload))));
         ClientPlayNetworking.registerGlobalReceiver(OpenGuidePayload.TYPE,

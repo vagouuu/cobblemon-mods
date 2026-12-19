@@ -147,12 +147,12 @@ plants; in the modpack the zones use the mods' instead.
    3. any Numismatic coins worth the same (change is given back).
 3. You arrive in the Lodge with **32 Safari Balls**. These are marked "Safari Zone issue": they are taken back when you
    leave, and one that is somehow carried out (for example in a backpack) is confiscated if it's used outside.
-   - The **Safari Warden** NPC shows your time left, the zones you've discovered, a quest button and a "Leave Safari" button.
+   - The **Safari Warden** NPC shows your time left, discoveries, catches and quests. Choose **Extend** to pay the regular price for more time without leaving your current position or getting extra balls.
    - The **Safari Ranger** NPC opens the Safari chapter in FTB Quests.
-4. **HUD** (`SAFARI TIME 29:42` plus the current zone and a progress bar). Warnings at 10, 5 and 2 minutes, 60 and 30
+4. **HUD** (timer, progress bar, zone, balls in your inventory and catches this visit). Warnings at 10, 5 and 2 minutes, 60 and 30
    seconds, then a 10…1 countdown title.
 5. **At 00:00** you are sent back to the exact place you entered from. The issued balls are removed,
-   the session is cleared, the HUD is hidden and you get a message.
+   the session is cleared, the HUD is hidden and you get a summary of your captures, rare catches, shinies and new zones.
 6. **Disconnecting pauses the timer.** It resumes when you log back in, inside the Safari.
    Leaving the Safari by any other means (death, `/tp`, another portal) ends the visit.
 
@@ -164,14 +164,17 @@ plants; in the modpack the zones use the mods' instead.
   so a paused singleplayer game or a lag spike doesn't eat time.
 - The server does its work once per second, and **only for players in the Safari dimension**.
   Everything else is handled by events: join, disconnect, respawn and dimension change.
-- The client only displays the time. The server re-sends it every 15 s and on every warning or zone change.
+- The client displays the time. The server re-sends it every 15 s and on warnings, captures and zone changes.
+- Keep the client and server on the same mod version. Version 1.1 updates the network messages and reads existing 1.0 visit saves. English and French are included. Set `showCounters` to false in `client.json` for the compact HUD.
 
 ## 4. Quests (FTB Quests)
 
 On first launch the chapter `safari_zone.snbt` is copied into `config/ftbquests/quests/chapters/`.
-After that it is a normal chapter you can edit in FTB's editor. When an update of the mod changes the
-chapter (new Pokémon, for example), it is copied again once, and the previous file is kept as
-`config/cobblesafari/safari_zone.snbt.bak`. Set `installFtbQuestsChapter` to false to keep your own version.
+The installer preserves chapters customized by the modpack or in FTB's editor. It upgrades an
+unchanged copy of an earlier bundled chapter with a backup at
+`config/cobblesafari/safari_zone.snbt.bak`. Set `installFtbQuestsChapter` to false to disable installation.
+When the configured ticket is unavailable, the bundled chapter uses the configured gold item for
+ticket rewards if gold payments are enabled and the item exists. Customized chapters keep their rewards.
 
 It has 26 quests:
 
@@ -204,6 +207,7 @@ species, copy one of the files in `data/cobblesafari/advancement/capture/` and c
 | Key | Default | Meaning |
 |---|---|---|
 | `sessionDurationMinutes` | 30 | length of a visit |
+| `allowTimeExtension` | true | let visitors pay the same price for extra time during an active visit |
 | `ticket.item` / `cost` / `enabled` | `academy:safari_ticket_base` / 1 / true | Safari Ticket payment |
 | `gold.item` / `cost` / `usePurse` / `acceptEquivalentCoins` | `numismatic-overhaul:gold_coin` / 1 / true / true | Gold payment |
 | `safariBalls.issuedOnEntry` / `removeIssuedOnExit` / `allowedBalls` | 32 / true / `[cobblemon:safari_ball]` | balls handed out, and which balls work inside |
@@ -241,6 +245,7 @@ Change NPC skins in-game with Cobblemon's `/npcedit`.
 | Command | Who | What |
 |---|---|---|
 | `/cobblesafari menu` / `quests` / `time` / `leave` | everyone | Warden screen, quest book, time left, leave early |
+| `/cobblesafari extend` | visitors | open the payment screen for extra time |
 | `/cobblesafari admin grant <player> [minutes]` | op | free visit (or extra time if already inside) |
 | `/cobblesafari admin addtime <player> <±minutes>` | op | adjust a running session |
 | `/cobblesafari admin end <player>` | op | end a session |
@@ -262,8 +267,10 @@ Change NPC skins in-game with Cobblemon's `/npcedit`.
 
 ## 8. Building and testing
 
+See the [French validation report and 1.1 screenshots](docs/VALIDATION-FR.md) for the local integration checks and their limits.
+
 ```
-./gradlew build          # -> build/libs/cobblesafari-1.0.0.jar   (JDK 21)
+./gradlew build          # -> build/libs/cobblesafari-1.1.0.jar   (JDK 21)
 ./gradlew runSelftest    # dev only: in-game tests on a dedicated server with Cobblemon 1.8.1
 ./gradlew runAutoshot    # dev only: drives a client through the Safari and saves screenshots
 ```
@@ -282,8 +289,9 @@ Change NPC skins in-game with Cobblemon's `/npcedit`.
 
 Minecraft's game-test server doesn't load data-pack dimensions, so `runSelftest` starts a normal
 dedicated server on a fresh world, runs the Fabric game tests in `src/gametest` and writes
-`build/selftest/selftest-report.txt`. The 13 tests (all passed with Cobblemon 1.8.1 before the new spawn
-pools; not re-run since):
+`build/selftest/selftest-report.txt`. The task fails if the report is missing or tests fail. The test
+server needs a valid `build/selftest/eula.txt` and can be bound to localhost with `server-ip=127.0.0.1`
+in its `server.properties`. The 15 tests cover the following behaviors.
 
 | Test | Checks |
 |---|---|
@@ -293,6 +301,8 @@ pools; not re-run since):
 | `hubSignsAndNpcs` | hub structure, one signpost per zone, the two Cobblemon NPCs |
 | `dataLoaded` | NPC classes, MoLang scripts, advancements, stats, biomes and the bundled quest chapter |
 | `ticketVisitLifecycle` | pay with a ticket, arrive at the hub with 32 Safari Balls; at 00:00 you're back at the exact spot and the balls are taken back |
+| `extendVisitAndResume` | a single payment adds time without moving the visitor or granting more balls, the summary survives saving, old offers expire |
+| `inventoryAndTimerGuards` | full inventory before payment and logout in the final second |
 | `goldPaymentAndOfflinePause` | pay with gold (refused without it), forged payment packets ignored, the timer stops while offline |
 | `academyRules` | Poké Ball refused / Safari Ball accepted, terrain protected, a real Cobblemon battle cancelled, dropped balls stay marked, leaving another way ends the visit, smuggled balls confiscated, players without a session sent home |
 | `creativeOnlyPortal` | only creative players can place the portal; walking into it opens the gate screen once |
@@ -306,17 +316,19 @@ the HUD, the menus and the terrain were checked visually.
 
 ## To verify in your pack
 
-These parts depend on mods that couldn't be downloaded into the build environment, so the tests
-used stand-in items (paper for the ticket, a gold ingot or nugget for gold) and the vanilla decoration
-fallbacks:
+The standard self-test uses paper and gold ingots as stand-ins and vanilla decorations. To exercise
+production integrations, place the matching Fabric API, Fabric GameTest API, Fabric Language Kotlin,
+Cobblemon, optional integration mods and their dependencies in `build/pack-test/mods` and run
+`./gradlew runPackSelftest`. The test jar is built separately and stays in `build/pack-test`.
 
 - **Gold payment through Numismatic Overhaul**: the gold coin, the purse and change in other coins.
   This code calls Numismatic through reflection and was checked against its 1.21.1 source.
   If Numismatic isn't found, only the plain item in `gold.item` is accepted.
-- **The Safari Ticket** (`academy:safari_ticket_base`): the server log prints an error at startup if the
-  item doesn't exist.
+- **The Safari Ticket** (`academy:safari_ticket_base`) also supports packs with the alternative
+  `academy:safari_ticket` item and a `base` value in the `academy:safari_ticket_entry` component.
+  Without a ticket provider the server logs the missing item and gold payments remain available.
 - **The FTB Quests chapter**: it is copied into `config/ftbquests/quests/chapters/` on first launch, and
-  again (with a backup) after an update that changes it.
+  again (with a backup) after an update if the installed copy is unchanged.
   Check that it shows up, and that the Safari Ranger opens it.
 - **Modpack decorations**: the server log should say `Safari decorations from regions_unexplored: 103/103 found`
   and the same for `biomeswevegone`. Ids were checked against Regions Unexplored 0.5.6.1 and Oh The Biomes

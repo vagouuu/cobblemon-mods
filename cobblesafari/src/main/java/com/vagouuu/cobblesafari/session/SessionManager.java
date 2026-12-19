@@ -4,6 +4,7 @@ import com.vagouuu.cobblesafari.CobbleSafari;
 import com.vagouuu.cobblesafari.config.ConfigManager;
 import com.vagouuu.cobblesafari.config.SafariConfig;
 import com.vagouuu.cobblesafari.config.ZoneConfig;
+import com.vagouuu.cobblesafari.config.ZoneText;
 import com.vagouuu.cobblesafari.net.OpenEntryPayload;
 import com.vagouuu.cobblesafari.net.OpenGuidePayload;
 import com.vagouuu.cobblesafari.net.SessionSyncPayload;
@@ -58,7 +59,8 @@ public final class SessionManager {
 
     private static int tickCounter;
     /** Players who opened the gate screen recently (anti-spoofing for the payment packet). */
-    private static final Map<UUID, Long> pendingEntry = new HashMap<>();
+    private record Offer(long expires, ServerLevel level, BlockPos origin, SafariConfig config, SafariSession visit) {}
+    private static final Map<UUID, Offer> pendingEntry = new HashMap<>();
     private static final Map<UUID, Long> portalCooldown = new HashMap<>();
     /** Last tick (wall-clock) each player was seen inside a portal block. */
     private static final Map<UUID, Long> portalContact = new HashMap<>();
@@ -101,21 +103,50 @@ public final class SessionManager {
     }
 
     public static void openEntryScreen(ServerPlayer player) {
+        openPaymentScreen(player, null);
+    }
+
+    public static boolean openExtensionScreen(ServerPlayer player) {
+        SafariSession visit = session(player).orElse(null);
+        if (visit == null || !SafariWorld.isSafari(player.level())) {
+            player.displayClientMessage(Component.translatable("cobblesafari.command.no_session"), false);
+            return false;
+        }
+        if (!ConfigManager.config().allowTimeExtension) {
+            player.displayClientMessage(Component.translatable("cobblesafari.entry.extension_disabled"), false);
+            return false;
+        }
+        openPaymentScreen(player, visit);
+        return true;
+    }
+
+    private static void openPaymentScreen(ServerPlayer player, SafariSession visit) {
         SafariConfig cfg = ConfigManager.config();
-        pendingEntry.put(player.getUUID(), System.currentTimeMillis() + 120_000L);
+        pendingEntry.put(player.getUUID(), new Offer(System.currentTimeMillis() + 120_000L,
+                player.serverLevel(), player.blockPosition(), cfg, visit));
         ServerPlayNetworking.send(player, new OpenEntryPayload(
-                cfg.ticket.enabled, cfg.ticket.item, cfg.ticket.cost, SafariPayment.ticketCount(player),
-                SafariPayment.canPayTicket(player) || (isExempt(player)),
-                cfg.gold.enabled, cfg.gold.item, cfg.gold.cost,
-                SafariPayment.canPayGold(player) || (isExempt(player)),
-                cfg.sessionDurationMinutes, cfg.safariBalls.issuedOnEntry));
+                cfg.ticket.enabled && (isExempt(player) || SafariPayment.item(SafariPayment.ticketId()).isPresent()),
+                SafariPayment.ticketId(), cfg.ticket.cost, SafariPayment.ticketCount(player),
+                SafariPayment.canPayTicket(player) || isExempt(player),
+                cfg.gold.enabled && (isExempt(player) || SafariPayment.item(cfg.gold.item).isPresent()
+                        || com.vagouuu.cobblesafari.compat.NumismaticCompat.available()), cfg.gold.item, cfg.gold.cost,
+                SafariPayment.canPayGold(player) || isExempt(player),
+                cfg.sessionDurationMinutes, visit == null ? cfg.safariBalls.issuedOnEntry : 0, visit != null));
     }
 
     /** Payment packet from the gate screen. */
     public static void handleEntryChoice(ServerPlayer player, int method) {
-        Long expires = pendingEntry.remove(player.getUUID());
-        if (expires == null || expires < System.currentTimeMillis()) return;
-        if (SafariWorld.isSafari(player.level())) return;
+        Offer offer = pendingEntry.remove(player.getUUID());
+        if (offer == null || !player.isAlive()) return;
+        SafariConfig cfg = ConfigManager.config();
+        boolean extension = offer.visit != null;
+        if (offer.expires < System.currentTimeMillis() || offer.level != player.level()
+                || !offer.origin.closerThan(player.blockPosition(), 8) || offer.config != cfg
+                || extension != SafariWorld.isSafari(player.level()) || session(player).orElse(null) != offer.visit
+                || (extension && (!cfg.allowTimeExtension || offer.visit.remainingMs <= 0))) {
+            player.displayClientMessage(Component.translatable("cobblesafari.entry.expired").withStyle(ChatFormatting.RED), false);
+            return;
+        }
         if (method < 0 || method >= SafariPayment.Method.values().length) return;
         if (SafariWorld.level(player.server) == null) {
             // Never take payment for a Safari that cannot be entered.
@@ -123,18 +154,29 @@ public final class SessionManager {
             return;
         }
 
+        if (!extension && !canReceiveBalls(player)) return;
         Component error = SafariPayment.charge(player, SafariPayment.Method.values()[method]);
         if (error != null) {
             player.displayClientMessage(error.copy().withStyle(ChatFormatting.RED), false);
             return;
         }
-        startSession(player, ConfigManager.config().sessionDurationMinutes * 60_000L);
+        long duration = cfg.sessionDurationMinutes * 60_000L;
+        if (extension) {
+            addTime(player, duration);
+            player.displayClientMessage(Component.translatable("cobblesafari.message.extended",
+                    cfg.sessionDurationMinutes, formatTime(offer.visit.remainingMs)).withStyle(ChatFormatting.GREEN), false);
+        } else {
+            startSession(player, duration);
+        }
     }
 
     // ----------------------------------------------------------- start / stop
 
     /** Creates a session (payment already taken) and teleports the player to the hub. */
     public static boolean startSession(ServerPlayer player, long durationMs) {
+        if (!player.isAlive() || durationMs <= 0 || session(player).isPresent()
+                || SafariWorld.isSafari(player.level()) || !canReceiveBalls(player)) return false;
+        pendingEntry.remove(player.getUUID());
         MinecraftServer server = player.server;
         ServerLevel safari = SafariWorld.level(server);
         if (safari == null) {
@@ -145,6 +187,9 @@ public final class SessionManager {
         SafariSession session = new SafariSession(player.getUUID());
         session.totalMs = durationMs;
         session.remainingMs = durationMs;
+        for (int seconds : ConfigManager.config().warningSeconds) {
+            if (seconds * 1000L > durationMs) session.warningsSent.add(seconds);
+        }
         session.startedAtEpochMs = System.currentTimeMillis();
         session.returnDimension = player.level().dimension().location().toString();
         session.returnX = player.getX();
@@ -182,6 +227,7 @@ public final class SessionManager {
         data.setDirty();
         if (session == null) return;
 
+        pendingEntry.remove(player.getUUID());
         removeIssuedBalls(player);
         if (teleport) returnPlayer(player, session);
 
@@ -189,6 +235,8 @@ public final class SessionManager {
         title(player, Component.translatable("cobblesafari.title.end").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
                 Component.translatable("cobblesafari.title.end_" + reason));
         player.displayClientMessage(Component.translatable("cobblesafari.message.end_" + reason).withStyle(ChatFormatting.YELLOW), false);
+        player.displayClientMessage(Component.translatable("cobblesafari.message.summary",
+                session.captures, session.rareCaptures, session.shinyCaptures, session.newZones).withStyle(ChatFormatting.AQUA), false);
         player.playNotifySound(SoundEvents.BELL_BLOCK, SoundSource.MASTER, 1.0f, 1.0f);
     }
 
@@ -202,6 +250,8 @@ public final class SessionManager {
             return;
         }
         player.teleportTo(target, session.returnX, session.returnY, session.returnZ, session.returnYaw, session.returnPitch);
+        // The return spot may be the portal itself. Wait until the player steps out before reopening.
+        portalContact.put(player.getUUID(), System.currentTimeMillis());
     }
 
     private static void sendToWorldSpawn(ServerPlayer player) {
@@ -215,7 +265,11 @@ public final class SessionManager {
         Optional<SafariSession> opt = session(player);
         if (opt.isEmpty()) return false;
         SafariSession session = opt.get();
-        session.remainingMs = Math.max(1_000L, session.remainingMs + deltaMs);
+        if (session.remainingMs + deltaMs <= 0) {
+            endSession(player, true, "expired");
+            return true;
+        }
+        session.remainingMs += deltaMs;
         session.totalMs = Math.max(session.totalMs, session.remainingMs);
         session.warningsSent.removeIf(seconds -> seconds * 1000L < session.remainingMs);
         SafariData.get(player.server).setDirty();
@@ -224,6 +278,23 @@ public final class SessionManager {
     }
 
     // -------------------------------------------------------------- Safari Balls
+
+    private static boolean canReceiveBalls(ServerPlayer player) {
+        SafariConfig cfg = ConfigManager.config();
+        if (cfg.safariBalls.issuedOnEntry <= 0) return true;
+        Item ball = SafariPayment.item(cfg.safariBalls.item).orElse(null);
+        if (!(ball instanceof com.cobblemon.mod.common.item.PokeBallItem)
+                || (cfg.rules.onlySafariBalls && !cfg.safariBalls.allowedBalls.contains(cfg.safariBalls.item))) {
+            player.displayClientMessage(Component.translatable("cobblesafari.entry.balls_unavailable").withStyle(ChatFormatting.RED), false);
+            return false;
+        }
+        int needed = (cfg.safariBalls.issuedOnEntry - 1) / ball.getDefaultMaxStackSize() + 1;
+        long free = player.getInventory().items.stream().filter(ItemStack::isEmpty).count();
+        if (free >= needed) return true;
+        player.displayClientMessage(Component.translatable("cobblesafari.entry.inventory_full", needed - free)
+                .withStyle(ChatFormatting.RED), false);
+        return false;
+    }
 
     private static void giveSafariBalls(ServerPlayer player) {
         SafariConfig.SafariBalls cfg = ConfigManager.config().safariBalls;
@@ -239,11 +310,14 @@ public final class SessionManager {
 
     /** Tags a Safari Ball as handed out at the gate (taken back on exit, unusable outside the Safari). */
     public static ItemStack markIssued(ItemStack stack) {
-        CompoundTag marker = new CompoundTag();
+        CompoundTag marker = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         marker.putBoolean(ISSUED_TAG, true);
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(marker));
-        stack.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("cobblesafari.item.issued_lore").withStyle(ChatFormatting.GOLD))));
+        ItemLore lore = stack.getOrDefault(DataComponents.LORE, ItemLore.EMPTY);
+        if (lore.lines().size() < ItemLore.MAX_LINES) {
+            stack.set(DataComponents.LORE, lore.withLineAdded(
+                    Component.translatable("cobblesafari.item.issued_lore").withStyle(ChatFormatting.GOLD)));
+        }
         return stack;
     }
 
@@ -363,15 +437,18 @@ public final class SessionManager {
         ZoneConfig.Zone cfg = layout.config().zones.get(zone);
         Set<String> discovered = data.discovered(player.getUUID());
         boolean isNew = discovered.add(cfg.id);
-        if (isNew) data.setDirty();
+        if (isNew) {
+            session.newZones++;
+            data.setDirty();
+        }
         SafariProgress.onZoneEntered(player, cfg.id, isNew);
 
         if (!firstCheck || isNew) {
-            title(player, Component.literal(cfg.name.toUpperCase(Locale.ROOT)).withStyle(style -> style.withColor(cfg.color).withBold(true)),
-                    Component.literal(cfg.description == null ? "" : cfg.description).withStyle(ChatFormatting.GRAY));
+            title(player, ZoneText.label(cfg.name).withStyle(style -> style.withColor(cfg.color).withBold(true)),
+                    ZoneText.label(cfg.description == null ? "" : cfg.description).withStyle(ChatFormatting.GRAY));
             if (isNew) {
                 player.displayClientMessage(Component.translatable("cobblesafari.message.zone_discovered",
-                        Component.literal(cfg.name).withStyle(style -> style.withColor(cfg.color)),
+                        ZoneText.label(cfg.name).withStyle(style -> style.withColor(cfg.color)),
                         discovered.size(), layout.zoneCount()).withStyle(ChatFormatting.GREEN), false);
                 player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.MASTER, 1.0f, 1.0f);
             }
@@ -387,6 +464,10 @@ public final class SessionManager {
         SafariSession session = data.sessions.get(player.getUUID());
         if (session != null) {
             if (SafariWorld.isSafari(player.level())) {
+                if (session.remainingMs <= 0) {
+                    endSession(player, true, "expired");
+                    return;
+                }
                 session.lastTickMs = System.currentTimeMillis();
                 session.lastZone = Integer.MIN_VALUE;
                 sync(player, session);
@@ -414,7 +495,7 @@ public final class SessionManager {
         if (session == null) return;
         if (session.lastTickMs != 0) {
             long step = Math.min(MAX_STEP_MS, Math.max(0, System.currentTimeMillis() - session.lastTickMs));
-            session.remainingMs = Math.max(1_000L, session.remainingMs - step);
+            session.remainingMs = Math.max(0L, session.remainingMs - step);
         }
         session.lastTickMs = 0;
         data.setDirty();
@@ -422,6 +503,7 @@ public final class SessionManager {
 
     /** Player changed dimension by any means: leaving the Safari ends the session. */
     public static void onChangeDimension(ServerPlayer player, ServerLevel origin, ServerLevel destination) {
+        pendingEntry.remove(player.getUUID());
         if (SafariWorld.isSafari(origin) && !SafariWorld.isSafari(destination) && session(player).isPresent()) {
             endSession(player, false, "exited");
         }
@@ -450,7 +532,8 @@ public final class SessionManager {
             zoneName = "Safari Hub";
             zoneColor = 0xF2D16B;
         }
-        ServerPlayNetworking.send(player, new SessionSyncPayload(true, session.remainingMs, session.totalMs, zoneName, zoneColor));
+        ServerPlayNetworking.send(player, new SessionSyncPayload(true, session.remainingMs, session.totalMs, zoneName, zoneColor,
+                ConfigManager.config().safariBalls.item, session.captures));
     }
 
     public static void openGuide(ServerPlayer player) {
@@ -458,13 +541,20 @@ public final class SessionManager {
         SafariData data = SafariData.get(player.server);
         Set<String> discovered = data.discovered(player.getUUID());
         List<OpenGuidePayload.Zone> zones = new ArrayList<>();
-        for (ZoneConfig.Zone zone : ZoneLayout.get().config().zones) {
+        ZoneLayout layout = ZoneLayout.get();
+        for (int i = 0; i < layout.zoneCount(); i++) {
+            ZoneConfig.Zone zone = layout.config().zones.get(i);
+            // Same angle as the signpost. Compass points start at north (-Z), clockwise.
+            int bearing = Math.floorMod((int) Math.round(layout.zoneCentreAngle(i) * 8 / Math.PI) + 4, 16);
             zones.add(new OpenGuidePayload.Zone(zone.name, zone.description == null ? "" : zone.description,
-                    zone.color, discovered.contains(zone.id)));
+                    zone.color, discovered.contains(zone.id), bearing));
         }
         ServerPlayNetworking.send(player, new OpenGuidePayload(
                 session.map(s -> s.remainingMs).orElse(0L), session.map(s -> s.totalMs).orElse(0L),
-                countSafariBalls(player), zones, FabricLoader.getInstance().isModLoaded("ftbquests")));
+                countSafariBalls(player), zones, FabricLoader.getInstance().isModLoaded("ftbquests"),
+                session.isPresent() && ConfigManager.config().allowTimeExtension,
+                session.map(s -> s.captures).orElse(0), session.map(s -> s.rareCaptures).orElse(0),
+                session.map(s -> s.shinyCaptures).orElse(0)));
     }
 
     private static void title(ServerPlayer player, Component title, Component subtitle) {

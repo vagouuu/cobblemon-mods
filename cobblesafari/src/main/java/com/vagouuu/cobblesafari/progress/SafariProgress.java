@@ -2,6 +2,10 @@ package com.vagouuu.cobblesafari.progress;
 
 import com.vagouuu.cobblesafari.CobbleSafari;
 import com.vagouuu.cobblesafari.config.ConfigManager;
+import com.vagouuu.cobblesafari.session.SafariData;
+import com.vagouuu.cobblesafari.session.SafariSession;
+import com.vagouuu.cobblesafari.session.SessionManager;
+import com.vagouuu.cobblesafari.world.SafariWorld;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -56,7 +60,14 @@ public final class SafariProgress {
     }
 
     public static void onCapture(ServerPlayer player, String species, String zone, boolean shiny) {
+        SafariSession visit = SessionManager.session(player).orElse(null);
+        if (visit == null || !SafariWorld.isSafari(player.level()) || visit.remainingMs <= 0) return;
         boolean rare = isRare(species, shiny);
+        visit.captures++;
+        if (rare) visit.rareCaptures++;
+        if (shiny) visit.shinyCaptures++;
+        SafariData.get(player.server).setDirty();
+        SessionManager.sync(player, visit);
         player.awardStat(CAPTURES);
         if (rare) player.awardStat(RARE_CAPTURES);
         CAPTURE.fire(player, species.toLowerCase(Locale.ROOT), zone, rare, shiny);

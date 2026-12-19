@@ -9,7 +9,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 public record OpenEntryPayload(
         boolean ticketEnabled, String ticketItem, int ticketCost, int ticketsOwned, boolean canPayTicket,
         boolean goldEnabled, String goldItem, int goldCost, boolean canPayGold,
-        int durationMinutes, int safariBalls) implements CustomPacketPayload {
+        int durationMinutes, int safariBalls, boolean extension) implements CustomPacketPayload {
     public static final Type<OpenEntryPayload> TYPE = new Type<>(CobbleSafari.id("open_entry"));
     public static final StreamCodec<FriendlyByteBuf, OpenEntryPayload> CODEC =
             CustomPacketPayload.codec(OpenEntryPayload::write, OpenEntryPayload::read);
@@ -17,7 +17,7 @@ public record OpenEntryPayload(
     private static OpenEntryPayload read(FriendlyByteBuf buf) {
         return new OpenEntryPayload(buf.readBoolean(), buf.readUtf(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean(),
                 buf.readBoolean(), buf.readUtf(), buf.readVarInt(), buf.readBoolean(),
-                buf.readVarInt(), buf.readVarInt());
+                buf.readVarInt(), buf.readVarInt(), buf.readBoolean());
     }
 
     private void write(FriendlyByteBuf buf) {
@@ -32,6 +32,7 @@ public record OpenEntryPayload(
         buf.writeBoolean(canPayGold);
         buf.writeVarInt(durationMinutes);
         buf.writeVarInt(safariBalls);
+        buf.writeBoolean(extension);
     }
 
     @Override

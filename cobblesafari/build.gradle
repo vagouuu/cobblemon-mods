@@ -58,7 +58,7 @@ loom {
             inherit server
             name "Safari Self Test"
             vmArg "-Dcobblesafari.selftest=true"
-            programArgs "--nogui"
+            programArgs "--nogui", "--port", "0", "--world", "safari-test-" + UUID.randomUUID()
             runDir "build/selftest"
             source sourceSets.gametest
         }
@@ -123,4 +123,41 @@ java {
     withSourcesJar()
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
+}
+
+// Test the released jar and unmodified production mods without remapping third-party code to Mojang names.
+def testClassesJar = tasks.register("safariTestClassesJar", Jar) {
+    from sourceSets.gametest.output
+    archiveClassifier = "tests-dev"
+    destinationDirectory = layout.buildDirectory.dir("pack-test")
+}
+def productionTests = tasks.register("remapSafariTests", net.fabricmc.loom.task.RemapJarTask) {
+    inputFile = testClassesJar.flatMap { it.archiveFile }
+    archiveClassifier = "tests"
+    destinationDirectory = layout.buildDirectory.dir("pack-test")
+    addNestedDependencies = false
+    classpath.from(sourceSets.gametest.compileClasspath)
+}
+tasks.register("runPackSelftest", net.fabricmc.loom.task.prod.ServerProductionRunTask) {
+    doNotTrackState("The local test server owns its working directory, including eula.txt and server.properties")
+    runDir = layout.buildDirectory.dir("selftest")
+    mods.setFrom(tasks.named("remapJar"), productionTests, fileTree("build/pack-test/mods") { include "*.jar" })
+    jvmArgs.addAll("-Dcobblesafari.selftest=true", "-Xmx4G")
+    programArgs.addAll("--port", "0", "--world", "safari-pack-" + UUID.randomUUID())
+}
+
+// A dedicated server can exit successfully without running any tests (e.g. missing EULA).
+tasks.matching { it.name in ["runSelftest", "runPackSelftest"] }.configureEach {
+    def report = file("build/selftest/selftest-report.txt")
+    doFirst {
+        report.parentFile.mkdirs()
+        report.text = "Waiting for Safari tests\n"
+    }
+    doLast {
+        def result = report.readLines()
+        if (!result.any { it.startsWith("PASS ") } || result.any { it.startsWith("FAIL ") } ||
+                !result.last().startsWith("SUMMARY ")) {
+            throw new GradleException("Incomplete or failed Safari tests. See ${report} and build/selftest/logs/latest.log")
+        }
+    }
 }

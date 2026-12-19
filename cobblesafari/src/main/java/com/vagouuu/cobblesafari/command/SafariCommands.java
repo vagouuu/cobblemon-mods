@@ -45,6 +45,8 @@ public final class SafariCommands {
                     return 1;
                 }))
                 .then(Commands.literal("quests").executes(ctx -> openQuests(ctx.getSource().getPlayerOrException())))
+                .then(Commands.literal("extend").executes(ctx ->
+                        SessionManager.openExtensionScreen(ctx.getSource().getPlayerOrException()) ? 1 : 0))
                 .then(Commands.literal("time").executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                     Optional<SafariSession> session = SessionManager.session(player);
@@ -114,7 +116,10 @@ public final class SafariCommands {
                             return ok ? 1 : 0;
                         }))
                         .then(Commands.literal("reload").executes(ctx -> {
-                            ConfigManager.reloadGameplay();
+                            if (!ConfigManager.reloadGameplay()) {
+                                ctx.getSource().sendFailure(Component.translatable("cobblesafari.command.reload_failed"));
+                                return 0;
+                            }
                             SafariPayment.validate();
                             ctx.getSource().sendSuccess(() -> Component.translatable("cobblesafari.command.reloaded"), true);
                             return 1;

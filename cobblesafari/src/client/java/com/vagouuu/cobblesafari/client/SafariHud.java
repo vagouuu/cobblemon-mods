@@ -1,6 +1,7 @@
 package com.vagouuu.cobblesafari.client;
 
 import com.vagouuu.cobblesafari.world.SafariWorld;
+import com.vagouuu.cobblesafari.config.ZoneText;
 import net.minecraft.Util;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -17,7 +18,7 @@ import net.minecraft.network.chat.Component;
  * </pre>
  */
 public final class SafariHud {
-    private static final int WIDTH = 96;
+    private static final int WIDTH = 112;
 
     private SafariHud() {
     }
@@ -30,7 +31,7 @@ public final class SafariHud {
         ClientConfig cfg = ClientConfig.get();
         Font font = mc.font;
         boolean showZone = cfg.showZoneName && !ClientSafariState.zoneName().isEmpty();
-        int height = showZone ? 46 : 36;
+        int height = (showZone ? 48 : 36) + (cfg.showCounters ? 12 : 0);
         int screenW = graphics.guiWidth();
         int screenH = graphics.guiHeight();
         int x = switch (cfg.hudAnchor) {
@@ -74,8 +75,14 @@ public final class SafariHud {
         graphics.fill(x + 6, barY, x + 6 + (int) ((WIDTH - 12) * fraction), barY + 2, accent);
 
         if (showZone) {
-            String zone = "● " + ClientSafariState.zoneName();
+            String zone = font.plainSubstrByWidth("● " + ZoneText.label(ClientSafariState.zoneName()).getString(), WIDTH - 6);
             graphics.drawString(font, zone, x + (WIDTH - font.width(zone)) / 2, barY + 5, accent, true);
+        }
+        if (cfg.showCounters) {
+            Component counters = Component.translatable("cobblesafari.hud.counters",
+                    ClientSafariState.ballsLeft(), ClientSafariState.captures());
+            graphics.drawCenteredString(font, counters, x + WIDTH / 2, y + height - 11,
+                    ClientSafariState.ballsLeft() == 0 ? 0xFFFF7777 : 0xFFE0E7DF);
         }
     }
 }

@@ -1,0 +1,16 @@
+PASS safarigametests.ticketvisitlifecycle
+PASS safarigametests.academyrules
+PASS safarigametests.questprogress
+PASS safarigametests.goldpaymentandofflinepause
+PASS safarigametests.creativeonlyportal
+PASS safarigametests.dataloaded
+PASS safarigametests.inventoryandtimerguards
+PASS safarigametests.npcsopenmenus
+PASS safarigametests.layoutandbiomes
+PASS safarigametests.trailswalkable
+PASS safarigametests.edgefenceanddeath
+PASS safarigametests.extendvisitandresume
+PASS safarigametests.zoneterrainandpaths
+PASS safarigametests.pokemonspawnperzone
+PASS safarigametests.hubsignsandnpcs
+SUMMARY 15/15 passed

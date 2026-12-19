@@ -2,6 +2,7 @@ package com.vagouuu.cobblesafari.world;
 
 import com.vagouuu.cobblesafari.CobbleSafari;
 import com.vagouuu.cobblesafari.config.ZoneConfig;
+import com.vagouuu.cobblesafari.config.ZoneText;
 import com.vagouuu.cobblesafari.session.SafariData;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -90,9 +91,9 @@ public final class HubBuilder {
             if (level.getBlockEntity(signPos) instanceof SignBlockEntity entity) {
                 SignText text = new SignText()
                         .setMessage(0, Component.literal("▲"))
-                        .setMessage(1, Component.literal(zone.name.toUpperCase(Locale.ROOT))
+                        .setMessage(1, ZoneText.label(zone.name)
                                 .withStyle(style -> style.withBold(true)))
-                        .setMessage(2, Component.literal("Safari Zone"))
+                        .setMessage(2, Component.translatable("cobblesafari.entry.title"))
                         .setMessage(3, Component.literal("▲"))
                         .setColor(DyeColor.WHITE)
                         .setHasGlowingText(true);
