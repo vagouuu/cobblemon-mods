@@ -1,0 +1,30 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:kapok_tree",
+        "weight": 3
+      },
+      {
+        "feature": "biomeswevegone:rainforest_trees",
+        "weight": 3
+      },
+      {
+        "feature": "minecraft:mega_jungle_tree",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:mega_jungle_tree",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 6
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "biomeswevegone:lush_rounded_rock",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:dirt",
+      "minecraft:clay",
+      "minecraft:sand",
+      "minecraft:gravel"
+    ],
+    "water": "any",
+    "trail_clearance": 14
+  }
+}

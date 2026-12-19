@@ -1,0 +1,342 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-lake-squirtle",
+      "pokemon": "squirtle",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-mudkip",
+      "pokemon": "mudkip",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-froakie",
+      "pokemon": "froakie",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-popplio",
+      "pokemon": "popplio",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-sobble",
+      "pokemon": "sobble",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-magikarp",
+      "pokemon": "magikarp",
+      "type": "pokemon",
+      "spawnablePositionType": "submerged",
+      "bucket": "common",
+      "level": "5-20",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-goldeen",
+      "pokemon": "goldeen",
+      "type": "pokemon",
+      "spawnablePositionType": "submerged",
+      "bucket": "common",
+      "level": "10-22",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-psyduck",
+      "pokemon": "psyduck",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-marill",
+      "pokemon": "marill",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-wailmer",
+      "pokemon": "wailmer",
+      "type": "pokemon",
+      "spawnablePositionType": "surface",
+      "bucket": "common",
+      "level": "15-25",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-lapras",
+      "pokemon": "lapras",
+      "type": "pokemon",
+      "spawnablePositionType": "surface",
+      "bucket": "uncommon",
+      "level": "25-35",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-gyarados",
+      "pokemon": "gyarados",
+      "type": "pokemon",
+      "spawnablePositionType": "submerged",
+      "bucket": "uncommon",
+      "level": "25-35",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-wailord",
+      "pokemon": "wailord",
+      "type": "pokemon",
+      "spawnablePositionType": "surface",
+      "bucket": "rare",
+      "level": "35-45",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-milotic",
+      "pokemon": "milotic",
+      "type": "pokemon",
+      "spawnablePositionType": "submerged",
+      "bucket": "rare",
+      "level": "30-40",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-keldeo",
+      "pokemon": "keldeo",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-volcanion",
+      "pokemon": "volcanion",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-walkingwake",
+      "pokemon": "walkingwake",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-jirachi",
+      "pokemon": "jirachi",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-lake-manaphy",
+      "pokemon": "manaphy",
+      "type": "pokemon",
+      "spawnablePositionType": "submerged",
+      "bucket": "ultra-rare",
+      "level": "40-50",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-phione",
+      "pokemon": "phione",
+      "type": "pokemon",
+      "spawnablePositionType": "submerged",
+      "bucket": "ultra-rare",
+      "level": "30-40",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    },
+    {
+      "id": "cobblesafari-lake-milotic-ultrarare",
+      "pokemon": "milotic",
+      "type": "pokemon",
+      "spawnablePositionType": "submerged",
+      "bucket": "ultra-rare",
+      "level": "35-45",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:lake"
+        ]
+      },
+      "presets": [
+        "water"
+      ]
+    }
+  ]
+}

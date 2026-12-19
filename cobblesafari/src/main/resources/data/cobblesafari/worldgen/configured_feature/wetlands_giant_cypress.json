@@ -1,0 +1,20 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:giant_cypress_tree",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:dirt",
+      "minecraft:clay",
+      "minecraft:sand",
+      "minecraft:gravel"
+    ],
+    "water": "any",
+    "trail_clearance": 8
+  }
+}

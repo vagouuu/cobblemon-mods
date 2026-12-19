@@ -1,0 +1,367 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-tundra-shinx",
+      "pokemon": "shinx",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-elekid",
+      "pokemon": "elekid",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-swinub",
+      "pokemon": "swinub",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-snorunt",
+      "pokemon": "snorunt",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-cubchoo",
+      "pokemon": "cubchoo",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-spheal",
+      "pokemon": "spheal",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-crabrawler",
+      "pokemon": "crabrawler",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-electrike",
+      "pokemon": "electrike",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-meditite",
+      "pokemon": "meditite",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-riolu",
+      "pokemon": "riolu",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "15-25",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-luxio",
+      "pokemon": "luxio",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-piloswine",
+      "pokemon": "piloswine",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "22-32",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-sneasel",
+      "pokemon": "sneasel",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-luxray",
+      "pokemon": "luxray",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "30-40",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-mamoswine",
+      "pokemon": "mamoswine",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "34-44",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-absol",
+      "pokemon": "absol",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "25-35",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-lucario",
+      "pokemon": "lucario",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "30-40",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-dragonite",
+      "pokemon": "dragonite",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-magearna",
+      "pokemon": "magearna",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-meltan",
+      "pokemon": "meltan",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "10-20",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-zeraora",
+      "pokemon": "zeraora",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-frigibax",
+      "pokemon": "frigibax",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "10-20",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-archaludon",
+      "pokemon": "archaludon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-tundra-ursaluna",
+      "pokemon": "ursaluna",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "45-55",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:tundra"
+        ],
+        "minSkyLight": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:patch_ashen_grass",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:ashen_shrub",
+        "weight": 1
+      },
+      {
+        "feature": "regions_unexplored:patch_wilting_trillium",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:patch_dead_bush",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "regions_unexplored:ashen_dirt",
+      "#minecraft:dirt",
+      "minecraft:blackstone",
+      "minecraft:basalt",
+      "minecraft:tuff",
+      "minecraft:magma_block",
+      "regions_unexplored:ash"
+    ],
+    "water": "dry",
+    "trail_clearance": 0
+  }
+}

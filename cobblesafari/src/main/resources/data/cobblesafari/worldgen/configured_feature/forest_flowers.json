@@ -1,0 +1,25 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:patch_white_trillium",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:anemones",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:mushrooms",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 0
+  }
+}

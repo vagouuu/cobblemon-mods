@@ -1,0 +1,19 @@
+{
+  "type": "cobblesafari:ground_patch",
+  "config": {
+    "blocks": [
+      "regions_unexplored:ash"
+    ],
+    "fallback": [],
+    "replace": [
+      "minecraft:coarse_dirt",
+      "minecraft:tuff",
+      "minecraft:blackstone"
+    ],
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 5
+    }
+  }
+}

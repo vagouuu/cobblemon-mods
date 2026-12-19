@@ -1,0 +1,382 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-forest-charmander",
+      "pokemon": "charmander",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-chimchar",
+      "pokemon": "chimchar",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-fuecoco",
+      "pokemon": "fuecoco",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-tepig",
+      "pokemon": "tepig",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-bulbasaur",
+      "pokemon": "bulbasaur",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-turtwig",
+      "pokemon": "turtwig",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-grookey",
+      "pokemon": "grookey",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-sprigatito",
+      "pokemon": "sprigatito",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-caterpie",
+      "pokemon": "caterpie",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-weedle",
+      "pokemon": "weedle",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-venonat",
+      "pokemon": "venonat",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-paras",
+      "pokemon": "paras",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-pineco",
+      "pokemon": "pineco",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-mankey",
+      "pokemon": "mankey",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-kangaskhan",
+      "pokemon": "kangaskhan",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "25-35",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-pinsir",
+      "pokemon": "pinsir",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "22-32",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-scyther",
+      "pokemon": "scyther",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "25-35",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-mew",
+      "pokemon": "mew",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-ironvaliant",
+      "pokemon": "ironvaliant",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-brutebonnet",
+      "pokemon": "brutebonnet",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-victini",
+      "pokemon": "victini",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-hoopa",
+      "pokemon": "hoopa",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-ironmoth",
+      "pokemon": "ironmoth",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-jangmoo",
+      "pokemon": "jangmoo",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "10-20",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-forest-armarouge",
+      "pokemon": "armarouge",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "35-45",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:forest"
+        ],
+        "minSkyLight": 8
+      }
+    }
+  ]
+}

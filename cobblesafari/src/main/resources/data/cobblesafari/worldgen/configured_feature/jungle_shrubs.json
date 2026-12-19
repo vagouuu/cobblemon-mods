@@ -1,0 +1,30 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:palm_jungle_shrub_mix",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:oak_bush_with_flowers",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:jungle_bush1",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:jungle_bush",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 1
+  }
+}

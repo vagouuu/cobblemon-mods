@@ -1,0 +1,34 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:patch_fen_vegetation",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:patch_bayou_vegetation",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:leather_flowers",
+        "weight": 1
+      },
+      {
+        "feature": "regions_unexplored:elephant_ear",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:patch_grass",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 0
+  }
+}

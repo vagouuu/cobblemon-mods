@@ -1,0 +1,21 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:palm_tree",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:palm_trees",
+        "weight": 2
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:sand"
+    ],
+    "water": "dry",
+    "trail_clearance": 3
+  }
+}

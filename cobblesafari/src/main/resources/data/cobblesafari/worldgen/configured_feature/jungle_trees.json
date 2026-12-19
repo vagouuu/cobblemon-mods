@@ -1,0 +1,34 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:big_jungle_tree",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:rainbow_eucalyptus_trees",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:jungle_tree",
+        "weight": 1
+      },
+      {
+        "feature": "minecraft:jungle_tree",
+        "weight": 2
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:trees_jungle",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 3
+  }
+}

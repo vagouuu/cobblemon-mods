@@ -1,0 +1,26 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "biomeswevegone:huge_mushrooms",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:huge_red_mushroom",
+        "weight": 1
+      },
+      {
+        "feature": "minecraft:huge_brown_mushroom",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 5
+  }
+}

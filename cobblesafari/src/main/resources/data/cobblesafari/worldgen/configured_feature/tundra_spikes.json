@@ -1,0 +1,20 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "biomeswevegone:borealis_ice_sharpened_spike",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:dirt",
+      "minecraft:snow_block",
+      "minecraft:stone",
+      "minecraft:packed_ice"
+    ],
+    "water": "dry",
+    "trail_clearance": 14
+  }
+}

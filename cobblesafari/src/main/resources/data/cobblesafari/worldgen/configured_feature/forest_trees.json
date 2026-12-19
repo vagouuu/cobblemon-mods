@@ -1,0 +1,50 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:red_maple_tree",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:orange_maple_tree",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:maple_tree",
+        "weight": 1
+      },
+      {
+        "feature": "regions_unexplored:silver_birch_tree",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:silver_birch_tree_tall",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:aspen_trees",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:zelkova_trees",
+        "weight": 1
+      },
+      {
+        "feature": "minecraft:birch",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:trees_birch_and_oak",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 2
+  }
+}

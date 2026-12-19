@@ -1,0 +1,34 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:elephant_ear",
+        "weight": 3
+      },
+      {
+        "feature": "regions_unexplored:patch_hibiscus",
+        "weight": 1
+      },
+      {
+        "feature": "biomeswevegone:jungle_flowers",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:delphinium",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:patch_grass_jungle",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 0
+  }
+}

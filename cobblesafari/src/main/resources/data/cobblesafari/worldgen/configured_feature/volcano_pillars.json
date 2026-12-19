@@ -1,0 +1,32 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "minecraft:large_basalt_columns",
+        "weight": 3
+      },
+      {
+        "feature": "biomeswevegone:large_basalt_columns",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:large_basalt_columns",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "regions_unexplored:ashen_dirt",
+      "#minecraft:dirt",
+      "minecraft:blackstone",
+      "minecraft:basalt",
+      "minecraft:tuff",
+      "minecraft:magma_block",
+      "regions_unexplored:ash"
+    ],
+    "water": "dry",
+    "trail_clearance": 8
+  }
+}

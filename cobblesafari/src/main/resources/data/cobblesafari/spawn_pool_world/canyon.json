@@ -1,0 +1,367 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-canyon-torchic",
+      "pokemon": "torchic",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-scorbunny",
+      "pokemon": "scorbunny",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-larvesta",
+      "pokemon": "larvesta",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-slugma",
+      "pokemon": "slugma",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-numel",
+      "pokemon": "numel",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "12-22",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-geodude",
+      "pokemon": "geodude",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-sandshrew",
+      "pokemon": "sandshrew",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-cubone",
+      "pokemon": "cubone",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-aron",
+      "pokemon": "aron",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-rolycoly",
+      "pokemon": "rolycoly",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-trapinch",
+      "pokemon": "trapinch",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-combusken",
+      "pokemon": "combusken",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "18-30",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-onix",
+      "pokemon": "onix",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-tyranitar",
+      "pokemon": "tyranitar",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "40-50",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-aerodactyl",
+      "pokemon": "aerodactyl",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "30-40",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-blaziken",
+      "pokemon": "blaziken",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "36-46",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-arceus",
+      "pokemon": "arceus",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "55-70",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-diancie",
+      "pokemon": "diancie",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-genesect",
+      "pokemon": "genesect",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-gible",
+      "pokemon": "gible",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "10-20",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-beldum",
+      "pokemon": "beldum",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "10-20",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-magcargo",
+      "pokemon": "magcargo",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "30-40",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-blacephalon",
+      "pokemon": "blacephalon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-canyon-gholdengo",
+      "pokemon": "gholdengo",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "45-55",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:canyon"
+        ],
+        "minSkyLight": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "cobblesafari:ground_patch",
+  "config": {
+    "blocks": [
+      "biomeswevegone:white_sand"
+    ],
+    "fallback": [],
+    "replace": [
+      "minecraft:sand"
+    ],
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 7
+    }
+  }
+}

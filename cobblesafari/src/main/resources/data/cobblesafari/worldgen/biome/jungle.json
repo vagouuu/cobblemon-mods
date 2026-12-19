@@ -1,0 +1,78 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.95,
+  "downfall": 0.9,
+  "effects": {
+    "sky_color": 7842047,
+    "fog_color": 12114120,
+    "water_color": 3913896,
+    "water_fog_color": 340779,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "grass_color": 4571962,
+    "foliage_color": 3193611,
+    "particle": {
+      "options": {
+        "type": "minecraft:spore_blossom_air"
+      },
+      "probability": 0.003
+    },
+    "music": {
+      "sound": "minecraft:music.overworld.jungle",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": false
+    }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "cobblesafari:jungle_lush_grass",
+      "cobblesafari:jungle_peat",
+      "cobblesafari:jungle_pillars",
+      "cobblesafari:jungle_pools",
+      "cobblesafari:jungle_rocks",
+      "cobblesafari:zone_path"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "cobblesafari:jungle_giants",
+      "cobblesafari:jungle_trees",
+      "cobblesafari:jungle_palms",
+      "cobblesafari:jungle_bamboo",
+      "cobblesafari:jungle_giant_mushrooms",
+      "cobblesafari:jungle_shrubs",
+      "cobblesafari:jungle_plants",
+      "minecraft:bamboo_light",
+      "minecraft:flower_warm",
+      "minecraft:patch_melon",
+      "minecraft:vines"
+    ],
+    [
+      "cobblesafari:zone_path_cleanup",
+      "minecraft:freeze_top_layer"
+    ]
+  ]
+}

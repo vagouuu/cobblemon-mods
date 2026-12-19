@@ -1,0 +1,1079 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "safari_zone"
+	group: ""
+	icon: {
+		count: 1
+		id: "cobblemon:safari_ball"
+	}
+	id: "5AFA212C00000001"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [ ]
+			description: [
+				"Pay a &6Safari Ticket&r or &61 Gold&r at a Safari Portal for &e30 minutes&r in the Safari Zone."
+				""
+				"You receive &a32 Safari Balls&r at the gate. Only Safari Balls work inside, and battles are not allowed:"
+				"sneak up on wild Pokémon and throw!"
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C00000101"
+			rewards: [
+				{
+					count: 1
+					id: "5AFA212C00000301"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			subtitle: "Step through a Safari Portal"
+			tasks: [
+				{
+					dimension: "cobblesafari:safari"
+					id: "5AFA212C00000201"
+					type: "dimension"
+				}
+			]
+			title: "Welcome to the Safari"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000101"
+			]
+			description: [
+				"Follow the signposted path from the Safari hub into the &eGrasslands&r zone."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:filled_map"
+			}
+			id: "5AFA212C00000102"
+			rewards: [
+				{
+					count: 1
+					id: "5AFA212C00000302"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Explore the Grasslands zone"
+			tasks: [
+				{
+					advancement: "cobblesafari:explore/grasslands"
+					criterion: ""
+					id: "5AFA212C00000202"
+					type: "advancement"
+				}
+			]
+			title: "Grasslands Explorer"
+			x: 3.7d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000102"
+			]
+			description: [
+				"A rare Pokémon of the &eGrasslands&r zone. Keep an eye on the chat: rare sightings are announced!"
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C00000103"
+			rewards: [
+				{
+					count: 2
+					id: "5AFA212C00000303"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5AFA212C00000304"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Catch a Snorlax in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/snorlax"
+					criterion: ""
+					id: "5AFA212C00000203"
+					type: "advancement"
+				}
+			]
+			title: "Snorlax of the Grasslands"
+			x: 6.5d
+			y: 2.7d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000101"
+			]
+			description: [
+				"Follow the signposted path from the Safari hub into the &eForest&r zone."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:filled_map"
+			}
+			id: "5AFA212C00000104"
+			rewards: [
+				{
+					count: 1
+					id: "5AFA212C00000305"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Explore the Forest zone"
+			tasks: [
+				{
+					advancement: "cobblesafari:explore/forest"
+					criterion: ""
+					id: "5AFA212C00000204"
+					type: "advancement"
+				}
+			]
+			title: "Forest Explorer"
+			x: 1.5d
+			y: 3.7d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000104"
+			]
+			description: [
+				"A rare Pokémon of the &eForest&r zone. Keep an eye on the chat: rare sightings are announced!"
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C00000105"
+			rewards: [
+				{
+					count: 2
+					id: "5AFA212C00000306"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5AFA212C00000307"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Catch a Scyther in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/scyther"
+					criterion: ""
+					id: "5AFA212C00000205"
+					type: "advancement"
+				}
+			]
+			title: "Scyther of the Forest"
+			x: 2.7d
+			y: 6.5d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000101"
+			]
+			description: [
+				"Follow the signposted path from the Safari hub into the &eWetlands&r zone."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:filled_map"
+			}
+			id: "5AFA212C00000106"
+			rewards: [
+				{
+					count: 1
+					id: "5AFA212C00000308"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Explore the Wetlands zone"
+			tasks: [
+				{
+					advancement: "cobblesafari:explore/wetlands"
+					criterion: ""
+					id: "5AFA212C00000206"
+					type: "advancement"
+				}
+			]
+			title: "Wetlands Explorer"
+			x: -1.5d
+			y: 3.7d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000106"
+			]
+			description: [
+				"A rare Pokémon of the &eWetlands&r zone. Keep an eye on the chat: rare sightings are announced!"
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C00000107"
+			rewards: [
+				{
+					count: 2
+					id: "5AFA212C00000309"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5AFA212C0000030A"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Catch a Gengar in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/gengar"
+					criterion: ""
+					id: "5AFA212C00000207"
+					type: "advancement"
+				}
+			]
+			title: "Gengar of the Wetlands"
+			x: -2.7d
+			y: 6.5d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000101"
+			]
+			description: [
+				"Follow the signposted path from the Safari hub into the &eLake&r zone."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:filled_map"
+			}
+			id: "5AFA212C00000108"
+			rewards: [
+				{
+					count: 1
+					id: "5AFA212C0000030B"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Explore the Lake zone"
+			tasks: [
+				{
+					advancement: "cobblesafari:explore/lake"
+					criterion: ""
+					id: "5AFA212C00000208"
+					type: "advancement"
+				}
+			]
+			title: "Lake Explorer"
+			x: -3.7d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000108"
+			]
+			description: [
+				"A rare Pokémon of the &eLake&r zone. Keep an eye on the chat: rare sightings are announced!"
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C00000109"
+			rewards: [
+				{
+					count: 2
+					id: "5AFA212C0000030C"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5AFA212C0000030D"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Catch a Milotic in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/milotic"
+					criterion: ""
+					id: "5AFA212C00000209"
+					type: "advancement"
+				}
+			]
+			title: "Milotic of the Lake"
+			x: -6.5d
+			y: 2.7d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000101"
+			]
+			description: [
+				"Follow the signposted path from the Safari hub into the &eCanyon&r zone."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:filled_map"
+			}
+			id: "5AFA212C0000010A"
+			rewards: [
+				{
+					count: 1
+					id: "5AFA212C0000030E"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Explore the Canyon zone"
+			tasks: [
+				{
+					advancement: "cobblesafari:explore/canyon"
+					criterion: ""
+					id: "5AFA212C0000020A"
+					type: "advancement"
+				}
+			]
+			title: "Canyon Explorer"
+			x: -3.7d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5AFA212C0000010A"
+			]
+			description: [
+				"A rare Pokémon of the &eCanyon&r zone. Keep an eye on the chat: rare sightings are announced!"
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C0000010B"
+			rewards: [
+				{
+					count: 2
+					id: "5AFA212C0000030F"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5AFA212C00000310"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Catch an Aerodactyl in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/aerodactyl"
+					criterion: ""
+					id: "5AFA212C0000020B"
+					type: "advancement"
+				}
+			]
+			title: "Aerodactyl of the Canyon"
+			x: -6.5d
+			y: -2.7d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000101"
+			]
+			description: [
+				"Follow the signposted path from the Safari hub into the &eTundra&r zone."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:filled_map"
+			}
+			id: "5AFA212C0000010C"
+			rewards: [
+				{
+					count: 1
+					id: "5AFA212C00000311"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Explore the Tundra zone"
+			tasks: [
+				{
+					advancement: "cobblesafari:explore/tundra"
+					criterion: ""
+					id: "5AFA212C0000020C"
+					type: "advancement"
+				}
+			]
+			title: "Tundra Explorer"
+			x: -1.5d
+			y: -3.7d
+		}
+		{
+			dependencies: [
+				"5AFA212C0000010C"
+			]
+			description: [
+				"A rare Pokémon of the &eTundra&r zone. Keep an eye on the chat: rare sightings are announced!"
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C0000010D"
+			rewards: [
+				{
+					count: 2
+					id: "5AFA212C00000312"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5AFA212C00000313"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Catch an Absol in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/absol"
+					criterion: ""
+					id: "5AFA212C0000020D"
+					type: "advancement"
+				}
+			]
+			title: "Absol of the Tundra"
+			x: -2.7d
+			y: -6.5d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000101"
+			]
+			description: [
+				"Follow the signposted path from the Safari hub into the &eVolcano&r zone."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:filled_map"
+			}
+			id: "5AFA212C0000010E"
+			rewards: [
+				{
+					count: 1
+					id: "5AFA212C00000314"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Explore the Volcano zone"
+			tasks: [
+				{
+					advancement: "cobblesafari:explore/volcano"
+					criterion: ""
+					id: "5AFA212C0000020E"
+					type: "advancement"
+				}
+			]
+			title: "Volcano Explorer"
+			x: 1.5d
+			y: -3.7d
+		}
+		{
+			dependencies: [
+				"5AFA212C0000010E"
+			]
+			description: [
+				"A rare Pokémon of the &eVolcano&r zone. Keep an eye on the chat: rare sightings are announced!"
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C0000010F"
+			rewards: [
+				{
+					count: 2
+					id: "5AFA212C00000315"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5AFA212C00000316"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Catch a Tyranitar in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/tyranitar"
+					criterion: ""
+					id: "5AFA212C0000020F"
+					type: "advancement"
+				}
+			]
+			title: "Tyranitar of the Volcano"
+			x: 2.7d
+			y: -6.5d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000101"
+			]
+			description: [
+				"Follow the signposted path from the Safari hub into the &eJungle&r zone."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:filled_map"
+			}
+			id: "5AFA212C00000110"
+			rewards: [
+				{
+					count: 1
+					id: "5AFA212C00000317"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Explore the Jungle zone"
+			tasks: [
+				{
+					advancement: "cobblesafari:explore/jungle"
+					criterion: ""
+					id: "5AFA212C00000210"
+					type: "advancement"
+				}
+			]
+			title: "Jungle Explorer"
+			x: 3.7d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000110"
+			]
+			description: [
+				"A rare Pokémon of the &eJungle&r zone. Keep an eye on the chat: rare sightings are announced!"
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C00000111"
+			rewards: [
+				{
+					count: 2
+					id: "5AFA212C00000318"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5AFA212C00000319"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			subtitle: "Catch a Sylveon in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/sylveon"
+					criterion: ""
+					id: "5AFA212C00000211"
+					type: "advancement"
+				}
+			]
+			title: "Sylveon of the Jungle"
+			x: 6.5d
+			y: -2.7d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000101"
+			]
+			description: [
+				"Discover four different zones of the Safari."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:compass"
+			}
+			id: "5AFA212C00000112"
+			rewards: [
+				{
+					count: 2
+					id: "5AFA212C0000031A"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Discover 4 Safari zones"
+			tasks: [
+				{
+					id: "5AFA212C00000212"
+					stat: "cobblesafari:safari_zones_discovered"
+					type: "stat"
+					value: 4
+				}
+			]
+			title: "Seasoned Explorer"
+			x: 11.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000112"
+			]
+			description: [
+				"Visit every zone of the Safari: Grasslands, Forest, Wetlands, Lake, Canyon, Tundra, Volcano and Jungle."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:map"
+			}
+			id: "5AFA212C00000113"
+			rewards: [
+				{
+					count: 5
+					id: "5AFA212C0000031B"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5AFA212C0000031C"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Discover all 8 Safari zones"
+			tasks: [
+				{
+					id: "5AFA212C00000213"
+					stat: "cobblesafari:safari_zones_discovered"
+					type: "stat"
+					value: 8
+				}
+			]
+			title: "Safari Cartographer"
+			x: 11.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000101"
+			]
+			description: [
+				"Catch any Pokémon with a Safari Ball."
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C00000114"
+			rewards: [
+				{
+					count: 5
+					id: "5AFA212C0000031D"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:silver_coin"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Catch a Pokémon in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/any"
+					criterion: ""
+					id: "5AFA212C00000214"
+					type: "advancement"
+				}
+			]
+			title: "First Catch"
+			x: -11.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000114"
+			]
+			description: [
+				"Catch 10 Pokémon inside the Safari Zone."
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C00000115"
+			rewards: [
+				{
+					count: 1
+					id: "5AFA212C0000031E"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Catch 10 Pokémon in the Safari"
+			tasks: [
+				{
+					id: "5AFA212C00000215"
+					stat: "cobblesafari:safari_captures"
+					type: "stat"
+					value: 10
+				}
+			]
+			title: "Safari Collector"
+			x: -11.0d
+			y: -1.0d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000115"
+			]
+			description: [
+				"Catch 25 Pokémon inside the Safari Zone."
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C00000116"
+			rewards: [
+				{
+					count: 2
+					id: "5AFA212C0000031F"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5AFA212C00000320"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Catch 25 Pokémon in the Safari"
+			tasks: [
+				{
+					id: "5AFA212C00000216"
+					stat: "cobblesafari:safari_captures"
+					type: "stat"
+					value: 25
+				}
+			]
+			title: "Safari Hunter"
+			x: -11.0d
+			y: 1.0d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000116"
+			]
+			description: [
+				"Catch 50 Pokémon inside the Safari Zone."
+			]
+			icon: {
+				count: 1
+				id: "cobblemon:safari_ball"
+			}
+			id: "5AFA212C00000117"
+			rewards: [
+				{
+					count: 5
+					id: "5AFA212C00000321"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "5AFA212C00000322"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Catch 50 Pokémon in the Safari"
+			tasks: [
+				{
+					id: "5AFA212C00000217"
+					stat: "cobblesafari:safari_captures"
+					type: "stat"
+					value: 50
+				}
+			]
+			title: "Safari Master"
+			x: -11.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000114"
+			]
+			description: [
+				"Rare Pokémon (and shinies) are announced in chat when they appear. Catch one!"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:spyglass"
+			}
+			id: "5AFA212C00000118"
+			rewards: [
+				{
+					count: 3
+					id: "5AFA212C00000323"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Catch a rare Pokémon in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/rare"
+					criterion: ""
+					id: "5AFA212C00000218"
+					type: "advancement"
+				}
+			]
+			title: "Rare Find"
+			x: -13.5d
+			y: -1.0d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000118"
+			]
+			description: [
+				"Catch five rare Pokémon in the Safari Zone."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:spyglass"
+			}
+			id: "5AFA212C00000119"
+			rewards: [
+				{
+					count: 5
+					id: "5AFA212C00000324"
+					item: {
+						count: 1
+						id: "academy:safari_ticket_base"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5AFA212C00000325"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Catch 5 rare Pokémon in the Safari"
+			tasks: [
+				{
+					id: "5AFA212C00000219"
+					stat: "cobblesafari:safari_rare_captures"
+					type: "stat"
+					value: 5
+				}
+			]
+			title: "Rare Collector"
+			x: -13.5d
+			y: 1.0d
+		}
+		{
+			dependencies: [
+				"5AFA212C00000114"
+			]
+			description: [
+				"The rarest prize of all."
+			]
+			icon: {
+				count: 1
+				id: "minecraft:nether_star"
+			}
+			id: "5AFA212C0000011A"
+			optional: true
+			rewards: [
+				{
+					count: 5
+					id: "5AFA212C00000326"
+					item: {
+						count: 1
+						id: "numismatic-overhaul:gold_coin"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Catch a shiny Pokémon in the Safari"
+			tasks: [
+				{
+					advancement: "cobblesafari:capture/shiny"
+					criterion: ""
+					id: "5AFA212C0000021A"
+					type: "advancement"
+				}
+			]
+			title: "Shiny Safari"
+			x: -13.5d
+			y: 3.0d
+		}
+	]
+	subtitle: [
+		"Explore the 8 zones of the Safari and catch rare Pokémon"
+	]
+	title: "Safari Zone"
+}

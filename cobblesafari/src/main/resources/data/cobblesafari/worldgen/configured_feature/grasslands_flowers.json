@@ -1,0 +1,30 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:patch_prairie_flowers",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:amaranth_grassland_flowers",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:patch_orange_coneflower",
+        "weight": 1
+      }
+    ],
+    "fallback": [
+      {
+        "feature": "minecraft:flower_plain",
+        "weight": 1
+      }
+    ],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 0
+  }
+}

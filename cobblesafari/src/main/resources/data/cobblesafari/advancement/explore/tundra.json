@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "cobblesafari:zone_entered",
+      "conditions": {
+        "zone": "tundra"
+      }
+    }
+  }
+}

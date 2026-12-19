@@ -1,0 +1,80 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.8,
+  "downfall": 0.9,
+  "effects": {
+    "sky_color": 8103088,
+    "fog_color": 11122864,
+    "water_color": 6388580,
+    "water_fog_color": 2302743,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "grass_color": 6975545,
+    "foliage_color": 6975545,
+    "grass_color_modifier": "swamp",
+    "particle": {
+      "options": {
+        "type": "minecraft:spore_blossom_air"
+      },
+      "probability": 0.004
+    },
+    "music": {
+      "sound": "minecraft:music.overworld.swamp",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": false
+    }
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "cobblesafari:wetlands_peat",
+      "cobblesafari:wetlands_pools",
+      "cobblesafari:zone_path"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:disk_clay"
+    ],
+    [],
+    [],
+    [
+      "cobblesafari:wetlands_giant_cypress",
+      "cobblesafari:wetlands_trees",
+      "cobblesafari:wetlands_shrubs",
+      "cobblesafari:wetlands_reeds",
+      "cobblesafari:wetlands_surface",
+      "cobblesafari:wetlands_plants",
+      "minecraft:glow_lichen",
+      "minecraft:flower_swamp",
+      "minecraft:patch_grass_normal",
+      "minecraft:brown_mushroom_swamp",
+      "minecraft:red_mushroom_swamp",
+      "minecraft:patch_sugar_cane_swamp",
+      "minecraft:seagrass_swamp"
+    ],
+    [
+      "cobblesafari:zone_path_cleanup",
+      "minecraft:freeze_top_layer"
+    ]
+  ]
+}

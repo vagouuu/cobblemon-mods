@@ -1,0 +1,27 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:ash_vent",
+        "weight": 3
+      },
+      {
+        "feature": "regions_unexplored:basalt_blob",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "regions_unexplored:ashen_dirt",
+      "#minecraft:dirt",
+      "minecraft:blackstone",
+      "minecraft:basalt",
+      "minecraft:tuff",
+      "minecraft:magma_block",
+      "regions_unexplored:ash"
+    ],
+    "water": "dry",
+    "trail_clearance": 4
+  }
+}

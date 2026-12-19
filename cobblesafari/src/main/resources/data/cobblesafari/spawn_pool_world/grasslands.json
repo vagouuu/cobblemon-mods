@@ -1,0 +1,487 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobblesafari-grasslands-chikorita",
+      "pokemon": "chikorita",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-chespin",
+      "pokemon": "chespin",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-rowlet",
+      "pokemon": "rowlet",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-15",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-eevee",
+      "pokemon": "eevee",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 10,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-zorua",
+      "pokemon": "zorua",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-lillipup",
+      "pokemon": "lillipup",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-girafarig",
+      "pokemon": "girafarig",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "14-24",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-snubbull",
+      "pokemon": "snubbull",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-poochyena",
+      "pokemon": "poochyena",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-fidough",
+      "pokemon": "fidough",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-18",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-spoink",
+      "pokemon": "spoink",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "10-20",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-vaporeon",
+      "pokemon": "vaporeon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-jolteon",
+      "pokemon": "jolteon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-flareon",
+      "pokemon": "flareon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-espeon",
+      "pokemon": "espeon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-umbreon",
+      "pokemon": "umbreon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-leafeon",
+      "pokemon": "leafeon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-glaceon",
+      "pokemon": "glaceon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-sylveon",
+      "pokemon": "sylveon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-rotom",
+      "pokemon": "rotom",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-30",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-heracross",
+      "pokemon": "heracross",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "22-32",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-gardevoir",
+      "pokemon": "gardevoir",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "30-40",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-snorlax",
+      "pokemon": "snorlax",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "30-40",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-axew",
+      "pokemon": "axew",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "10-20",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-bagon",
+      "pokemon": "bagon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "10-20",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-togekiss",
+      "pokemon": "togekiss",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "35-45",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-dusknoir",
+      "pokemon": "dusknoir",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "38-48",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-kingambit",
+      "pokemon": "kingambit",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "45-55",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-celebi",
+      "pokemon": "celebi",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-shaymin",
+      "pokemon": "shaymin",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-ironleaves",
+      "pokemon": "ironleaves",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    },
+    {
+      "id": "cobblesafari-grasslands-slitherwing",
+      "pokemon": "slitherwing",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "50-60",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "cobblesafari:grasslands"
+        ],
+        "minSkyLight": 8
+      }
+    }
+  ]
+}

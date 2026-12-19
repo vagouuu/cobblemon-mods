@@ -1,0 +1,25 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:baobab_acacia_shrub_mix",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:prairie_shrubs",
+        "weight": 2
+      },
+      {
+        "feature": "biomeswevegone:shrub",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:dirt"
+    ],
+    "water": "dry",
+    "trail_clearance": 1
+  }
+}

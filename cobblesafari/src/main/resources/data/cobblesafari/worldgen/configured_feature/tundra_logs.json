@@ -1,0 +1,22 @@
+{
+  "type": "cobblesafari:mod_feature",
+  "config": {
+    "options": [
+      {
+        "feature": "regions_unexplored:fallen_snow_pine_tree",
+        "weight": 2
+      },
+      {
+        "feature": "regions_unexplored:fallen_pine_tree",
+        "weight": 1
+      }
+    ],
+    "fallback": [],
+    "ground": [
+      "#minecraft:dirt",
+      "minecraft:snow_block"
+    ],
+    "water": "dry",
+    "trail_clearance": 3
+  }
+}
