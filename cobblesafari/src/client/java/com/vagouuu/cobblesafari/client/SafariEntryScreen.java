@@ -27,11 +27,13 @@ public class SafariEntryScreen extends Screen {
     private int top;
 
     public SafariEntryScreen(OpenEntryPayload data) {
-        super(Component.translatable("cobblesafari.entry.title"));
+        super(Component.translatable(data.extension() ? "cobblesafari.entry.extend" : "cobblesafari.entry.title"));
         this.data = data;
         this.ticketIcon = icon(data.ticketItem(), data.ticketCost());
         this.goldIcon = icon(data.goldItem(), data.goldCost());
     }
+
+    public boolean isExtension() { return data.extension(); }
 
     private static ItemStack icon(String id, int count) {
         ResourceLocation key = ResourceLocation.tryParse(id);
@@ -84,11 +86,14 @@ public class SafariEntryScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
 
-        graphics.drawCenteredString(font, Component.translatable("cobblesafari.entry.title").withStyle(ChatFormatting.BOLD),
+        graphics.drawCenteredString(font, getTitle().copy().withStyle(ChatFormatting.BOLD),
                 width / 2, top + 10, 0xFFF2D16B);
         graphics.drawCenteredString(font, Component.translatable("cobblesafari.entry.subtitle", data.durationMinutes()),
                 width / 2, top + 22, 0xFFDDDDDD);
-        if (data.safariBalls() > 0) {
+        if (data.extension()) {
+            graphics.drawCenteredString(font, Component.translatable("cobblesafari.entry.keep_balls"),
+                    width / 2, top + 32, 0xFFF2D16B);
+        } else if (data.safariBalls() > 0) {
             graphics.drawCenteredString(font, Component.translatable("cobblesafari.entry.balls", data.safariBalls()),
                     width / 2, top + 32, 0xFFA8D88A);
         }
@@ -98,16 +103,18 @@ public class SafariEntryScreen extends Screen {
         graphics.renderItem(ticketIcon, ticketX + 8, cardY + 8);
         graphics.renderItemDecorations(font, ticketIcon, ticketX + 8, cardY + 8);
         graphics.drawString(font, Component.translatable("cobblesafari.entry.ticket_cost", data.ticketCost()), ticketX + 30, cardY + 8, 0xFFFFFFFF, false);
-        graphics.drawString(font, ticketIcon.getHoverName(), ticketX + 30, cardY + 19, 0xFF9AA0A6, false);
-        graphics.drawString(font, Component.translatable("cobblesafari.entry.owned", data.ticketsOwned()), ticketX + 8, cardY + 34,
+        graphics.drawString(font, font.plainSubstrByWidth(ticketIcon.getHoverName().getString(), CARD_W - 34), ticketX + 30, cardY + 19, 0xFF9AA0A6, false);
+        graphics.drawString(font, data.ticketEnabled() ? Component.translatable("cobblesafari.entry.owned", data.ticketsOwned())
+                : Component.translatable("cobblesafari.entry.unavailable"), ticketX + 8, cardY + 34,
                 data.canPayTicket() ? 0xFF8BE07A : 0xFFFF6B6B, false);
 
         int goldX = left + PANEL_W - CARD_W - 8;
         graphics.renderItem(goldIcon, goldX + 8, cardY + 8);
         graphics.renderItemDecorations(font, goldIcon, goldX + 8, cardY + 8);
         graphics.drawString(font, Component.translatable("cobblesafari.entry.gold_cost", data.goldCost()), goldX + 30, cardY + 8, 0xFFFFFFFF, false);
-        graphics.drawString(font, goldIcon.getHoverName(), goldX + 30, cardY + 19, 0xFF9AA0A6, false);
-        graphics.drawString(font, Component.translatable(data.canPayGold() ? "cobblesafari.entry.gold_ok" : "cobblesafari.entry.gold_missing"),
+        graphics.drawString(font, font.plainSubstrByWidth(goldIcon.getHoverName().getString(), CARD_W - 34), goldX + 30, cardY + 19, 0xFF9AA0A6, false);
+        graphics.drawString(font, Component.translatable(!data.goldEnabled() ? "cobblesafari.entry.unavailable"
+                : data.canPayGold() ? "cobblesafari.entry.gold_ok" : "cobblesafari.entry.gold_missing"),
                 goldX + 8, cardY + 34, data.canPayGold() ? 0xFF8BE07A : 0xFFFF6B6B, false);
     }
 

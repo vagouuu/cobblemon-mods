@@ -17,6 +17,10 @@ public class SafariSession {
     public long remainingMs;
     public long totalMs;
     public long startedAtEpochMs;
+    public int captures;
+    public int rareCaptures;
+    public int shinyCaptures;
+    public int newZones;
 
     /** Where to send the player back to. */
     public String returnDimension;
@@ -45,6 +49,10 @@ public class SafariSession {
         tag.putLong("remaining", remainingMs);
         tag.putLong("total", totalMs);
         tag.putLong("started", startedAtEpochMs);
+        tag.putInt("captures", captures);
+        tag.putInt("rareCaptures", rareCaptures);
+        tag.putInt("shinyCaptures", shinyCaptures);
+        tag.putInt("newZones", newZones);
         tag.putString("returnDim", returnDimension == null ? "minecraft:overworld" : returnDimension);
         tag.putDouble("returnX", returnX);
         tag.putDouble("returnY", returnY);
@@ -60,6 +68,10 @@ public class SafariSession {
         s.remainingMs = tag.getLong("remaining");
         s.totalMs = tag.getLong("total");
         s.startedAtEpochMs = tag.getLong("started");
+        s.captures = tag.getInt("captures");
+        s.rareCaptures = tag.getInt("rareCaptures");
+        s.shinyCaptures = tag.getInt("shinyCaptures");
+        s.newZones = tag.getInt("newZones");
         s.returnDimension = tag.getString("returnDim");
         s.returnX = tag.getDouble("returnX");
         s.returnY = tag.getDouble("returnY");

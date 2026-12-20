@@ -39,12 +39,33 @@ public final class ConfigManager {
     }
 
     /** Gameplay settings can be reloaded live; the zone layout cannot (it drives world generation). */
-    public static void reloadGameplay() {
-        // A file without configVersion predates versioning and gets migrated; new files start up to date.
-        SafariConfig defaults = new SafariConfig();
-        defaults.configVersion = CONFIG_VERSION;
-        config = load("config.json", SafariConfig.class, defaults);
-        if (migrate(config)) saveGameplay();
+    public static boolean reloadGameplay() {
+        Path file = DIR.resolve("config.json");
+        SafariConfig candidate = new SafariConfig();
+        candidate.configVersion = CONFIG_VERSION;
+        if (Files.exists(file)) {
+            try (Reader reader = Files.newBufferedReader(file)) {
+                candidate = GSON.fromJson(reader, SafariConfig.class);
+                if (candidate == null || candidate.ticket == null || candidate.gold == null
+                        || candidate.rules == null || candidate.safariBalls == null
+                        || candidate.ticket.item == null || candidate.gold.item == null || candidate.safariBalls.item == null
+                        || candidate.safariBalls.allowedBalls == null || candidate.rarePokemon == null
+                        || candidate.warningSeconds == null || candidate.warningSeconds.stream().anyMatch(s -> s == null || s <= 0)
+                        || candidate.sessionDurationMinutes < 1 || candidate.hudSyncIntervalSeconds < 1
+                        || candidate.safariBalls.issuedOnEntry < 0
+                        || (candidate.ticket.enabled && candidate.ticket.cost < 1)
+                        || (candidate.gold.enabled && candidate.gold.cost < 1)) {
+                    throw new IllegalArgumentException("Invalid Safari settings. Check the payment costs, duration, balls and warnings.");
+                }
+            } catch (Exception e) {
+                CobbleSafari.LOGGER.error("Keeping previous Safari settings. Cannot load {}: {}", file, e.getMessage());
+                return false;
+            }
+        }
+        migrate(candidate);
+        config = candidate;
+        saveGameplay();
+        return true;
     }
 
     public static void saveGameplay() {
@@ -79,9 +100,9 @@ public final class ConfigManager {
         }
     }
 
-    /** Brings a config.json written by an older version of the mod up to date; returns whether it changed. */
-    private static boolean migrate(SafariConfig cfg) {
-        if (cfg.configVersion >= CONFIG_VERSION) return false;
+    /** Brings a config.json written by an older version of the mod up to date. */
+    private static void migrate(SafariConfig cfg) {
+        if (cfg.configVersion >= CONFIG_VERSION) return;
         SafariConfig defaults = new SafariConfig();
         if (cfg.configVersion < 2 && !defaults.rarePokemon.equals(cfg.rarePokemon)) {
             // 2: new spawn pools; the old rare list named Pokémon that no longer spawn in the Safari.
@@ -94,7 +115,6 @@ public final class ConfigManager {
             cfg.ticket.item = defaults.ticket.item;
         }
         cfg.configVersion = CONFIG_VERSION;
-        return true;
     }
 
     private static void validateZones(ZoneConfig cfg) {

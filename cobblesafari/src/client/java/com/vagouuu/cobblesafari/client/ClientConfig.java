@@ -16,6 +16,7 @@ public class ClientConfig {
     public int hudOffsetX = 0;
     public int hudOffsetY = 4;
     public boolean showZoneName = true;
+    public boolean showCounters = true;
 
     private static ClientConfig instance = new ClientConfig();
 

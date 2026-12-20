@@ -46,11 +46,12 @@ public class SafariConfig {
     /** FTB Quests chapter opened by the Quest NPC (hex id from the shipped chapter file). */
     public String questChapterId = "5AFA212C00000001";
     /**
-     * Copy the bundled Safari chapter into config/ftbquests/quests/chapters if FTB Quests is present, and again
-     * when an update of the mod changes it (the replaced file is kept as config/cobblesafari/safari_zone.snbt.bak).
-     * Set to false to keep a chapter edited with FTB's editor across updates.
+     * Install the bundled chapter if missing and upgrade unmodified copies with a backup.
+     * Chapters customized by the pack or the server owner always take precedence.
      */
     public boolean installFtbQuestsChapter = true;
+    /** Let visitors pay for extra time during a visit without receiving more balls. */
+    public boolean allowTimeExtension = true;
     /** Set by the mod: fingerprint of the chapter it last installed. */
     public String ftbQuestsChapterVersion = "";
 

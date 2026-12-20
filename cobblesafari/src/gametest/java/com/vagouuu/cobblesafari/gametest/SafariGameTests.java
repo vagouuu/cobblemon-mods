@@ -12,6 +12,11 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
 import com.vagouuu.cobblesafari.CobbleSafari;
+import com.vagouuu.cobblesafari.compat.NumismaticCompat;
+import com.vagouuu.cobblesafari.session.SafariPayment;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.fabric.impl.networking.ChannelInfoHolder;
+import net.minecraft.network.ConnectionProtocol;
 import com.vagouuu.cobblesafari.block.SafariBlocks;
 import com.vagouuu.cobblesafari.config.ConfigManager;
 import com.vagouuu.cobblesafari.config.SafariConfig;
@@ -26,6 +31,10 @@ import com.vagouuu.cobblesafari.session.SessionManager;
 import com.vagouuu.cobblesafari.world.SafariWorld;
 import com.vagouuu.cobblesafari.world.ZoneLayout;
 import io.netty.channel.embedded.EmbeddedChannel;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -145,6 +154,12 @@ public class SafariGameTests implements FabricGameTest {
         TestPlayer player = new TestPlayer(server, helper.getLevel(), profile, cookie.clientInformation());
         player.creative = creative;
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
+        // Embedded test players skip Fabric's configuration handshake. Advertise the CCA
+        // channel before Numismatic synchronizes the purse on the initial player join.
+        if (FabricLoader.getInstance().isModLoaded("cardinal-components-entity")) {
+            ((ChannelInfoHolder) connection).fabric_getPendingChannelsNames(ConnectionProtocol.PLAY)
+                    .add(ResourceLocation.parse("cardinal-components:entity_sync"));
+        }
         player.channel = new EmbeddedChannel(connection);
         server.getPlayerList().placeNewPlayer(connection, player, cookie);
         BlockPos start = helper.absolutePos(new BlockPos(1, 2, 1));
@@ -224,6 +239,14 @@ public class SafariGameTests implements FabricGameTest {
         return new HashSet<>(List.of(blocks));
     }
 
+    // The pack's ground patches replace part of the vanilla surface in these specific zones.
+    static final Map<String, List<String>> PACK_GROUND = Map.of(
+            "canyon", List.of("biomeswevegone:cracked_sand", "biomeswevegone:cracked_red_sand", "biomeswevegone:red_rock"),
+            "jungle", List.of("biomeswevegone:lush_grass_block", "biomeswevegone:peat"),
+            "lake", List.of("biomeswevegone:white_sand"),
+            "volcano", List.of("regions_unexplored:ash", "regions_unexplored:ashen_dirt"),
+            "wetlands", List.of("regions_unexplored:peat_grass_block"));
+
     static final Map<String, Set<Block>> EXPECTED_GROUND = Map.of(
             "grasslands", blocks(Blocks.GRASS_BLOCK, Blocks.COARSE_DIRT, Blocks.DIRT, Blocks.SAND),
             "forest", blocks(Blocks.GRASS_BLOCK, Blocks.PODZOL, Blocks.MOSS_BLOCK, Blocks.MOSSY_COBBLESTONE, Blocks.DIRT, Blocks.GRAVEL),
@@ -280,6 +303,9 @@ public class SafariGameTests implements FabricGameTest {
         for (int i = 0; i < cfg.zones.size(); i++) {
             ZoneConfig.Zone zone = cfg.zones.get(i);
             Set<Block> expected = new HashSet<>(EXPECTED_GROUND.get(zone.id));
+            for (String id : PACK_GROUND.getOrDefault(zone.id, List.of())) {
+                BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id)).ifPresent(expected::add);
+            }
             expected.add(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(zone.pathBlock)));
             expected.add(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(zone.bridgeBlock)));
             expected.add(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(zone.stepBlock)));
@@ -401,7 +427,7 @@ public class SafariGameTests implements FabricGameTest {
                     if (safari.getBlockState(pos).getBlock() instanceof StandingSignBlock
                             && safari.getBlockEntity(pos) instanceof SignBlockEntity sign
                             && sign.getFrontText().getMessage(1, false).getString()
-                            .equals(cfg.zones.get(i).name.toUpperCase(Locale.ROOT))) {
+                            .equalsIgnoreCase(cfg.zones.get(i).name)) {
                         signs++;
                         break;
                     }
@@ -508,6 +534,12 @@ public class SafariGameTests implements FabricGameTest {
         cfg.rules.creativeBypass = false;
         TestPlayer player = spawnTester(helper, "safari_gold", false);
         try {
+            if (FabricLoader.getInstance().isModLoaded("numismatic-overhaul")) {
+                helper.assertTrue(NumismaticCompat.available(), "Numismatic API resolved");
+                cfg.gold.item = gold;
+                checkNumismatic(helper, player);
+                cfg.gold.item = "minecraft:gold_ingot";
+            }
             SessionManager.openEntryScreen(player);
             SessionManager.handleEntryChoice(player, 1);
             helper.assertFalse(SafariWorld.isSafari(player.level()), "no entry without Gold");
@@ -543,6 +575,102 @@ public class SafariGameTests implements FabricGameTest {
         } finally {
             cfg.gold.item = gold;
             cfg.rules.creativeBypass = bypass;
+            cleanup(player);
+        }
+    }
+
+    private static void checkNumismatic(GameTestHelper helper, TestPlayer player) {
+        Item coin = SafariPayment.item("numismatic-overhaul:gold_coin").orElseThrow();
+        Item silver = SafariPayment.item("numismatic-overhaul:silver_coin").orElseThrow();
+        long price = NumismaticCompat.goldValue();
+        try {
+            Object key = Class.forName("com.glisco.numismaticoverhaul.ModComponents").getField("CURRENCY").get(null);
+            Object purse = Class.forName("org.ladysnake.cca.api.v3.component.ComponentKey")
+                    .getMethod("get", Object.class).invoke(key, player);
+            purse.getClass().getMethod("setValue", long.class).invoke(purse, price);
+        } catch (ReflectiveOperationException error) {
+            throw new IllegalStateException("Cannot seed test purse", error);
+        }
+        player.getInventory().add(new ItemStack(coin));
+        helper.assertTrue(SafariPayment.charge(player, SafariPayment.Method.GOLD) == null
+                && player.getInventory().countItem(coin) == 0 && NumismaticCompat.purseValue(player) == price,
+                "gold item before purse");
+        player.getInventory().add(new ItemStack(silver, 50));
+        player.getInventory().add(new ItemStack(silver, 51));
+        helper.assertTrue(SafariPayment.charge(player, SafariPayment.Method.GOLD) == null
+                && NumismaticCompat.purseValue(player) == 0 && player.getInventory().countItem(silver) == 101,
+                "purse before silver");
+        helper.assertTrue(SafariPayment.charge(player, SafariPayment.Method.GOLD) == null
+                && NumismaticCompat.inventoryCoinValue(player) == price / 100, "change from silver coins");
+        player.getInventory().clearContent();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "cobblesafari_extension", timeoutTicks = 200)
+    public void extendVisitAndResume(GameTestHelper helper) {
+        TestPlayer player = spawnTester(helper, "safari_extend", false);
+        SafariConfig cfg = ConfigManager.config();
+        String oldTicket = cfg.ticket.item;
+        try {
+            cfg.ticket.item = "minecraft:paper";
+            player.getInventory().add(new ItemStack(Items.PAPER, 2));
+            SessionManager.startSession(player, 90_000L);
+            SafariSession original = SessionManager.session(player).orElseThrow();
+            SafariProgress.onCapture(player, "scyther", "forest", false);
+            SafariProgress.onCapture(player, "eevee", "grasslands", true);
+            original.warningsSent.add(120);
+            Vec3 before = player.position();
+            helper.assertTrue(SessionManager.openExtensionScreen(player), "extension offered during a visit");
+            helper.assertTrue(player.payloads(OpenEntryPayload.class).getFirst().extension(), "extension marked in the payment UI");
+            SessionManager.handleEntryChoice(player, 0);
+            SessionManager.handleEntryChoice(player, 0);
+            helper.assertTrue(original.remainingMs == 1_890_000L && !original.warningsSent.contains(120),
+                    "one extension, future warnings rearmed");
+            helper.assertTrue(player.getInventory().countItem(Items.PAPER) == 1 && countIssued(player) == 32,
+                    "one charge and no second ball allowance");
+            helper.assertTrue(player.position().equals(before) && stat(player, SafariProgress.VISITS) == 1,
+                    "no teleport or extra visit");
+            SafariSession loaded = SafariSession.load(original.save());
+            helper.assertTrue(loaded.captures == 2 && loaded.rareCaptures == 2 && loaded.shinyCaptures == 1
+                    && loaded.remainingMs == original.remainingMs, "visit summary survives saving");
+            SessionManager.openExtensionScreen(player);
+            SessionManager.endSession(player, true, "left");
+            SessionManager.handleEntryChoice(player, 0);
+            helper.assertTrue(player.getInventory().countItem(Items.PAPER) == 1 && SessionManager.session(player).isEmpty(),
+                    "expired offer cannot start another visit");
+            helper.succeed();
+        } finally {
+            cfg.ticket.item = oldTicket;
+            cleanup(player);
+        }
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, batch = "cobblesafari_payment", timeoutTicks = 200)
+    public void inventoryAndTimerGuards(GameTestHelper helper) {
+        TestPlayer player = spawnTester(helper, "safari_slots", false);
+        SafariConfig cfg = ConfigManager.config();
+        String oldGold = cfg.gold.item;
+        try {
+            cfg.gold.item = "minecraft:gold_ingot";
+            for (int i = 0; i < player.getInventory().items.size(); i++)
+                player.getInventory().setItem(i, new ItemStack(Items.STONE, 64));
+            player.getInventory().setItem(0, new ItemStack(Items.GOLD_INGOT, 2));
+            SessionManager.openEntryScreen(player);
+            SessionManager.handleEntryChoice(player, 1);
+            helper.assertTrue(SessionManager.session(player).isEmpty() && player.getInventory().countItem(Items.GOLD_INGOT) == 2,
+                    "full inventory refused before charging");
+            player.getInventory().setItem(1, ItemStack.EMPTY);
+            SessionManager.openEntryScreen(player);
+            SessionManager.handleEntryChoice(player, 1);
+            SafariSession visit = SessionManager.session(player).orElseThrow();
+            visit.remainingMs = 100;
+            visit.lastTickMs = System.currentTimeMillis() - 500;
+            SessionManager.onDisconnect(player);
+            SessionManager.onJoin(player);
+            helper.assertTrue(!SafariWorld.isSafari(player.level()) && SessionManager.session(player).isEmpty()
+                    && countIssued(player) == 0, "logging out cannot refill the last second");
+            helper.succeed();
+        } finally {
+            cfg.gold.item = oldGold;
             cleanup(player);
         }
     }
@@ -587,10 +715,16 @@ public class SafariGameTests implements FabricGameTest {
             ItemEntity dropped = new ItemEntity(safari, player.getX(), player.getY(), player.getZ(), new ItemStack(item("cobblemon:safari_ball")));
             dropped.setPickUpDelay(32767);
             safari.addFreshEntity(dropped);
+            ItemEntity personal = new ItemEntity(safari, player.getX(), player.getY(), player.getZ(), new ItemStack(item("cobblemon:safari_ball")));
+            personal.setThrower(player);
+            personal.setPickUpDelay(32767);
+            safari.addFreshEntity(personal);
 
             // The entity is only tracked once its chunk is ticking, which can take a while on a fresh world.
             awaitThen(helper, 200, () -> SessionManager.isIssued(dropped.getItem()), () -> {
                 helper.assertTrue(SessionManager.isIssued(dropped.getItem()), "dropped Safari Ball re-marked as issued");
+                helper.assertFalse(SessionManager.isIssued(personal.getItem()), "personal Safari Ball dropped by the player stays personal");
+                personal.discard();
                 dropped.discard();
                 leaveSafariChecks(helper, player, home, safari);
             });
@@ -730,8 +864,40 @@ public class SafariGameTests implements FabricGameTest {
                 helper.assertTrue(menus.get(0).zones().size() == 8 && menus.get(0).totalMs() == 600_000L, "screen shows the 8 zones and the session");
 
                 ranger.interact(player, InteractionHand.MAIN_HAND);
-                helper.assertTrue(player.saw("FTB Quests is not installed", "cobblesafari.quests.no_ftb"),
-                        "Quest NPC -> /cobblesafari quests (FTB Quests is absent in the test server)");
+                if (FabricLoader.getInstance().isModLoaded("ftbquests")) {
+                    try {
+                        long id = Long.parseUnsignedLong(ConfigManager.config().questChapterId, 16);
+                        Class<?> book = Class.forName("dev.ftb.mods.ftbquests.quest.ServerQuestFile");
+                        Object file = book.getField("INSTANCE").get(null);
+                        helper.assertTrue(book.getMethod("getChapter", long.class).invoke(file, id) != null,
+                                "FTB loaded the Safari chapter");
+                        Class<?> packet = Class.forName("dev.ftb.mods.ftbquests.net.OpenQuestBookMessage");
+                        var type = (CustomPacketPayload.Type<?>) packet.getField("TYPE").get(null);
+                        var sent = player.payloads(CustomPacketPayload.class);
+                        CustomPacketPayload message = sent.stream().filter(p -> p.type().id().equals(type.id()))
+                                .findFirst().orElseThrow(() -> new IllegalStateException("Ranger did not send " + type.id()
+                                        + ", received " + sent.stream().map(p -> p.type().id()).toList() + " " + player.messages));
+                        Object decoded = message;
+                        if (!packet.isInstance(message)) {
+                            // Architectury sends a BufCustomPacketPayload containing the encoded FTB message.
+                            byte[] bytes = (byte[]) message.getClass().getMethod("payload").invoke(message);
+                            @SuppressWarnings("unchecked")
+                            var codec = (StreamCodec<FriendlyByteBuf, ?>) packet.getField("STREAM_CODEC").get(null);
+                            FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.wrappedBuffer(bytes));
+                            try {
+                                decoded = codec.decode(buffer);
+                            } finally {
+                                buffer.release();
+                            }
+                        }
+                        helper.assertTrue((long) packet.getMethod("id").invoke(decoded) == id, "Ranger opened the Safari chapter");
+                    } catch (ReflectiveOperationException error) {
+                        throw new IllegalStateException("Cannot inspect FTB Quests", error);
+                    }
+                } else {
+                    helper.assertTrue(player.saw("FTB Quests is not installed", "cobblesafari.quests.no_ftb"),
+                            "Quest NPC -> /cobblesafari quests (FTB Quests is absent in the test server)");
+                }
                 helper.succeed();
             } finally {
                 safari.setChunkForced(0, 0, false);
